@@ -1,5 +1,7 @@
 # SYSEN 5151 Team 8 — JobHunterAgent
 
+Shared course repository for SYSEN 5151 Team 8.
+
 A local career agent that turns a user-controlled resume and a public job posting into an evidence-grounded tailored resume for human approval.
 
 ## Team Members
