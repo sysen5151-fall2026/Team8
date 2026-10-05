@@ -1,0 +1,153 @@
+{
+  "events": [
+    {
+      "event_id": "7af66d20-8b6d-4743-8dc3-8a72a5268c7b",
+      "pack_id": "9f059a8d-8e2e-4e6c-a36a-ee4836785c32",
+      "sequence": 1,
+      "event_type": "PACK_CREATED",
+      "payload": {
+        "snapshot_id": "ecc08536-049a-41c8-9cd0-3910f6a01019"
+      },
+      "occurred_at": "2026-10-05T22:36:09.503939Z"
+    },
+    {
+      "event_id": "2084fc2c-ad6c-40e6-8305-cc307ddfa545",
+      "pack_id": "9f059a8d-8e2e-4e6c-a36a-ee4836785c32",
+      "sequence": 2,
+      "event_type": "ITEM_CREATED",
+      "payload": {
+        "artifact_type": "tailored_resume",
+        "item_id": "d36da260-b46e-4491-864a-7c45687da9f9",
+        "manual": false
+      },
+      "occurred_at": "2026-10-05T22:36:12.959141Z"
+    },
+    {
+      "event_id": "4595fc10-cff8-4892-bd79-2f5d8760b3a7",
+      "pack_id": "9f059a8d-8e2e-4e6c-a36a-ee4836785c32",
+      "sequence": 3,
+      "event_type": "ARTIFACT_VERSION_SAVED",
+      "payload": {
+        "artifact_id": "33d0a186-860e-44db-b701-d76d7bc23e04",
+        "block_reviews": [],
+        "content_hash": "f3934d69b9790fb84691323339a21fa66da141bc402fc7e042cd838b3c9df9d0",
+        "item_id": "d36da260-b46e-4491-864a-7c45687da9f9",
+        "origin": "model",
+        "version": 1
+      },
+      "occurred_at": "2026-10-05T22:36:28.958179Z"
+    },
+    {
+      "event_id": "d5e8ace6-c870-4c4e-8434-91b9601c782f",
+      "pack_id": "9f059a8d-8e2e-4e6c-a36a-ee4836785c32",
+      "sequence": 4,
+      "event_type": "ARTIFACT_VERIFIED",
+      "payload": {
+        "issue_count": 1,
+        "item_id": "d36da260-b46e-4491-864a-7c45687da9f9",
+        "passed": false
+      },
+      "occurred_at": "2026-10-05T22:36:28.966586Z"
+    },
+    {
+      "event_id": "c82bdf34-5b04-4a2e-9c77-a090450e2902",
+      "pack_id": "9f059a8d-8e2e-4e6c-a36a-ee4836785c32",
+      "sequence": 5,
+      "event_type": "ARTIFACT_VERSION_SAVED",
+      "payload": {
+        "artifact_id": "39e7cf7b-7a2f-4827-9346-0b128a9af224",
+        "block_reviews": [],
+        "content_hash": "ee24aa3791321115b0910a6cdcef9e9b75c4c8c9ee30d66741020c4ef0664b84",
+        "item_id": "d36da260-b46e-4491-864a-7c45687da9f9",
+        "origin": "model",
+        "version": 2
+      },
+      "occurred_at": "2026-10-05T22:36:39.449832Z"
+    },
+    {
+      "event_id": "5ecf6add-7f2f-4546-a353-fa6cf68b11de",
+      "pack_id": "9f059a8d-8e2e-4e6c-a36a-ee4836785c32",
+      "sequence": 6,
+      "event_type": "ARTIFACT_VERIFIED",
+      "payload": {
+        "issue_count": 0,
+        "item_id": "d36da260-b46e-4491-864a-7c45687da9f9",
+        "passed": true
+      },
+      "occurred_at": "2026-10-05T22:36:43.576143Z"
+    },
+    {
+      "event_id": "5e66ff45-8527-442a-811f-b880dc5e8309",
+      "pack_id": "9f059a8d-8e2e-4e6c-a36a-ee4836785c32",
+      "sequence": 7,
+      "event_type": "ITEM_APPROVED",
+      "payload": {
+        "artifact_id": "39e7cf7b-7a2f-4827-9346-0b128a9af224",
+        "block_reviews": [
+          {
+            "block_id": "CLM-64071884f70a",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-10a840b110f0",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-2ffbea0a9f8d",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-b39c0bc2c84f",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-3a6a60f2641e",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-18c80c095ed9",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-b7cce38c77e1",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-2374e3b60654",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-b277a132a818",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-10c5a0a931af",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-8e5f17524da6",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-609ef5b44a6a",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-b3282d13d4c0",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-84ea3309b0e0",
+            "decision": "accepted"
+          },
+          {
+            "block_id": "CLM-cffe60639ea4",
+            "decision": "accepted"
+          }
+        ],
+        "item_id": "d36da260-b46e-4491-864a-7c45687da9f9"
+      },
+      "occurred_at": "2026-10-05T22:37:09.320872Z"
+    }
+  ]
+}

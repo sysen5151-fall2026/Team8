@@ -37,6 +37,9 @@
 
 UI 主路径主要展示 SR-01 个性化、SR-02 证据和不确定性、SR-03 用户控制；它不能证明全部 14 项。SR-04 需要安全隐私验证，SR-06 需要 pilot findings，SR-08 需要项目 scope/cost/schedule/risk 和 variance 决策记录，SR-10 需要批准的基线变更记录，SR-13 还需公平性和可访问性证据。
 
-报告已有 OpsCon 和 SN/SR 表；正式签字审批记录没有提供。Figure 17 把 SR-08 连到 X.F.4，但保存运行状态并不足以证明项目交付控制。图与代码 UC.1.2/1.3 顺序仍需团队确认。Mission 报告的初始 skeleton 是 all-stub，当前代码属于后续增量。历史聊天未提供，不能声称重建了全部开发 provenance。真实 UI 截图待现场执行后保存。
+报告已有 OpsCon 和 SN/SR 表；正式签字审批记录没有提供。Figure 17 把 SR-08 连到 X.F.4，但保存运行状态并不足以证明项目交付控制。图与代码 UC.1.2/1.3 顺序仍需团队确认。Mission 报告的初始 skeleton 是 all-stub，当前代码属于后续增量。历史聊天未提供，不能声称重建了全部开发 provenance。真实 UI 截图已于 10 月 5 日保存，见 [截图与讲解顺序](evidence/ui/README.md)。简历条目已批准并经进程重启验证；整包仍等待 cover letter。
 
 讲稿主线：ST01 → SN-01/02/03 → SR-01/02/03 → UC.1.1–1.8 → UI/测试证据。业务成功指标为人工审查的 unsupported claim rate，目前没有阈值或实测值；模型显示 Verified 和自动化测试通过不能替代该指标。
+
+
+演讲可以直接按截图目录的五步走：用户输入 → 匹配/证据 → Verified 草稿 → Approved → 重启恢复。对应 SR-01 个性化、SR-02 证据与不确定性、SR-03 用户控制。该演示不证明全部 SR 已满足。

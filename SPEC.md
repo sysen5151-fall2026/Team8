@@ -92,3 +92,8 @@ Web Materials uses `api/pack_routes.py` → `agent_runtime/application_pack/work
 ## AI-assisted development constraints
 
 Every future code task must cite an SR requirement and derived acceptance contract, allowed files, input/output contract, non-goals and focused checks. Record actual prompt/output/diff/model metadata when known, results and human disposition. Do not generate the entire project from a broad idea. The prompt log contains labeled examples, not invented historical prompts.
+
+
+## Live demonstration evidence — 2026-10-05
+
+[Capture manifest and gallery](docs/course/evidence/ui/README.md) links the Materials UI path to UC.1.1–UC.1.8 and X.F.4, with real model calls, synthetic inputs, verified tailored resume, explicit item approval and persisted state after a server restart. This supplies observed implementation evidence for SR-01/SR-02/SR-03. It does not close pilot review, complete recommendation coverage, governance requirements or all stakeholder acceptance criteria. The resume item is approved; the pack is still awaiting its cover letter.

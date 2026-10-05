@@ -22,7 +22,8 @@ JobHunter AI: evidence-grounded resume tailoring with verification and explicit 
 |---|---|
 | Mission, system boundary, OpsCon, external systems | [System context](docs/course/CONTEXT.md) |
 | Needs → requirements → UC actions → code → acceptance | [SPEC.md](SPEC.md) |
-| One primary end-to-end path, stub disclosure, UI capture plan | [Walking skeleton](docs/course/WALKING_SKELETON.md) |
+| One primary end-to-end path and real UI execution | [Walking skeleton](docs/course/WALKING_SKELETON.md) |
+| Real UI screenshots, run IDs and capture metadata | [Screenshot gallery](docs/course/evidence/ui/README.md) |
 | Wednesday, October 7 presentation and function/need mapping | [Presentation notes](docs/course/PRESENTATION_ZH.md) |
 | GenAI history boundaries and constrained prompt examples | [Prompt/provenance log](docs/course/PROMPT_PROVENANCE.md) |
 | Completion criteria and remaining evidence | [Milestone checklist](docs/course/MILESTONE_CHECKLIST.md) |

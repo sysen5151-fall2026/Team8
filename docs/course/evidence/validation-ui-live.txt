@@ -1,0 +1,26 @@
+✔ conversation renders assistant text plainly and user text as a bubble (1.849958ms)
+✔ workflow progress is one collapsed human-readable disclosure (0.2925ms)
+✔ repeated draft actions collapse and use a meaningful label (0.110125ms)
+✔ timeline shows only the newest user-facing artifact (0.145292ms)
+✔ cover letter rendering excludes evidence and requirement identifiers (0.163041ms)
+✔ application answers and interview reports render useful text without internal IDs (0.111625ms)
+✔ questions are ordinary assistant messages with inline response actions (0.151708ms)
+✔ only the latest question in one interview remains actionable (0.562375ms)
+✔ only artifact approval and confirmation use cards (0.189167ms)
+✔ ordinary successful tools collapse into one line (0.178959ms)
+✔ duplicate polling reuses stable DOM nodes and does not duplicate items (0.086916ms)
+✔ central labels hide raw public statuses (0.045209ms)
+✔ Copilot state is Workspace-scoped (0.057875ms)
+✔ new rendering modules never use innerHTML (0.824292ms)
+✔ Learning panel renders candidate text as inert content (1.243125ms)
+✔ Skill evaluation summary distinguishes gates and forward results (0.154791ms)
+✔ Staged Skill instructions are rendered as inert text (1.759792ms)
+✔ mock interview renders question and feedback as inert text (0.650833ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67.783583

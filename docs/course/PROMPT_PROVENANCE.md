@@ -73,3 +73,12 @@ Prior provenance entries stating reports were missing describe the earlier sessi
 ## Destination correction
 
 The user corrected the destination to `sysen5151-fall2026/Team8`. Earlier `lanlanZ7/SYSEN5151_Team8` entries describe the original destination and successful user push to that personal repository. The local origin now points to the course repository; previous-target retains the earlier remote. Course destination publication remains pending user Git authentication and push.
+
+
+## Follow-up: live UI screenshots and bounded fix — 2026-10-05
+
+User request: run the existing version and fill the required screenshots. Operated an isolated local demo using the existing application, synthetic data and configured real model. Captured inputs, fit/evidence, draft verification, explicit resume-item approval and recovery after process restart. Stored original screenshots, synthetic fixtures, API evidence and an index in evidence/ui; linked them into SPEC, walking skeleton, checklist and presentation notes.
+
+Actual scoped implementation instruction used for the discovered defect: preserve the existing job/evidence input behavior under SR-01/SR-03; capture the submitted form before asynchronous requests so successful saves can reset the form and refresh the UI; update the script cache version. Limit changes to the affected submit handlers and asset reference. Preserve validation and existing endpoints. Verify the real save flow and existing frontend/helper checks. This records the current bounded change, not a reconstruction of historical code-generation prompts.
+
+Changed web_app/app.js and web_app/index.html. Existing Python frontend checks: 6 passed; JS helper checks: 18 passed. Captures use a live configured model, not stubs. Resume approved at item version 6; entire pack is not approved. No credentials or private original database records included. Remaining presentation/requirement acceptance decisions belong to the team. No remote push performed by this follow-up.
