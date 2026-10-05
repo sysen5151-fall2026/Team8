@@ -69,3 +69,7 @@ Human supplied the two team PDFs and requested reading, then authorized local VS
 Actual task scope (summary, not verbatim transcript): prepare existing project locally for VS Code, reconcile course documentation with the supplied report baseline, and leave publication to the user. Preserve the fourteen report requirement statements, distinguish operational and project-governance requirements, and flag insufficient SR-08 → X.F.4 evidence.
 
 Prior provenance entries stating reports were missing describe the earlier session, before PDFs were supplied. They are preserved as historical context; the current source baseline is documented in SPEC. Instructor approval and historical developer prompts remain unverified.
+
+## Destination correction
+
+The user corrected the destination to `sysen5151-fall2026/Team8`. Earlier `lanlanZ7/SYSEN5151_Team8` entries describe the original destination and successful user push to that personal repository. The local origin now points to the course repository; previous-target retains the earlier remote. Course destination publication remains pending user Git authentication and push.

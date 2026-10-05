@@ -57,4 +57,4 @@ For offline workflow verification, use the exact commands in [Walking skeleton](
 
 ## Origin and transfer
 
-Implementation imported locally from `ethany14/JobHunterAgent`, source commit `b263727` (full SHA recorded in provenance). Existing Git history is retained. Team repository: https://github.com/lanlanZ7/SYSEN5151_Team8. The original Team8 history is merged with the implementation history; publication of the local import branch is pending manual push.
+Implementation imported locally from `ethany14/JobHunterAgent`, source commit `b263727` (full SHA recorded in provenance). Existing Git history is retained. Team repository: https://github.com/sysen5151-fall2026/Team8. The implementation history and previous personal Team8 repository history are retained. The course repository history must be merged before manual publication to this corrected target.
