@@ -1,0 +1,16 @@
+langgraph
+langgraph-checkpoint-sqlite>=3.1,<4
+langchain
+langchain-openai
+pydantic
+python-dotenv
+fastapi
+uvicorn[standard]
+sqlalchemy>=2,<3
+alembic>=1.13,<2
+pytest
+httpx
+PyYAML>=6,<7
+mcp>=2.0,<3
+pypdf>=5,<7
+reportlab>=4,<6
