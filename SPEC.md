@@ -1,64 +1,94 @@
-# Milestone 1 specification and model-to-product traceability
+# SPEC — report-grounded stakeholder requirements and implementation traceability
 
-Status: **working derived specification — approval pending**. UC/X.F. identifiers are transcribed from the supplied diagram. N-D*/R-D* are newly assigned derived IDs, not the team's approved requirement IDs. The existing code predates this specification; this file maps it retrospectively and constrains future changes. Approval owner/date and links to the authoritative OpsCon and requirement baseline: **pending**.
+## Baseline and authority
 
-## Stakeholders and derived needs
+Sources: [Stakeholder Needs and Requirements Definition](docs/course/evidence/stakeholder-needs-requirements.pdf), dated October 1, 2026, Table 2 (p.6), Table 6 (pp.16–17), Table 7 (pp.18–19), Figure 18 (p.24), Figure 19 (p.25); [Business and Mission Analysis](docs/course/evidence/business-mission-analysis.pdf), dated September 17, 2026, section 3.2 (pp.10–22).
 
-| Derived need | Stakeholder | Need | Source/status |
+ST/SN/SR identifiers below come from the team's report. These replace the previous provisional N-D*/R-D* identifiers. Requirement wording is transcribed from Table 7; need descriptions are concise paraphrases. The report is the supplied baseline; instructor approval/sign-off was not independently provided. Existing implementation predates this documentation, so mappings are retrospective and do not prove historical specification-constrained generation.
+
+## Stakeholders
+
+| ID | Report stakeholder |
+|---|---|
+| ST01 | Students and recent graduates |
+| ST02 | University career services and pilot partners |
+| ST03 | Company sponsor and executive leadership |
+| ST04 | Product development, security and operations teams |
+| ST05 | External data and technology providers |
+| ST06 | Assurance reviewers |
+
+Mission-report roles map into these groups: job seeker/data owner → ST01; career advisor → ST02; sponsor → ST03; maintainer → ST04; model/browser provider → ST05; privacy/security authority → ST06. These are cross-report alignments, not newly approved stakeholder entities. Recruiters were not added as a baseline stakeholder.
+
+## Effective needs
+
+| Need | Stakeholder | Name | Outcome (paraphrased) |
 |---|---|---|---|
-| N-D01 | Job seeker | Control inputs and decide whether to accept generated materials | Derived from X.F.1, X.F.5, UC.1.7/1.8 |
-| N-D02 | Job seeker | Understand job fit and obtain relevant tailored content | Derived from UC.1.2/1.4/1.5 |
-| N-D03 | Job seeker; recipient/recruiter (inferred stakeholder) | Trust that resume claims reflect actual candidate evidence | Derived from UC.1.3/1.6; recruiter absent from diagram |
-| N-D04 | Job seeker; maintainer (inferred stakeholder) | Resume work and inspect decisions/results reliably | Derived from X.F.4 and approval flow |
+| SN-01 | ST01 | Personalized Assistance | Accurate, personalized assistance reflecting resume, preferences and target opportunity. |
+| SN-02 | ST01 | Evidence-Grounded Recommendations | Understand supporting evidence and uncertainty for each material recommendation. |
+| SN-03 | ST01 | User Approval Control | Review, modify and approve proposed content before finalization. |
+| SN-04 | ST01 | Information Protection | Protect resume, preference and job-search information from unauthorized access/use. |
+| SN-05 | ST02 | Counseling Support | Reliable support for counseling without replacing professional judgment. |
+| SN-06 | ST02 | Pilot Evaluation | Evidence of usefulness, limitations, accessibility and adoption effort. |
+| SN-07 | ST03 | Business Value Evidence | Credible user-value, pilot, progress and launch-readiness evidence. |
+| SN-08 | ST03 | Controlled Delivery | Visible and controlled scope, cost, schedule and risk. |
+| SN-09 | ST04 | Feasible Platform | Supportable platform, clear interfaces, quality criteria and operational information. |
+| SN-10 | ST04 | Stable Requirements Baseline | Clear, consistent, testable priorities and controlled baseline changes. |
+| SN-11 | ST05 | Controlled Integration | Approved interfaces, data-use boundaries, responsibilities and service expectations. |
+| SN-12 | ST05 | Predictable Service | Visible availability, policy, licensing, cost and interruption conditions. |
+| SN-13 | ST06 | Responsible Operation | Documented privacy, security, fairness, accessibility, transparency and responsible-use controls. |
+| SN-14 | ST06 | Traceable Corrective Action | Findings linked to owners, actions, evidence and closure decisions. |
 
-Course reviewer is an evidence audience, not automatically an operational stakeholder. Replace or align these derived entries with approved integrated needs before declaring the baseline complete.
+## Requirement text and acceptance activity
 
-## Requirements
+| Requirement | Source need | Report requirement text | Report validation activity | Current evidence/status |
+|---|---|---|---|---|
+| SR-01 | SN-01 | The JobHunter AI system shall provide personalized job-application assistance using the user’s resume, stated preferences, and target opportunity. | Pilot user review | Implemented capabilities; pilot confirmation of preferences/target fit pending |
+| SR-02 | SN-02 | The JobHunter AI system shall identify the evidence supporting each material recommendation and indicate uncertainty when evidence is incomplete. | Content and evidence review | Evidence and verification mechanisms implemented; complete recommendation coverage/UI inspection pending |
+| SR-03 | SN-03 | The JobHunter AI system shall allow the user to review, modify, approve, reject, or request revision of proposed application content before it is treated as final. | User acceptance demonstration | Review/approve/reject/regenerate implemented; demonstrate each action and modification before finalization |
+| SR-04 | SN-04 | The JobHunter AI system shall protect user resume, preference, and job-search information from unauthorized access or use. | Security and privacy review | Partial controls; no complete security/privacy validation or hosted authorization boundary |
+| SR-05 | SN-05 | The JobHunter AI system shall support career-services workflows without preventing professional review or replacing professional judgment. | Pilot workflow review | Human review supported; career-services pilot assessment pending |
+| SR-06 | SN-06 | The project shall provide pilot evidence sufficient for career-services partners to evaluate usefulness, limitations, accessibility, and adoption effort. | Pilot evaluation review | Pilot findings not supplied |
+| SR-07 | SN-07 | The project shall provide decision-ready evidence of user value, pilot results, project progress, and launch readiness. | Milestone and phase-gate review | Repository and tests contribute evidence; full phase-gate packet pending |
+| SR-08 | SN-08 | The project shall maintain visibility of approved scope, cost, schedule, and risk and shall escalate material variances for decision | Status and decision-log review | Project scope/cost/schedule/risk and variance logs not supplied |
+| SR-09 | SN-09 | The platform shall provide interfaces, quality criteria, and operational information sufficient for implementation, testing, deployment, and support. | Design and readiness review | Architecture, interfaces, migrations and tests present; readiness review pending |
+| SR-10 | SN-10 | The project shall maintain clear, consistent, and testable priorities and shall record approved changes to the requirements baseline. | Requirements and change review | Report baseline and Git changes recorded; team-approved change records pending |
+| SR-11 | SN-11 | The project shall define and maintain approved interfaces, data-use conditions, responsibilities, and service expectations for each external provider. | Interface and provider review | Interface inventory documented; provider approval/service records pending |
+| SR-12 | SN-12 | External services used by JobHunter AI shall be monitored for availability, policy changes, licensing restrictions, cost changes, and planned interruptions | Service review and contingency check | Provider monitoring record not supplied |
+| SR-13 | SN-13 | The JobHunter AI system shall provide documented controls and evidence for privacy, security, fairness, accessibility, transparency, and responsible use | Assurance review and evidence inspection | Evidence-grounding and review controls present; fairness/accessibility/privacy assurance evidence incomplete |
+| SR-14 | SN-14 | The project shall trace significant findings to responsible owners, corrective actions, supporting evidence, and closure decisions. | Innoslate trace review | Issue/corrective-action register with owners and closure evidence pending |
 
-| ID | Requirement (the system shall…) | Need |
-|---|---|---|
-| R-D01 | Accept user-supplied resume text and job description and reject either when blank. | N-D01 |
-| R-D02 | Structure the supplied posting into identified requirements before matching. | N-D02 |
-| R-D03 | Identify resume evidence and reject extracted evidence quotations absent from the supplied resume. | N-D03 |
-| R-D04 | Associate identified job requirements with source-supported resume evidence and identify gaps. | N-D02, N-D03 |
-| R-D05 | Generate a tailored draft whose claims reference resume evidence and source entries. | N-D02, N-D03 |
-| R-D06 | Check generated claim references and structure, expose verification failures, and prevent approval of a failed-verification draft. | N-D03 |
-| R-D07 | Pause and present the draft and verification result for user review without automatic approval. | N-D01, N-D04 |
-| R-D08 | Persist explicit approval or accept rejection feedback and return the revised draft through verification to review. | N-D01, N-D04 |
-| R-D09 | Persist workflow state and events in SQLite and recover a pending review after reopening the database. | N-D04 |
+## Primary action → function → need/requirement → code → evidence
 
-## Function → need → requirement → implementation → acceptance evidence
+| Action | Function | Need / requirement | Implementation | Evidence / remaining acceptance |
+|---|---|---|---|---|
+| UC.1.1 | Receive User-Controlled Inputs | SN-01/SR-01; SN-03/SR-03 | `api/schemas/runs.py`; `custom_agent/handlers.py::_validate_input`; `web_app/` | Empty-input API tests passed; user confirms actual profile/preferences/target inputs in demo |
+| UC.1.2 | Structure Job Requirements | SN-01/SR-01; SN-02/SR-02 | `_analyze_job`; `job_agent/domain.py` | Show complete requirement groups and retained constraints; offline handler checks passed |
+| UC.1.3 | Identify Resume Evidence | SN-02/SR-02 | `_analyze_resume`, `_validate_evidence` | Existing non-verbatim evidence rejection checks passed; inspect real source quotes |
+| UC.1.4 | Match Requirements to Evidence | SN-01/SR-01; SN-02/SR-02 | `_match_skills`; `job_agent/domain.py` | Show evidence and incomplete/missing/confirmation classifications; human relevance assessment pending |
+| UC.1.5 | Prepare Targeted Resume Draft | SN-01/SR-01; supporting SN-02/SR-02 | `_write_resume`; `job_agent/prompts.py` | Show target-specific draft and source IDs; pilot user confirmation pending |
+| UC.1.6 | Verify Generated Claims | SN-02/SR-02; contributes SN-13/SR-13 | `_verify_resume`; `job_agent/quality.py`; application-pack `verifier.py` | Evidence/source checks and failed-verification approval block tests passed; human claim review still required |
+| UC.1.7 | Present Results for User Approval | SN-03/SR-03; supporting SN-02/SR-02 | state/public projections; `api/routes/runs.py`; `web_app/app.js` | Show reviewable draft and verification; detailed claim report via pack API |
+| UC.1.8 | Review and Approve Tailored Resume | SN-03/SR-03 | `custom_agent/loop.py`, `policy.py`; pack review APIs | Review/approval/revision/state tests passed; demonstrate all SR-03 decisions in UI/API |
+| X.F.1 | Provide User Inputs and Decisions | SN-01/SR-01; SN-03/SR-03; contributes SN-04/SR-04 | Web/extension editable inputs and decision routes | User-invoked input/review; does not establish full information protection |
+| X.F.2 | Provide Job Posting Information | SN-01/SR-01 | Chrome current-page extraction / saved job input | Show selected source and manual correction |
+| X.F.3 | Provide Model-Based Analysis | SN-01/SR-01; SN-02/SR-02 | `job_agent/model.py`; structured prompts/handlers | Offline checks stub model outputs; record approved live provider separately |
+| X.F.4 | Maintain Workflow State | Supports SN-09/SR-09; contributes SN-03/SR-03 | SQLite repositories and Alembic | Persist/reopen review tests passed; not sufficient to satisfy project-level SR-08 |
+| X.F.5 | Provide Resume Source Evidence | SN-02/SR-02; contributes SN-13/SR-13 | Resume upload/extraction and evidence records | Real quotations/source IDs; no invented candidate facts |
 
-| Action | Function | Needs | Requirements | Implementation | Acceptance criterion | Evidence target |
-|---|---|---|---|---|---|---|
-| UC.1.1 | Receive User-Controlled Inputs | N-D01 | R-D01 | `api/schemas/runs.py`; `custom_agent/handlers.py::_validate_input` | Reject blank resume/JD; retain supplied values | `tests/test_api.py::test_create_run_rejects_empty_resume_or_job_description` |
-| UC.1.2 | Structure Job Requirements | N-D02 | R-D02 | `custom_agent/handlers.py::_analyze_job`; `job_agent/domain.py` | Return stable requirement IDs and normalize compound groups | `tests/test_grouped_scoring.py` |
-| UC.1.3 | Identify Resume Evidence | N-D03 | R-D03 | `custom_agent/handlers.py::_analyze_resume`, `_validate_evidence` | Reject extracted quotations not present in the supplied resume | `tests/test_custom_agent.py::test_custom_loop_retries_then_discards_non_verbatim_model_evidence` |
-| UC.1.4 | Match Requirements to Evidence | N-D02, N-D03 | R-D04 | `custom_agent/handlers.py::_match_skills`; `job_agent/domain.py` | Associate requirement IDs with grounded evidence and explicit match/gap states | `tests/test_custom_agent.py::test_skill_matching_normalizes_evidence_and_restores_exact_resume_text` |
-| UC.1.5 | Prepare Targeted Resume Draft | N-D02, N-D03 | R-D05 | `custom_agent/handlers.py::_write_resume`; `job_agent/prompts.py` | Generate structured claims with known evidence/source IDs; reject generated legacy IDs | `tests/test_custom_agent.py::test_generated_and_revised_resumes_cannot_use_legacy_sources` |
-| UC.1.6 | Verify Generated Claims | N-D03 | R-D06 | `custom_agent/handlers.py::_verify_resume`; `job_agent/quality.py` | Fail unsupported/unknown evidence claims; prohibit approval after failed verification | `tests/test_custom_agent.py::test_verifier_rejects_claim_without_evidence_ids`; `test_failed_verification_cannot_be_approved_but_can_be_revised` |
-| UC.1.7 | Present Results for User Approval | N-D01, N-D04 | R-D07 | `custom_agent/state.py`; `api/routes/runs.py`; `web_app/app.js` | Expose draft and verification at durable awaiting_review state; do not auto-approve | `tests/test_custom_agent.py::test_complete_happy_path_pauses_then_approves` |
-| UC.1.8 | Review and Approve Tailored Resume | N-D01, N-D04 | R-D08 | `custom_agent/loop.py`; `custom_agent/policy.py`; `api/routes/runs.py` | Explicit approval produces approved; rejection with feedback revises and returns to review | `tests/test_custom_agent.py::test_pause_reject_revise_verify_and_pause_again`; `test_stale_version_and_duplicate_review_are_rejected` |
-| X.F.4 | Maintain Workflow State | N-D04 | R-D09 | `custom_agent/repository.py`; `migrations/` | After reopening SQLite, recover awaiting_review and persist approval; atomic state/events | `tests/test_custom_agent.py::test_new_repository_instance_recovers_awaiting_review`; `test_state_event_projection_roll_back_together_on_event_conflict` |
+“Contributes/supports” does not mean full requirement satisfaction. Innoslate satisfaction relationships are model assertions, not completed validation results. The eight primary actions do not collectively prove all fourteen requirements.
 
-Evidence targets refer to existing tests. They do not imply execution; see the separate validation record. Matching/drafting effectiveness and semantic truthfulness still require real-material human assessment beyond deterministic ID/quotation checks.
+## UI implementation path
 
-## External functions
+Web Materials uses `api/pack_routes.py` → `agent_runtime/application_pack/workflow.py` → `verifier.py` → `repository.py`/`policy.py`. Custom `/runs` uses the narrower custom runtime. `renderPackDetail` shows a verification badge and approval/rejection/regeneration actions; detailed verification/evidence is available in pack-detail JSON. UI Reject and Regenerate are separate actions; custom `/runs` rejection feedback enters its revision loop. Present these routes accurately and verify modification before finalization for SR-03.
 
-X.F.1: workstation supplies controlled inputs/decisions → R-D01/R-D08.
-X.F.2: posting source supplies job information → R-D02.
-X.F.3: approved model service provides bounded structured analysis → R-D04/R-D05/R-D06; provider approval remains unverified.
-X.F.4: SQLite maintains state → R-D09.
-X.F.5: workstation supplies resume source evidence → R-D03.
+## Mission measure and unresolved model issues
 
-## Behavior discrepancy and change constraints
+- Mission success measure (Mission report p.7): unsupported claims / total generated claims, determined by human ground-truth comparison with the original resume. Report categories include supported, partially supported, unsupported and requiring confirmation. Dataset, category-handling rules, sample size and acceptance threshold remain to be specified. Passing scripted tests does not measure this rate.
+- Stakeholder report Figure 17/p.23 links SR-08 (project scope/cost/schedule/risk control) to X.F.4 (workflow state). This link is insufficient by itself. Retain it as a reported relationship but require project status, risk, variance and decision logs for SR-08 acceptance.
+- Diagram orders UC.1.2 before UC.1.3; custom implementation extracts resume evidence first. Both precede matching. Team/model owner must decide whether order may commute or align artifacts.
+- Mission section 3.2.9 describes the initial all-stub skeleton; current implementation is a later increment. Demo records must identify their commit and real/stub participants.
+- Innoslate's reported 100% requirement-quality result is not evidence of system compliance or stakeholder validation.
 
-The diagram places UC.1.2 before UC.1.3; the implementation extracts resume evidence first. Both complete before UC.1.4. Resolve whether these steps may commute or align the implementation/model after team review.
+## AI-assisted development constraints
 
-Future AI-generated code must cite a requirement, allowed files, input/output contract, acceptance criterion and non-goals. Work one bounded change at a time; inspect its diff and execute the relevant tests. Do not generate a replacement project from a broad product description. Existing implementation history is not evidence that this new specification constrained earlier generation.
-
-## UI path traceability
-
-The Web Materials path implements the same capability sequence through application packs: `api/pack_routes.py` → `agent_runtime/application_pack/workflow.py` (draft/revise) → `verifier.py` (claims) → `repository.py`/`policy.py` (review/state). `web_app/app.js::renderPackDetail` displays a verification badge and approval/regeneration controls; it does not expose a complete claim-level verification report in its material text dialog. Use pack-detail API JSON for detailed verification evidence. Reject in this UI and Regenerate are separate actions; the custom `/runs` rejection-with-feedback loop has a different API contract.
-
-Relevant existing evidence targets: `tests/test_application_pack.py::test_pack_resume_cover_question_and_approval`, `test_pack_api_and_safe_chrome_rendering`, `test_integrated_pack_review_survives_database_restart`. Present these separately from custom-loop checks and record actual execution results.
+Every future code task must cite an SR requirement and derived acceptance contract, allowed files, input/output contract, non-goals and focused checks. Record actual prompt/output/diff/model metadata when known, results and human disposition. Do not generate the entire project from a broad idea. The prompt log contains labeled examples, not invented historical prompts.

@@ -1,0 +1,3 @@
+# Baseline documentation change log
+
+2026-10-05: human supplied two reports and requested local VS Code preparation. Replaced assistant-derived N-D/R-D entries with report ST/SN/SR identifiers and added original PDFs. Runtime code unchanged. Team review/approval of reconciliation pending; user authorization to prepare files is not formal requirements-baseline approval. Affected files: README, SPEC, CONTEXT, presentation, provenance, skeleton, checklist. Residual findings: SR-08 persistence linkage insufficient; UC.1.2/1.3 ordering; initial skeleton description vs later implementation. This is one change record contributing to SR-10, not proof of all historical baseline controls.

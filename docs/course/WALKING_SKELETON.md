@@ -44,3 +44,7 @@ Save real UI screenshots to `docs/course/evidence/ui/`:
 | `05-reopened.png` | Same identifier/state after reload or restart | X.F.4 |
 
 For each, record capture time, source commit, application/run ID, live vs stub model and observed outcome. A screenshot of a static preview cannot establish execution. Existing `artifacts/ui/career-copilot-*.png` are preview assets, not new milestone execution evidence. No screenshot placeholder is represented as completed evidence.
+
+## Report baseline alignment
+
+Primary mission scenario is Mission report section 3.2.5, Approve a Tailored Resume. The original section 3.2.9 describes an all-stub initial skeleton; current source is a later implementation increment. For the demo, trace personalized output to SR-01, evidence/uncertainty to SR-02 and all user decisions to SR-03. Live screenshots remain pending. Report source PDFs are retained in evidence/.

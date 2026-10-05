@@ -2,7 +2,7 @@
 
 ## Evidence and approval status
 
-Source: [supplied use-case diagram](evidence/use-case.jpg). The user describes this as the team's use case. The diagram establishes action IDs and participants; it does not contain the approved stakeholder-needs wording or a complete OpsCon. The operational narrative below is a diagram-grounded working interpretation awaiting reconciliation with that baseline.
+Primary source: [Business and Mission Analysis](evidence/business-mission-analysis.pdf), September 17, 2026, sections 3.2.1–3.2.9, pp.10–22; supporting [Stakeholder Needs and Requirements Definition](evidence/stakeholder-needs-requirements.pdf), October 1, 2026. The supplied report now supplies the OpsCon narrative and external-system inventory. Separate instructor/team approval records were not provided. This context summarizes the report rather than inventing a new operational concept.
 
 ## Mission and system of interest
 
@@ -34,3 +34,18 @@ The diagram orders job structuring before resume evidence identification. The ac
 ## Scope and extensions
 
 Included: controlled inputs, matching, supported drafting, verification, review and persisted decisions. Outside the primary scenario: automatic application submission, job-site login bypass, OCR, multi-user hosted access. Cover letters, interviews, memory, skills and multi-agent application packs exist in code but should be identified as extensions, not used as substitutes for the modeled resume path.
+
+## External assets and interfaces from Figure 1
+
+| Asset ID | Report asset | Boundary interface |
+|---|---|---|
+| C.0 | Job Agent System (JobHunter AI system of interest) | Coordinates the primary workflow |
+| X.C.1 | Job Seeker Workstation | User Interface |
+| X.C.2 | Public Job Webpage | Job Posting Interface |
+| X.C.3 | Approved LLM Service | Model Service Interface |
+| X.C.4 | SQLite Repository | Persistence Interface |
+| X.C.5 | User-Controlled Resume Data | Resume Data Interface |
+
+X.C.5 is an explicit external asset in the system-context report. The original inventory's workstation resume exchange represents the user providing that source; it does not replace the distinct Resume Data Interface. Resume data remains candidate evidence; job-posting data remains target information.
+
+The mission success measure is the human-reviewed unsupported claim rate. Threshold and evaluation dataset are not yet defined in the report. Acquisition, deployment, support and retirement concepts are in Mission section 3.3; they include version-controlled prompts/schemas, approved configuration, recovery, retention and final data disposition. These are intended controls, not claims that all are implemented.

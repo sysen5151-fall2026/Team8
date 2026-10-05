@@ -23,12 +23,12 @@ This is a retrospective summary of the current request, not a verbatim historica
 
 > Inspect the existing JobHunterAgent implementation and the supplied UC.1.1–UC.1.8 diagram. Prepare Milestone 1 documentation without replacing the application. Map each existing function to stakeholder needs, requirement text, source files and acceptance evidence. Preserve user-controlled inputs, evidence-grounded claims, verification, explicit human approval and SQLite persistence. Mark derived need/requirement IDs and missing approvals. Document one resume-to-approved-result path, its model stubs and real UI capture requirements. Record source commit, changes, checks and human-review status. Do not invent approvals, prior chats, live screenshots or successful tests.
 
-## Bounded code-generation example A — R-D03 / UC.1.3
+## Bounded code-generation example A — SR-02 / UC.1.3
 
 **Example only; not executed in this documentation session.**
 
 ```text
-Read SPEC.md R-D03 and custom_agent/handlers.py::_validate_evidence.
+Read SPEC.md SR-02 and custom_agent/handlers.py::_validate_evidence.
 Task: fix only a demonstrated non-verbatim evidence validation defect.
 Input: supplied resume text and extracted ResumeEvidence.exact_text.
 Output: valid existing state, or a controlled error when any quote is absent.
@@ -40,12 +40,12 @@ First identify the failing case; propose the minimal diff; run the focused test.
 Record actual prompt, model metadata if available, diff, tests and reviewer decision.
 ```
 
-## Bounded code-generation example B — R-D08 / UC.1.8
+## Bounded code-generation example B — SR-03 / UC.1.8
 
 **Example only; not executed in this documentation session.**
 
 ```text
-Read SPEC.md R-D08 and custom_agent/policy.py.
+Read SPEC.md SR-03 and custom_agent/policy.py.
 Task: fix only an observed approval-transition defect.
 Contract: only a currently reviewable, verified draft may become approved;
 rejection requires feedback and routes through revision and verification.
@@ -61,3 +61,11 @@ Do not generate new unrelated features or an entire replacement application.
 Date; author; requirement/action IDs; exact prompt; model/version when known; files/context supplied; resulting diff/commit; actual checks and results; human disposition; residual limitations. Never claim a reconstructed example was the original prompt. Confirm any course-mandated provenance template before final submission.
 
 Source implementation SHA: `b263727ddf51d3ab2ecff45c80fc598210c96baa`. Runtime source was copied without changes. Python 3.9 dependency installation could not satisfy the source requirements; validation uses Python 3.12, matching source CI. See VALIDATION.md for observed results.
+
+## Follow-up session — report reconciliation and local handoff
+
+Human supplied the two team PDFs and requested reading, then authorized local VS Code preparation and manual push. AI extracted report text, inspected system context and traceability figures, replaced derived IDs with report ST/SN/SR identifiers, retained source PDFs and documented evidence limits. No production code generated. No remote push performed.
+
+Actual task scope (summary, not verbatim transcript): prepare existing project locally for VS Code, reconcile course documentation with the supplied report baseline, and leave publication to the user. Preserve the fourteen report requirement statements, distinguish operational and project-governance requirements, and flag insufficient SR-08 → X.F.4 evidence.
+
+Prior provenance entries stating reports were missing describe the earlier session, before PDFs were supplied. They are preserved as historical context; the current source baseline is documented in SPEC. Instructor approval and historical developer prompts remain unverified.

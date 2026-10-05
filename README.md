@@ -2,6 +2,10 @@
 
 A local career agent that turns a user-controlled resume and a public job posting into an evidence-grounded tailored resume for human approval.
 
+## Team
+
+Giovanni Wu, Xiaolan Zhu, Jiayi Wang, Zhiyuan Yu, Jiayu Jiang (as listed in the October 1 stakeholder report).
+
 ## Milestone 1 review entry points
 
 | Review evidence | File |
@@ -14,7 +18,7 @@ A local career agent that turns a user-controlled resume and a public job postin
 | Completion criteria and remaining evidence | [Milestone checklist](docs/course/MILESTONE_CHECKLIST.md) |
 | Setup, architecture, APIs and development policy | [Implementation guide](docs/IMPLEMENTATION.md) |
 
-**Baseline status:** the supplied use-case diagram is the source for UC.1.1–UC.1.8 and X.F.1–X.F.5. The approved OpsCon text, stakeholder-needs table, and requirement IDs were not supplied. SPEC.md contains explicitly provisional derived IDs; it must be reconciled with the approved MBSE baseline before claiming criterion 2 or 4 complete.
+**Baseline sources:** the two team reports are retained under `docs/course/evidence/`. SPEC.md uses their ST01–ST06, SN-01–SN-14 and SR-01–SR-14 identifiers. Operational context follows Mission report section 3.2. Report approval/sign-off and complete stakeholder validation are separate from having a documented baseline. See SPEC for known model/implementation differences.
 
 ## Repository structure follows the system
 

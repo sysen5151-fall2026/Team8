@@ -23,3 +23,7 @@ Raw current-session outputs are retained as `evidence/validation-python.txt` and
 ## Repository transfer status
 
 Source clone succeeded. Destination GitHub connector returned 404 twice; anonymous Git access requires credentials. No destination branch was modified and no successful remote push is claimed. Local source history is retained; migration must preserve any existing destination files/history after access is granted.
+
+## Report reconciliation follow-up
+
+Report PDFs and documentation were added after the checks above. Runtime source remains unchanged. Documentation links and Git diff whitespace were checked; runtime tests were not repeated. User chose local VS Code handoff and manual push.

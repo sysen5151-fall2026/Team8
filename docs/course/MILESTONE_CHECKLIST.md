@@ -1,14 +1,12 @@
-# Milestone 1 evidence status
+# Milestone 1 evidence status after report reconciliation
 
-Status is evidence-based, not a claim of course approval.
-
-| Requested item | Prepared evidence | Status / outstanding |
+| Requested item | Local evidence | Outstanding |
 |---|---|---|
-| 1. Context-consistent repository | Preserved implementation; root README maps directories to system/action | Prepared locally; destination publication pending |
-| 2. Approved OpsCon and external inventory | CONTEXT and supplied diagram | Partial: approved narrative/inventory and sequencing decision absent |
-| 3. Walking skeleton | Existing workflow tests; demo plan; validation record | Offline evidence subject to recorded results; live UI and screenshots pending |
-| 4. Approved needs-based SPEC | Function/need/requirement/code/acceptance matrix | Partial: derived IDs require approved-baseline reconciliation |
-| 5. Course GenAI provenance | Current-session record and labeled reconstructed prompt | Partial: historical transcript and course-specific required format absent |
-| 6. Requirement-constrained generation | Bounded R-D03/R-D08 prompt examples; forward development rule | Prepared examples; does not prove historical generation constraints |
+| 1. Context-consistent repository | Existing source/history; README directory-to-action mapping | Manual destination push and remote verification |
+| 2. OpsCon/external inventory | Mission report section 3.2; C.0 and X.C.1–5 interfaces; CONTEXT | Confirm sign-off and sequence discrepancy |
+| 3. Walking skeleton | 81 workflow/API/pack tests and 18 browser helper tests passed; capture plan | Real UI execution/screenshots; distinguish initial all-stub and later implementation |
+| 4. Needs-based SPEC | Report ST/SN/SR IDs, requirement text, action/function/code/evidence matrix | Human validation and governance evidence for incomplete requirements |
+| 5. GenAI provenance | Current-session and follow-up logs; labeled prompt examples | Earlier chats and course-format check |
+| 6. Constrained generation | Bounded SR-02/SR-03 examples; future change rule | Not retrospective proof of all earlier code generation |
 
-Before submission: reconcile original need/requirement IDs and approval references; resolve UC.1.2/1.3 sequence; capture real input/match/draft/verification/approval/reopen screens; append actual prompt/review entries; publish to the accessible team repository and verify commit/files remotely.
+Do not equate modeled satisfaction relationships, requirement-quality analysis or scripted test passes with full stakeholder validation. SR-08 requires project delivery records; X.F.4 persistence is insufficient. Detailed source/evidence/status is in SPEC.
