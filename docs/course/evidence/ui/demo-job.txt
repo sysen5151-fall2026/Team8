@@ -1,0 +1,6 @@
+Backend Engineer — Team8 Demo Company (synthetic opportunity)
+Responsibilities: Build and maintain Python REST APIs, validate inputs, and document endpoints. Collaborate through Git pull requests and code reviews.
+Required: Experience with Python and FastAPI; SQL and relational databases such as PostgreSQL; unit testing with pytest; Git version control.
+Preferred: Kubernetes deployment experience.
+Eligibility: Ability to work in the United States must be confirmed by the applicant.
+This posting is a fictional course demo fixture, not a real vacancy.

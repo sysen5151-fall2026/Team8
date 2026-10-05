@@ -31,20 +31,20 @@ Materials uses `api/pack_routes.py` and `agent_runtime/application_pack/`, rathe
 6. Review the evidence, select Approve, and reopen the application to show persisted state (UC.1.8/X.F.4).
 7. If UI approval or generation fails, show the failure accurately and the offline workflow evidence; do not mark live success.
 
-## Submission screenshot evidence (pending actual demo)
+## Submission screenshot evidence — captured 2026-10-05
 
-Save real UI screenshots to `docs/course/evidence/ui/`:
+The real UI path ran with a live configured model and an isolated SQLite demo database. See [screenshot gallery and capture manifest](evidence/ui/README.md) for inputs, requirement/evidence matching, verified draft, explicit resume approval, and state recovered after an actual process restart. All input data is synthetic.
 
-| File | Capture must show | Trace |
+| File | Observed result | Trace |
 |---|---|---|
-| `01-inputs.png` | Resume selection and saved posting; redact personal information | UC.1.1 |
-| `02-match.png` | Requirements and evidence/gaps | UC.1.2–1.4 |
-| `03-draft-verification.png` | Tailored draft, evidence references and verification status | UC.1.5–1.7 |
-| `04-approved.png` | Explicitly approved material and application/run identifier | UC.1.8 |
-| `05-reopened.png` | Same identifier/state after reload or restart | X.F.4 |
+| [01-inputs.jpg](evidence/ui/01-inputs.jpg) | User-controlled target posting; uploaded resume shown in 00-resume.jpg | UC.1.1 |
+| [02-match.jpg](evidence/ui/02-match.jpg) | Match explanation and confirmation needs; original evidence in 02c-career-evidence.jpg | UC.1.2–1.4 |
+| [03-draft-verification.jpg](evidence/ui/03-draft-verification.jpg) | Tailored resume Verified and awaiting review | UC.1.5–1.7 |
+| [04-approved.jpg](evidence/ui/04-approved.jpg) | Resume item Approved, version 6 | UC.1.8 |
+| [05-reopened.jpg](evidence/ui/05-reopened.jpg) | Same item Approved, version 6 after server restart | X.F.4 |
 
-For each, record capture time, source commit, application/run ID, live vs stub model and observed outcome. A screenshot of a static preview cannot establish execution. Existing `artifacts/ui/career-copilot-*.png` are preview assets, not new milestone execution evidence. No screenshot placeholder is represented as completed evidence.
+The resume item is approved; the whole pack remains awaiting_review because the cover letter is not generated. No submission occurred. The live path uses Materials/application-pack code, not the custom `/runs` loop. UI displayed persisted approval after reopening Materials; see VALIDATION for observed limitations.
 
 ## Report baseline alignment
 
-Primary mission scenario is Mission report section 3.2.5, Approve a Tailored Resume. The original section 3.2.9 describes an all-stub initial skeleton; current source is a later implementation increment. For the demo, trace personalized output to SR-01, evidence/uncertainty to SR-02 and all user decisions to SR-03. Live screenshots remain pending. Report source PDFs are retained in evidence/.
+Primary mission scenario is Mission report section 3.2.5, Approve a Tailored Resume. The original section 3.2.9 describes an all-stub initial skeleton; current source is a later implementation increment. For the demo, trace personalized output to SR-01, evidence/uncertainty to SR-02 and all user decisions to SR-03. Live screenshot evidence is linked above. Report source PDFs are retained in evidence/.

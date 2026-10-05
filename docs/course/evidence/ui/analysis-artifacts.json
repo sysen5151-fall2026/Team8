@@ -1,0 +1,1027 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "2a7a7179-58f5-4629-bb82-897ba9094398",
+      "workflow_mode": "single_custom",
+      "artifact_type": "job_analysis",
+      "version": 1,
+      "status": "verified",
+      "content": {
+        "requirements": [
+          {
+            "atomic_text": "Experience with Python",
+            "canonical_name": "python",
+            "category": "skill",
+            "display_name": "Python",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "Experience with Python",
+            "requirement_group_id": "REQG-7647f4165ad6",
+            "requirement_id": "REQ-3774274cf856",
+            "source_text": "Experience with Python and FastAPI;",
+            "verification_mode": "resume_evidence"
+          },
+          {
+            "atomic_text": "Experience with FastAPI",
+            "canonical_name": "fastapi",
+            "category": "skill",
+            "display_name": "FastAPI",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "Experience with FastAPI",
+            "requirement_group_id": "REQG-7647f4165ad6",
+            "requirement_id": "REQ-75414e18e5a9",
+            "source_text": "Experience with Python and FastAPI;",
+            "verification_mode": "resume_evidence"
+          },
+          {
+            "atomic_text": "SQL",
+            "canonical_name": "sql",
+            "category": "skill",
+            "display_name": "SQL",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "SQL",
+            "requirement_group_id": "REQG-b277c64c22cf",
+            "requirement_id": "REQ-83687c719567",
+            "source_text": "SQL and relational databases such as PostgreSQL;",
+            "verification_mode": "resume_evidence"
+          },
+          {
+            "atomic_text": "Relational databases",
+            "canonical_name": "relational_databases",
+            "category": "skill",
+            "display_name": "Relational Databases",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "Relational databases",
+            "requirement_group_id": "REQG-b277c64c22cf",
+            "requirement_id": "REQ-94fb09545a72",
+            "source_text": "SQL and relational databases such as PostgreSQL;",
+            "verification_mode": "resume_evidence"
+          },
+          {
+            "atomic_text": "PostgreSQL",
+            "canonical_name": "postgresql",
+            "category": "skill",
+            "display_name": "PostgreSQL",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "PostgreSQL",
+            "requirement_group_id": "REQG-b277c64c22cf",
+            "requirement_id": "REQ-1c2357e4947a",
+            "source_text": "SQL and relational databases such as PostgreSQL;",
+            "verification_mode": "resume_evidence"
+          },
+          {
+            "atomic_text": "Unit testing with pytest",
+            "canonical_name": "pytest",
+            "category": "skill",
+            "display_name": "pytest",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "Unit testing with pytest",
+            "requirement_group_id": "REQG-70b71905d81d",
+            "requirement_id": "REQ-41e38d800d07",
+            "source_text": "unit testing with pytest;",
+            "verification_mode": "resume_evidence"
+          },
+          {
+            "atomic_text": "Git version control",
+            "canonical_name": "git",
+            "category": "skill",
+            "display_name": "Git Version Control",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "Git version control",
+            "requirement_group_id": "REQG-7eae4346efe2",
+            "requirement_id": "REQ-f2e2b16088be",
+            "source_text": "Git version control.",
+            "verification_mode": "resume_evidence"
+          },
+          {
+            "atomic_text": "Kubernetes deployment experience",
+            "canonical_name": "kubernetes",
+            "category": "experience",
+            "display_name": "Kubernetes Deployment",
+            "level": "preferred",
+            "minimum_years": null,
+            "original_text": "Kubernetes deployment experience",
+            "requirement_group_id": "REQG-d4bf8e657a69",
+            "requirement_id": "REQ-3cb5c8c5093a",
+            "source_text": "Kubernetes deployment experience.",
+            "verification_mode": "resume_evidence"
+          },
+          {
+            "atomic_text": "Ability to work in the United States",
+            "canonical_name": "us_work_authorization",
+            "category": "eligibility",
+            "display_name": "US Work Authorization",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "Ability to work in the United States",
+            "requirement_group_id": "REQG-cf89cb0cb401",
+            "requirement_id": "REQ-45d816c0f245",
+            "source_text": "Ability to work in the United States must be confirmed by the applicant.",
+            "verification_mode": "user_confirmation"
+          }
+        ],
+        "responsibilities": [
+          "Build and maintain Python REST APIs, validate inputs, and document endpoints.",
+          "Collaborate through Git pull requests and code reviews."
+        ],
+        "summary": "Backend Engineer opportunity at Team8 Demo Company focused on building and maintaining Python REST APIs, testing, database interaction, and Git collaboration.",
+        "title": "Backend Engineer"
+      },
+      "evidence_ids": [],
+      "verification_status": "passed",
+      "created_by": "fit-analysis:analysis-fdb25d7f-9b30-4a34-9eb0-62938ca8f49d",
+      "source_run_id": null,
+      "source_session_id": null,
+      "created_at": "2026-10-05T22:35:21.085984Z"
+    },
+    {
+      "artifact_id": "8520f906-1c01-4ff5-8f5e-1afa0ac93592",
+      "workflow_mode": "single_custom",
+      "artifact_type": "match_report",
+      "version": 1,
+      "status": "verified",
+      "content": {
+        "confirmation_requirements": [
+          {
+            "atomic_text": "Ability to work in the United States",
+            "canonical_name": "us_work_authorization",
+            "category": "eligibility",
+            "display_name": "US Work Authorization",
+            "level": "required",
+            "minimum_years": null,
+            "original_text": "Ability to work in the United States",
+            "requirement_group_id": "REQG-cf89cb0cb401",
+            "requirement_id": "REQ-45d816c0f245",
+            "source_text": "Ability to work in the United States must be confirmed by the applicant.",
+            "verification_mode": "user_confirmation"
+          }
+        ],
+        "explanation": "The candidate strongly matches the required technical stack for the Backend Engineer position, including Python, FastAPI, SQL, PostgreSQL, pytest, and Git. The preferred skill of Kubernetes deployment is missing, and US Work Authorization requires applicant confirmation.",
+        "matches": [
+          {
+            "confidence": 0.95,
+            "job_skill": "python",
+            "match_reason": "Candidate demonstrated Python experience building REST APIs during their internship and developing a job tracker project, as well as listing it in skills.",
+            "match_status": "matched",
+            "requirement_id": "REQ-3774274cf856",
+            "requirement_level": "required",
+            "resume_evidence": [
+              "Built Python REST APIs with FastAPI for an internal task-tracking application.",
+              "Developed a Python and SQL job-tracking dashboard with a browser interface.",
+              "Python, FastAPI, SQL, PostgreSQL, pytest, Git, REST APIs"
+            ],
+            "supported_years": null
+          },
+          {
+            "confidence": 0.95,
+            "job_skill": "fastapi",
+            "match_reason": "Candidate built Python REST APIs using FastAPI during an internship.",
+            "match_status": "matched",
+            "requirement_id": "REQ-75414e18e5a9",
+            "requirement_level": "required",
+            "resume_evidence": [
+              "Built Python REST APIs with FastAPI for an internal task-tracking application.",
+              "Python, FastAPI, SQL, PostgreSQL, pytest, Git, REST APIs"
+            ],
+            "supported_years": null
+          },
+          {
+            "confidence": 0.95,
+            "job_skill": "sql",
+            "match_reason": "Candidate designed SQL queries during an internship and developed a SQL-based job tracking dashboard.",
+            "match_status": "matched",
+            "requirement_id": "REQ-83687c719567",
+            "requirement_level": "required",
+            "resume_evidence": [
+              "Designed SQL queries and PostgreSQL tables for application data.",
+              "Developed a Python and SQL job-tracking dashboard with a browser interface.",
+              "Python, FastAPI, SQL, PostgreSQL, pytest, Git, REST APIs"
+            ],
+            "supported_years": null
+          },
+          {
+            "confidence": 0.9,
+            "job_skill": "relational_databases",
+            "match_reason": "Candidate designed relational PostgreSQL database tables and completed Databases coursework.",
+            "match_status": "matched",
+            "requirement_id": "REQ-94fb09545a72",
+            "requirement_level": "required",
+            "resume_evidence": [
+              "Coursework: Data Structures, Databases, Software Engineering",
+              "Designed SQL queries and PostgreSQL tables for application data."
+            ],
+            "supported_years": null
+          },
+          {
+            "confidence": 0.95,
+            "job_skill": "postgresql",
+            "match_reason": "Candidate designed PostgreSQL tables during an internship and listed PostgreSQL in their skills.",
+            "match_status": "matched",
+            "requirement_id": "REQ-1c2357e4947a",
+            "requirement_level": "required",
+            "resume_evidence": [
+              "Designed SQL queries and PostgreSQL tables for application data.",
+              "Python, FastAPI, SQL, PostgreSQL, pytest, Git, REST APIs"
+            ],
+            "supported_years": null
+          },
+          {
+            "confidence": 0.95,
+            "job_skill": "pytest",
+            "match_reason": "Candidate wrote pytest unit tests for an internal application during an internship.",
+            "match_status": "matched",
+            "requirement_id": "REQ-41e38d800d07",
+            "requirement_level": "required",
+            "resume_evidence": [
+              "Wrote pytest unit tests and used Git pull requests for code review.",
+              "Python, FastAPI, SQL, PostgreSQL, pytest, Git, REST APIs"
+            ],
+            "supported_years": null
+          },
+          {
+            "confidence": 0.95,
+            "job_skill": "git",
+            "match_reason": "Candidate used Git pull requests for code review during their internship.",
+            "match_status": "matched",
+            "requirement_id": "REQ-f2e2b16088be",
+            "requirement_level": "required",
+            "resume_evidence": [
+              "Wrote pytest unit tests and used Git pull requests for code review.",
+              "Python, FastAPI, SQL, PostgreSQL, pytest, Git, REST APIs"
+            ],
+            "supported_years": null
+          },
+          {
+            "confidence": 0.9,
+            "job_skill": "kubernetes",
+            "match_reason": "No evidence of Kubernetes or deployment experience was found on the resume.",
+            "match_status": "missing",
+            "requirement_id": "REQ-3cb5c8c5093a",
+            "requirement_level": "preferred",
+            "resume_evidence": [],
+            "supported_years": null
+          },
+          {
+            "confidence": 1.0,
+            "job_skill": "us_work_authorization",
+            "match_reason": "This requirement must be confirmed by the user.",
+            "match_status": "needs_confirmation",
+            "requirement_id": "REQ-45d816c0f245",
+            "requirement_level": "required",
+            "resume_evidence": [],
+            "supported_years": null
+          }
+        ],
+        "missing_preferred_requirements": [
+          {
+            "canonical_name": "kubernetes",
+            "minimum_years": null,
+            "original_text": "Kubernetes deployment experience"
+          }
+        ],
+        "missing_required_requirements": [],
+        "overall_score": 88.9,
+        "recommendations": [
+          "Consider highlighting any experience with containerization or Kubernetes deployments if applicable.",
+          "Confirm US work authorization status during the application process."
+        ],
+        "score_breakdown": {
+          "overall_score": 88.9,
+          "preferred_score": 0.0,
+          "required_score": 100.0
+        }
+      },
+      "evidence_ids": [],
+      "verification_status": "passed",
+      "created_by": "fit-analysis:analysis-fdb25d7f-9b30-4a34-9eb0-62938ca8f49d",
+      "source_run_id": null,
+      "source_session_id": null,
+      "created_at": "2026-10-05T22:35:21.086305Z"
+    },
+    {
+      "artifact_id": "a87046a8-f735-449c-86de-73d804efca2d",
+      "workflow_mode": "single_custom",
+      "artifact_type": "resume_analysis",
+      "version": 1,
+      "status": "verified",
+      "content": {
+        "education": [
+          "Bachelor of Science in Computer Science, Example University (May 2024)"
+        ],
+        "evidence": [
+          {
+            "evidence_id": "EXP-c3d148259b42",
+            "exact_text": "Bachelor of Science in Computer Science | Example University | May 2024",
+            "source_entry_id": "SRC-087b498fcaa2",
+            "source_section": "EDUCATION"
+          },
+          {
+            "evidence_id": "EXP-eb2d4406a5fd",
+            "exact_text": "Coursework: Data Structures, Databases, Software Engineering",
+            "source_entry_id": "SRC-087b498fcaa2",
+            "source_section": "EDUCATION"
+          },
+          {
+            "evidence_id": "EXP-a05974aa046b",
+            "exact_text": "Software Engineering Intern | Example Labs | June 2023 - May 2024",
+            "source_entry_id": "SRC-bb13c3517d2e",
+            "source_section": "EXPERIENCE"
+          },
+          {
+            "evidence_id": "EXP-caf0344462c4",
+            "exact_text": "Built Python REST APIs with FastAPI for an internal task-tracking application.",
+            "source_entry_id": "SRC-bb13c3517d2e",
+            "source_section": "EXPERIENCE"
+          },
+          {
+            "evidence_id": "EXP-4166b0934166",
+            "exact_text": "Designed SQL queries and PostgreSQL tables for application data.",
+            "source_entry_id": "SRC-bb13c3517d2e",
+            "source_section": "EXPERIENCE"
+          },
+          {
+            "evidence_id": "EXP-447156611b8d",
+            "exact_text": "Wrote pytest unit tests and used Git pull requests for code review.",
+            "source_entry_id": "SRC-bb13c3517d2e",
+            "source_section": "EXPERIENCE"
+          },
+          {
+            "evidence_id": "EXP-fb2bd46fa46b",
+            "exact_text": "Reduced duplicate API requests by 20% using a documented cache strategy.",
+            "source_entry_id": "SRC-bb13c3517d2e",
+            "source_section": "EXPERIENCE"
+          },
+          {
+            "evidence_id": "EXP-3e1f47d4556d",
+            "exact_text": "Job Tracker | January 2024 - May 2024",
+            "source_entry_id": "SRC-ed283e556ed2",
+            "source_section": "PROJECTS"
+          },
+          {
+            "evidence_id": "EXP-d06a4114d0c3",
+            "exact_text": "Developed a Python and SQL job-tracking dashboard with a browser interface.",
+            "source_entry_id": "SRC-ed283e556ed2",
+            "source_section": "PROJECTS"
+          },
+          {
+            "evidence_id": "EXP-522292d74394",
+            "exact_text": "Added input validation and documented API endpoints for student testers.",
+            "source_entry_id": "SRC-ed283e556ed2",
+            "source_section": "PROJECTS"
+          },
+          {
+            "evidence_id": "EXP-0890e6f78abf",
+            "exact_text": "Python, FastAPI, SQL, PostgreSQL, pytest, Git, REST APIs",
+            "source_entry_id": "SRC-fed26afd8d13",
+            "source_section": "SKILLS"
+          }
+        ],
+        "skills": [
+          "Python",
+          "FastAPI",
+          "SQL",
+          "PostgreSQL",
+          "pytest",
+          "Git",
+          "REST APIs"
+        ],
+        "source_entries": [
+          {
+            "end_date": "May 2024",
+            "entry_type": "education",
+            "evidence_ids": [
+              "EXP-c3d148259b42",
+              "EXP-eb2d4406a5fd"
+            ],
+            "heading": "Bachelor of Science in Computer Science",
+            "location": null,
+            "organization": "Example University",
+            "source_entry_id": "SRC-087b498fcaa2",
+            "start_date": null
+          },
+          {
+            "end_date": "May 2024",
+            "entry_type": "experience",
+            "evidence_ids": [
+              "EXP-a05974aa046b",
+              "EXP-caf0344462c4",
+              "EXP-4166b0934166",
+              "EXP-447156611b8d",
+              "EXP-fb2bd46fa46b"
+            ],
+            "heading": "Software Engineering Intern",
+            "location": null,
+            "organization": "Example Labs",
+            "source_entry_id": "SRC-bb13c3517d2e",
+            "start_date": "June 2023"
+          },
+          {
+            "end_date": "May 2024",
+            "entry_type": "project",
+            "evidence_ids": [
+              "EXP-3e1f47d4556d",
+              "EXP-d06a4114d0c3",
+              "EXP-522292d74394"
+            ],
+            "heading": "Job Tracker",
+            "location": null,
+            "organization": null,
+            "source_entry_id": "SRC-ed283e556ed2",
+            "start_date": "January 2024"
+          },
+          {
+            "end_date": null,
+            "entry_type": "skills",
+            "evidence_ids": [
+              "EXP-0890e6f78abf"
+            ],
+            "heading": null,
+            "location": null,
+            "organization": null,
+            "source_entry_id": "SRC-fed26afd8d13",
+            "start_date": null
+          }
+        ],
+        "summary": ""
+      },
+      "evidence_ids": [],
+      "verification_status": "passed",
+      "created_by": "fit-analysis:analysis-fdb25d7f-9b30-4a34-9eb0-62938ca8f49d",
+      "source_run_id": null,
+      "source_session_id": null,
+      "created_at": "2026-10-05T22:35:21.085052Z"
+    },
+    {
+      "artifact_id": "33d0a186-860e-44db-b701-d76d7bc23e04",
+      "workflow_mode": "single_custom",
+      "artifact_type": "tailored_resume",
+      "version": 1,
+      "status": "draft",
+      "content": {
+        "header": {
+          "contact_lines": [
+            "Synthetic resume for course demonstration - no real personal information"
+          ],
+          "name": "TEAM8 DEMO CANDIDATE"
+        },
+        "quality_adjustments": [
+          "Synthesized a concise 2-sentence summary aligned with Backend Engineer target requirements without duplicating existing bullets.",
+          "Normalized the comma-separated skills list into discrete supported claim entries with precise evidence linkage.",
+          "Mapped relevant target requirement IDs to experience, project, coursework, and technical skills claims.",
+          "Restored source-backed education entry SRC-32fb2d92f7c9."
+        ],
+        "schema_version": 2,
+        "sections": [
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-ef440df89b90",
+                    "evidence_ids": [
+                      "52f8282c-ff3a-42b3-a9d0-28c8f067a4b6",
+                      "4710a5e3-c7e5-40e9-986a-2d267bd4294d",
+                      "e331b2c8-6025-4dfe-8134-f5eda1a35244",
+                      "88a3210f-b4dc-4a69-8473-de73d61eaaa4"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [
+                      "REQ-3774274cf856",
+                      "REQ-75414e18e5a9",
+                      "REQ-83687c719567",
+                      "REQ-1c2357e4947a",
+                      "REQ-41e38d800d07",
+                      "REQ-f2e2b16088be"
+                    ],
+                    "text": "Backend Engineer with practical experience building and optimizing Python REST APIs using FastAPI and PostgreSQL databases. Proven ability to implement automated pytest suites and collaborate effectively through Git code reviews."
+                  }
+                ],
+                "end_date": null,
+                "entry_id": "SRC-e3730db8bd4a",
+                "heading": null,
+                "location": null,
+                "start_date": null,
+                "subheading": null
+              }
+            ],
+            "section_type": "summary",
+            "title": "Professional Summary"
+          },
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-64071884f70a",
+                    "evidence_ids": [
+                      "fece71f9-e5bd-4535-af8b-45f960d4e107"
+                    ],
+                    "source_entry_id": "SRC-32fb2d92f7c9",
+                    "target_requirement_ids": [
+                      "REQ-94fb09545a72"
+                    ],
+                    "text": "Coursework: Data Structures, Databases, Software Engineering"
+                  },
+                  {
+                    "claim_id": "CLM-4d594c24e861",
+                    "evidence_ids": [
+                      "dc5e22dc-954b-4c2f-95d3-0a1d4aaeeabb"
+                    ],
+                    "source_entry_id": "SRC-32fb2d92f7c9",
+                    "target_requirement_ids": [],
+                    "text": "Bachelor of Science in Computer Science | Example University | May 2024"
+                  }
+                ],
+                "end_date": "May 2024",
+                "entry_id": "SRC-32fb2d92f7c9",
+                "heading": "Bachelor of Science in Computer Science",
+                "location": null,
+                "start_date": null,
+                "subheading": "Example University"
+              }
+            ],
+            "section_type": "education",
+            "title": "Education"
+          },
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-2ffbea0a9f8d",
+                    "evidence_ids": [
+                      "52f8282c-ff3a-42b3-a9d0-28c8f067a4b6"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [
+                      "REQ-3774274cf856",
+                      "REQ-75414e18e5a9"
+                    ],
+                    "text": "Built Python REST APIs with FastAPI for an internal task-tracking application."
+                  },
+                  {
+                    "claim_id": "CLM-b39c0bc2c84f",
+                    "evidence_ids": [
+                      "88a3210f-b4dc-4a69-8473-de73d61eaaa4"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [],
+                    "text": "Reduced duplicate API requests by 20% using a documented cache strategy."
+                  },
+                  {
+                    "claim_id": "CLM-3a6a60f2641e",
+                    "evidence_ids": [
+                      "e331b2c8-6025-4dfe-8134-f5eda1a35244"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [
+                      "REQ-83687c719567",
+                      "REQ-94fb09545a72",
+                      "REQ-1c2357e4947a"
+                    ],
+                    "text": "Designed SQL queries and PostgreSQL tables for application data."
+                  },
+                  {
+                    "claim_id": "CLM-18c80c095ed9",
+                    "evidence_ids": [
+                      "4710a5e3-c7e5-40e9-986a-2d267bd4294d"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [
+                      "REQ-41e38d800d07",
+                      "REQ-f2e2b16088be"
+                    ],
+                    "text": "Wrote pytest unit tests and used Git pull requests for code review."
+                  }
+                ],
+                "end_date": "May 2024",
+                "entry_id": "SRC-e3730db8bd4a",
+                "heading": "Software Engineering Intern",
+                "location": null,
+                "start_date": "June 2023",
+                "subheading": "Example Labs"
+              }
+            ],
+            "section_type": "experience",
+            "title": "Experience"
+          },
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-b7cce38c77e1",
+                    "evidence_ids": [
+                      "d5db5867-edc9-4e4a-ad16-da87ce6f98b7"
+                    ],
+                    "source_entry_id": "SRC-48f46fe9287c",
+                    "target_requirement_ids": [
+                      "REQ-3774274cf856",
+                      "REQ-83687c719567"
+                    ],
+                    "text": "Developed a Python and SQL job-tracking dashboard with a browser interface."
+                  },
+                  {
+                    "claim_id": "CLM-2374e3b60654",
+                    "evidence_ids": [
+                      "38fdcc0b-f672-4f2a-83cf-45445e8af5f2"
+                    ],
+                    "source_entry_id": "SRC-48f46fe9287c",
+                    "target_requirement_ids": [],
+                    "text": "Added input validation and documented API endpoints for student testers."
+                  }
+                ],
+                "end_date": "May 2024",
+                "entry_id": "SRC-48f46fe9287c",
+                "heading": "Job Tracker",
+                "location": null,
+                "start_date": "January 2024",
+                "subheading": null
+              }
+            ],
+            "section_type": "projects",
+            "title": "Projects"
+          },
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-b277a132a818",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-3774274cf856"
+                    ],
+                    "text": "Python"
+                  },
+                  {
+                    "claim_id": "CLM-10c5a0a931af",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-75414e18e5a9"
+                    ],
+                    "text": "FastAPI"
+                  },
+                  {
+                    "claim_id": "CLM-8e5f17524da6",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-83687c719567"
+                    ],
+                    "text": "SQL"
+                  },
+                  {
+                    "claim_id": "CLM-609ef5b44a6a",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-1c2357e4947a"
+                    ],
+                    "text": "PostgreSQL"
+                  },
+                  {
+                    "claim_id": "CLM-b3282d13d4c0",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-41e38d800d07"
+                    ],
+                    "text": "pytest"
+                  },
+                  {
+                    "claim_id": "CLM-84ea3309b0e0",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-f2e2b16088be"
+                    ],
+                    "text": "Git"
+                  },
+                  {
+                    "claim_id": "CLM-cffe60639ea4",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [],
+                    "text": "REST APIs"
+                  }
+                ],
+                "end_date": null,
+                "entry_id": "SRC-b99e21045975",
+                "heading": "SKILLS",
+                "location": null,
+                "start_date": null,
+                "subheading": null
+              }
+            ],
+            "section_type": "skills",
+            "title": "Skills"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "04245b23-cedd-4794-b243-9e4540cb3021",
+        "38fdcc0b-f672-4f2a-83cf-45445e8af5f2",
+        "4710a5e3-c7e5-40e9-986a-2d267bd4294d",
+        "52f8282c-ff3a-42b3-a9d0-28c8f067a4b6",
+        "88a3210f-b4dc-4a69-8473-de73d61eaaa4",
+        "d5db5867-edc9-4e4a-ad16-da87ce6f98b7",
+        "dc5e22dc-954b-4c2f-95d3-0a1d4aaeeabb",
+        "e331b2c8-6025-4dfe-8134-f5eda1a35244",
+        "fece71f9-e5bd-4535-af8b-45f960d4e107"
+      ],
+      "verification_status": "failed",
+      "created_by": "pack:9f059a8d-8e2e-4e6c-a36a-ee4836785c32:d36da260-b46e-4491-864a-7c45687da9f9",
+      "source_run_id": null,
+      "source_session_id": null,
+      "created_at": "2026-10-05T22:36:28.953228Z"
+    },
+    {
+      "artifact_id": "39e7cf7b-7a2f-4827-9346-0b128a9af224",
+      "workflow_mode": "single_custom",
+      "artifact_type": "tailored_resume",
+      "version": 2,
+      "status": "approved",
+      "content": {
+        "header": {
+          "contact_lines": [
+            "Synthetic resume for course demonstration - no real personal information"
+          ],
+          "name": "TEAM8 DEMO CANDIDATE"
+        },
+        "quality_adjustments": [
+          "Revised professional summary into natural prose grounded strictly in verifiable facts from the original resume.",
+          "Preserved complete skills, experience, education, and project structures with appropriate requirement mappings.",
+          "Removed a summary that remained unsupported after verification."
+        ],
+        "schema_version": 2,
+        "sections": [
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-64071884f70a",
+                    "evidence_ids": [
+                      "fece71f9-e5bd-4535-af8b-45f960d4e107"
+                    ],
+                    "source_entry_id": "SRC-32fb2d92f7c9",
+                    "target_requirement_ids": [
+                      "REQ-94fb09545a72"
+                    ],
+                    "text": "Coursework: Data Structures, Databases, Software Engineering"
+                  },
+                  {
+                    "claim_id": "CLM-10a840b110f0",
+                    "evidence_ids": [
+                      "dc5e22dc-954b-4c2f-95d3-0a1d4aaeeabb"
+                    ],
+                    "source_entry_id": "SRC-32fb2d92f7c9",
+                    "target_requirement_ids": [],
+                    "text": "Bachelor of Science in Computer Science | Example University | May 2024"
+                  }
+                ],
+                "end_date": "May 2024",
+                "entry_id": "SRC-32fb2d92f7c9",
+                "heading": "Bachelor of Science in Computer Science",
+                "location": null,
+                "start_date": null,
+                "subheading": "Example University"
+              }
+            ],
+            "section_type": "education",
+            "title": "Education"
+          },
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-2ffbea0a9f8d",
+                    "evidence_ids": [
+                      "52f8282c-ff3a-42b3-a9d0-28c8f067a4b6"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [
+                      "REQ-3774274cf856",
+                      "REQ-75414e18e5a9"
+                    ],
+                    "text": "Built Python REST APIs with FastAPI for an internal task-tracking application."
+                  },
+                  {
+                    "claim_id": "CLM-b39c0bc2c84f",
+                    "evidence_ids": [
+                      "88a3210f-b4dc-4a69-8473-de73d61eaaa4"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [],
+                    "text": "Reduced duplicate API requests by 20% using a documented cache strategy."
+                  },
+                  {
+                    "claim_id": "CLM-3a6a60f2641e",
+                    "evidence_ids": [
+                      "e331b2c8-6025-4dfe-8134-f5eda1a35244"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [
+                      "REQ-83687c719567",
+                      "REQ-94fb09545a72",
+                      "REQ-1c2357e4947a"
+                    ],
+                    "text": "Designed SQL queries and PostgreSQL tables for application data."
+                  },
+                  {
+                    "claim_id": "CLM-18c80c095ed9",
+                    "evidence_ids": [
+                      "4710a5e3-c7e5-40e9-986a-2d267bd4294d"
+                    ],
+                    "source_entry_id": "SRC-e3730db8bd4a",
+                    "target_requirement_ids": [
+                      "REQ-41e38d800d07",
+                      "REQ-f2e2b16088be"
+                    ],
+                    "text": "Wrote pytest unit tests and used Git pull requests for code review."
+                  }
+                ],
+                "end_date": "May 2024",
+                "entry_id": "SRC-e3730db8bd4a",
+                "heading": "Software Engineering Intern",
+                "location": null,
+                "start_date": "June 2023",
+                "subheading": "Example Labs"
+              }
+            ],
+            "section_type": "experience",
+            "title": "Experience"
+          },
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-b7cce38c77e1",
+                    "evidence_ids": [
+                      "d5db5867-edc9-4e4a-ad16-da87ce6f98b7"
+                    ],
+                    "source_entry_id": "SRC-48f46fe9287c",
+                    "target_requirement_ids": [
+                      "REQ-3774274cf856",
+                      "REQ-83687c719567"
+                    ],
+                    "text": "Developed a Python and SQL job-tracking dashboard with a browser interface."
+                  },
+                  {
+                    "claim_id": "CLM-2374e3b60654",
+                    "evidence_ids": [
+                      "38fdcc0b-f672-4f2a-83cf-45445e8af5f2"
+                    ],
+                    "source_entry_id": "SRC-48f46fe9287c",
+                    "target_requirement_ids": [],
+                    "text": "Added input validation and documented API endpoints for student testers."
+                  }
+                ],
+                "end_date": "May 2024",
+                "entry_id": "SRC-48f46fe9287c",
+                "heading": "Job Tracker",
+                "location": null,
+                "start_date": "January 2024",
+                "subheading": null
+              }
+            ],
+            "section_type": "projects",
+            "title": "Projects"
+          },
+          {
+            "entries": [
+              {
+                "bullets": [
+                  {
+                    "claim_id": "CLM-b277a132a818",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-3774274cf856"
+                    ],
+                    "text": "Python"
+                  },
+                  {
+                    "claim_id": "CLM-10c5a0a931af",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-75414e18e5a9"
+                    ],
+                    "text": "FastAPI"
+                  },
+                  {
+                    "claim_id": "CLM-8e5f17524da6",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-83687c719567"
+                    ],
+                    "text": "SQL"
+                  },
+                  {
+                    "claim_id": "CLM-609ef5b44a6a",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-1c2357e4947a"
+                    ],
+                    "text": "PostgreSQL"
+                  },
+                  {
+                    "claim_id": "CLM-b3282d13d4c0",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-41e38d800d07"
+                    ],
+                    "text": "pytest"
+                  },
+                  {
+                    "claim_id": "CLM-84ea3309b0e0",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [
+                      "REQ-f2e2b16088be"
+                    ],
+                    "text": "Git"
+                  },
+                  {
+                    "claim_id": "CLM-cffe60639ea4",
+                    "evidence_ids": [
+                      "04245b23-cedd-4794-b243-9e4540cb3021"
+                    ],
+                    "source_entry_id": "SRC-b99e21045975",
+                    "target_requirement_ids": [],
+                    "text": "REST APIs"
+                  }
+                ],
+                "end_date": null,
+                "entry_id": "SRC-b99e21045975",
+                "heading": "SKILLS",
+                "location": null,
+                "start_date": null,
+                "subheading": null
+              }
+            ],
+            "section_type": "skills",
+            "title": "Skills"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "04245b23-cedd-4794-b243-9e4540cb3021",
+        "38fdcc0b-f672-4f2a-83cf-45445e8af5f2",
+        "4710a5e3-c7e5-40e9-986a-2d267bd4294d",
+        "52f8282c-ff3a-42b3-a9d0-28c8f067a4b6",
+        "88a3210f-b4dc-4a69-8473-de73d61eaaa4",
+        "d5db5867-edc9-4e4a-ad16-da87ce6f98b7",
+        "dc5e22dc-954b-4c2f-95d3-0a1d4aaeeabb",
+        "e331b2c8-6025-4dfe-8134-f5eda1a35244",
+        "fece71f9-e5bd-4535-af8b-45f960d4e107"
+      ],
+      "verification_status": "passed",
+      "created_by": "pack:9f059a8d-8e2e-4e6c-a36a-ee4836785c32:d36da260-b46e-4491-864a-7c45687da9f9",
+      "source_run_id": null,
+      "source_session_id": null,
+      "created_at": "2026-10-05T22:36:39.447760Z"
+    }
+  ]
+}

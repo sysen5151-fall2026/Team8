@@ -1,0 +1,85 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "05c746d5-3134-422a-8202-75735cfaf27c",
+      "evidence_version_id": "04245b23-cedd-4794-b243-9e4540cb3021",
+      "claim_text": "Python, FastAPI, SQL, PostgreSQL, pytest, Git, REST APIs",
+      "source_type": "resume",
+      "source_section": "SKILLS",
+      "version_hash": "974ae92f50bffe6953ebfda19cb115ac5447b1109d9824dd5528f69ff30e80f0",
+      "confirmation_label": "Confirmed at generation"
+    },
+    {
+      "evidence_id": "4451dc18-5221-49e3-bf31-3a0a1fc6a60a",
+      "evidence_version_id": "d5db5867-edc9-4e4a-ad16-da87ce6f98b7",
+      "claim_text": "Developed a Python and SQL job-tracking dashboard with a browser interface.",
+      "source_type": "resume",
+      "source_section": "PROJECTS",
+      "version_hash": "e8139ac99b68e62e82807ede17ac02a45a1aa17e132e5730523081828c5dc442",
+      "confirmation_label": "Confirmed at generation"
+    },
+    {
+      "evidence_id": "25f21b7a-6e67-441c-a70f-70a846f7f104",
+      "evidence_version_id": "52f8282c-ff3a-42b3-a9d0-28c8f067a4b6",
+      "claim_text": "Built Python REST APIs with FastAPI for an internal task-tracking application.",
+      "source_type": "resume",
+      "source_section": "EXPERIENCE",
+      "version_hash": "d80884e885b718e8fd5a075a4b79b2cabc4a1a943c48cac7444fc621936c0d08",
+      "confirmation_label": "Confirmed at generation"
+    },
+    {
+      "evidence_id": "7f8227ac-e9b1-4f27-af0e-0a04d3438251",
+      "evidence_version_id": "4710a5e3-c7e5-40e9-986a-2d267bd4294d",
+      "claim_text": "Wrote pytest unit tests and used Git pull requests for code review.",
+      "source_type": "resume",
+      "source_section": "EXPERIENCE",
+      "version_hash": "19e3cac900a3c3642ad9b933b464a8d6415e14cfdb490e2780655528402fe31b",
+      "confirmation_label": "Confirmed at generation"
+    },
+    {
+      "evidence_id": "df7c9df3-d5c1-45d6-9e70-c1aafa6e0014",
+      "evidence_version_id": "e331b2c8-6025-4dfe-8134-f5eda1a35244",
+      "claim_text": "Designed SQL queries and PostgreSQL tables for application data.",
+      "source_type": "resume",
+      "source_section": "EXPERIENCE",
+      "version_hash": "5ad10a8fe5386244c861e0c81ca90f87dfd0966026f6bceae49c4112352be451",
+      "confirmation_label": "Confirmed at generation"
+    },
+    {
+      "evidence_id": "a47d3e1e-3bbc-46b4-ae37-db13cfd73add",
+      "evidence_version_id": "fece71f9-e5bd-4535-af8b-45f960d4e107",
+      "claim_text": "Coursework: Data Structures, Databases, Software Engineering",
+      "source_type": "resume",
+      "source_section": "EDUCATION",
+      "version_hash": "f541b52c93d395b867f6f76b95fea29c9519211d13ca91adbc25f111f0c98d92",
+      "confirmation_label": "Confirmed at generation"
+    },
+    {
+      "evidence_id": "b240f0b6-679a-4b24-ac04-4d80db289e12",
+      "evidence_version_id": "dc5e22dc-954b-4c2f-95d3-0a1d4aaeeabb",
+      "claim_text": "Bachelor of Science in Computer Science | Example University | May 2024",
+      "source_type": "resume",
+      "source_section": "EDUCATION",
+      "version_hash": "2d3039215c6ced9b8d0167e79c75e3e4d7fc4ddf37b7f9e0325102184dd66fc7",
+      "confirmation_label": "Confirmed at generation"
+    },
+    {
+      "evidence_id": "491377b4-f244-4138-a594-49dc9c4aa310",
+      "evidence_version_id": "88a3210f-b4dc-4a69-8473-de73d61eaaa4",
+      "claim_text": "Reduced duplicate API requests by 20% using a documented cache strategy.",
+      "source_type": "resume",
+      "source_section": "EXPERIENCE",
+      "version_hash": "ac595cd3b7181cebc1805b1d1a3714ce61b8e648c3792abd41289e64dd8e4721",
+      "confirmation_label": "Confirmed at generation"
+    },
+    {
+      "evidence_id": "74e1d912-26bd-4190-a04a-683d7614dce5",
+      "evidence_version_id": "38fdcc0b-f672-4f2a-83cf-45445e8af5f2",
+      "claim_text": "Added input validation and documented API endpoints for student testers.",
+      "source_type": "resume",
+      "source_section": "PROJECTS",
+      "version_hash": "ee28b9998c73acf342381900c6364143768beec1ab579f1d7f92e095c3d4fadc",
+      "confirmation_label": "Confirmed at generation"
+    }
+  ]
+}

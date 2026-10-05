@@ -142,7 +142,7 @@ async function renderApplication(id) {
 }
 
 async function saveJob(event) {
-  event.preventDefault(); const form = new FormData(event.currentTarget);
+  event.preventDefault(); const submittedForm = event.currentTarget; const form = new FormData(submittedForm);
   const jd = String(form.get("job_description") || "").trim(); if (!jd) return;
   const sourceUrl = String(form.get("source_url") || "").trim() || null;
   let sourceSite = "web";
@@ -160,7 +160,7 @@ async function saveJob(event) {
       location: String(form.get("location") || "").trim() || null,
       raw_page_text: null, cleaned_job_description: jd,
       extraction_metadata: { source: "manual_web" }, reopen_existing: true });
-    $("#job-dialog").close(); event.currentTarget.reset();
+    $("#job-dialog").close(); submittedForm.reset();
     state.selectedApplication = result.application.application_id;
     localStorage.setItem("northstar.application", state.selectedApplication);
     await loadApplications(); toast("Job workspace saved.", "success");
@@ -445,10 +445,10 @@ $("#generate-pack").addEventListener("click", async () => {
 });
 $("#new-evidence").addEventListener("click", () => $("#evidence-dialog").showModal());
 $("#evidence-form").addEventListener("submit", async (event) => {
-  event.preventDefault(); const values = new FormData(event.currentTarget);
+  event.preventDefault(); const submittedForm = event.currentTarget; const values = new FormData(submittedForm);
   try {
     await api.createEvidence({ category: String(values.get("category")), claim_text: String(values.get("claim_text") || "").trim(), source_type: "user_attested", source_reference: null, exact_quote: null, source_section: null, employer_or_project: String(values.get("employer_or_project") || "").trim() || null, role: null, start_date: null, end_date: null, technologies: [], metrics: [], tags: [] });
-    $("#evidence-dialog").close(); event.currentTarget.reset(); await loadEvidence(); toast("Evidence candidate saved. Confirm it before use.", "success");
+    $("#evidence-dialog").close(); submittedForm.reset(); await loadEvidence(); toast("Evidence candidate saved. Confirm it before use.", "success");
   } catch (error) { toast(error.message, "error"); }
 });
 
