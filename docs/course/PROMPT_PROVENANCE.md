@@ -2,7 +2,7 @@
 
 ## Evidence boundaries
 
-This records the current assistance session on 2026-10-05, not an invented historical transcript. Earlier development chats have not been supplied. Source Git commits describe implementation changes but do not prove the exact prompts, model settings or human reviews that produced them. Backfill earlier entries only from real retained records.
+This records the current assistance session on 2026-10-05, not an invented historical transcript. Selected retained development/support chats were inspected on October 6, 2026; a complete historical transcript is not included. Source Git commits describe implementation changes but do not prove the exact prompts, model settings or human reviews that produced them. The short excerpts below come from real retained user messages.
 
 ## Current session record
 
@@ -16,6 +16,18 @@ This records the current assistance session on 2026-10-05, not an invented histo
 | Change scope | Documentation and copied source images; existing runtime retained. No new production workflow generated. |
 | Human review | Pending team review, requirement-baseline reconciliation and course-format confirmation. |
 | Missing evidence | Approved needs/requirements and OpsCon; historical chats; actual live UI captures; destination repository access. |
+
+## Selected actual user prompts — English translations
+
+These short excerpts are translated from retained user messages about developing and running JobHunterAgent. Spelling and wording are normalized in English; these are translations, not verbatim English originals. They document incremental setup and troubleshooting, rather than the original full-project generation prompt. Requirement links below are retrospective traceability annotations, not wording present in the original prompts.
+
+| Date (America/New_York) | User prompt translated into English | Context and traceability |
+|---|---|---|
+| September 30, 2026 | “I updated the project and cloned the new version from GitHub, but Analyze still fails on this computer. Could it be the old virtual environment? Please check.” | Environment troubleshooting for the analysis path, UC.1.2–1.4; supports implementation/support readiness under SR-09. |
+| October 5, 2026 | “Please configure my .env to use Google Gemini 3.7 Flash through the OpenAI-compatible interface. I will paste the API key myself.” | Configure the existing external-model interface, X.F.3; relates to SR-09/SR-11 interface documentation, without establishing provider approval. No key is included. |
+| October 5, 2026 | “Okay, now set up the environment again and start the backend.” | Run the existing implementation for local verification; supports the walking-skeleton execution evidence. |
+
+Source records: retained Codex conversation `01a0ef02-bc29-7443-8bea-e56583c77ef5` (September 30 troubleshooting message, 15:58:47 UTC), and conversation `01a10d7c-90f0-7de3-8c91-26a7734a3920` (October 5 configuration/start messages, 19:25:56 and 19:27:41 UTC). Only the user-request text was selected; IDE context, credentials and unrelated chat content are excluded. These excerpts are not evidence that all historical AI-generated code was constrained by the approved specification. The separately labeled examples below demonstrate the bounded prompting approach.
 
 ## Presentation-ready consolidated prompt (reconstructed example)
 
@@ -72,7 +84,7 @@ Prior provenance entries stating reports were missing describe the earlier sessi
 
 ## Destination correction
 
-The user corrected the destination to `sysen5151-fall2026/Team8`. Earlier `lanlanZ7/SYSEN5151_Team8` entries describe the original destination and successful user push to that personal repository. The local origin now points to the course repository; previous-target retains the earlier remote. Course destination publication remains pending user Git authentication and push.
+The user corrected the destination to `sysen5151-fall2026/Team8`. Earlier `lanlanZ7/SYSEN5151_Team8` entries describe the original destination and successful user push to that personal repository. The local origin now points to the course repository; previous-target retains the earlier remote. The user subsequently pushed the course branch; the GitHub branch history was inspected and confirmed commit `21c7516` on `milestone-1-import`.
 
 
 ## Follow-up: live UI screenshots and bounded fix — 2026-10-05
@@ -82,3 +94,7 @@ User request: run the existing version and fill the required screenshots. Operat
 Actual scoped implementation instruction used for the discovered defect: preserve the existing job/evidence input behavior under SR-01/SR-03; capture the submitted form before asynchronous requests so successful saves can reset the form and refresh the UI; update the script cache version. Limit changes to the affected submit handlers and asset reference. Preserve validation and existing endpoints. Verify the real save flow and existing frontend/helper checks. This records the current bounded change, not a reconstruction of historical code-generation prompts.
 
 Changed web_app/app.js and web_app/index.html. Existing Python frontend checks: 6 passed; JS helper checks: 18 passed. Captures use a live configured model, not stubs. Resume approved at item version 6; entire pack is not approved. No credentials or private original database records included. Remaining presentation/requirement acceptance decisions belong to the team. No remote push performed by this follow-up.
+
+## Submission language update — October 6, 2026
+
+User requested an English-only submission, a small selection of actual development prompts translated into English, and deletion of PRESENTATION_ZH.md. Translated the screenshot guide and captions, removed the presentation file and its README link, and added the three retained user-message excerpts above. Reviewed the course Markdown for remaining non-English text and broken local links. No runtime code changed in this update.
