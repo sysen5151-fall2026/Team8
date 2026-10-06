@@ -1,35 +1,35 @@
-# 真实 UI 演示截图与证据
+# Live UI demonstration screenshots and evidence
 
-2026-10-05，使用现有项目在 `http://127.0.0.1:8001/app` 运行独立演示数据库。简历和职位均为合成数据；模型调用真实执行，没有使用模型 stub。原始浏览器截图未改图。
+On October 5, 2026, the existing application ran at `http://127.0.0.1:8001/app` with an isolated demonstration database. Resume and job inputs were synthetic. Model calls were live, without model stubs. Original browser screenshots are unedited.
 
-| 截图 | 操作 / 观察结果 | Action | Need / Requirement |
+| Screenshot | Action / observed result | Action | Need / Requirement |
 |---|---|---|---|
-| [00-resume.jpg](00-resume.jpg) | Settings：上传合成简历 | X.F.5 / UC.1.1 | SN-01 / SR-01 |
-| [01-inputs.jpg](01-inputs.jpg) | 填写目标岗位与职位描述 | X.F.1–2 / UC.1.1 | SN-01 / SR-01 |
-| [01b-saved-job.jpg](01b-saved-job.jpg) | 岗位保存后的工作区 | UC.1.1 | SN-03 / SR-03 |
-| [02-match-score.jpg](02-match-score.jpg) | 真实模型分析结果：89% | UC.1.2–1.4 | SN-01–02 / SR-01–02 |
-| [02-match.jpg](02-match.jpg) | 匹配报告与待用户确认事项 | UC.1.2–1.4 | SN-02 / SR-02 |
-| [02c-career-evidence.jpg](02c-career-evidence.jpg) | 从简历导入的原文证据 | UC.1.3 | SN-02 / SR-02 |
-| [03-draft-verification.jpg](03-draft-verification.jpg) | 生成简历：Verified、等待审阅 | UC.1.5–1.7 | SN-01–02 / SR-01–02 |
-| [03b-tailored-draft.jpg](03b-tailored-draft.jpg) | 真实 UI 中打开定制草稿 | UC.1.5–1.7 | SN-01–02 / SR-01–02 |
-| [04-approved.jpg](04-approved.jpg) | 点击 Approve 后简历条目 Approved，版本 6 | UC.1.8 | SN-03 / SR-03 |
-| [05-reopened.jpg](05-reopened.jpg) | 重启服务后同一条目仍 Approved，版本 6 | X.F.4 | SN-03 / SR-03 |
+| [00-resume.jpg](00-resume.jpg) | Settings: upload a synthetic resume | X.F.5 / UC.1.1 | SN-01 / SR-01 |
+| [01-inputs.jpg](01-inputs.jpg) | Enter the target role and job description | X.F.1–2 / UC.1.1 | SN-01 / SR-01 |
+| [01b-saved-job.jpg](01b-saved-job.jpg) | Workspace after saving the job | UC.1.1 | SN-03 / SR-03 |
+| [02-match-score.jpg](02-match-score.jpg) | Live model analysis: 89% match score | UC.1.2–1.4 | SN-01–02 / SR-01–02 |
+| [02-match.jpg](02-match.jpg) | Match report and items requiring user confirmation | UC.1.2–1.4 | SN-02 / SR-02 |
+| [02c-career-evidence.jpg](02c-career-evidence.jpg) | Original evidence imported from the resume | UC.1.3 | SN-02 / SR-02 |
+| [03-draft-verification.jpg](03-draft-verification.jpg) | Generated resume: Verified and awaiting review | UC.1.5–1.7 | SN-01–02 / SR-01–02 |
+| [03b-tailored-draft.jpg](03b-tailored-draft.jpg) | Open the tailored draft in the live UI | UC.1.5–1.7 | SN-01–02 / SR-01–02 |
+| [04-approved.jpg](04-approved.jpg) | Resume item Approved, version 6, after selecting Approve | UC.1.8 | SN-03 / SR-03 |
+| [05-reopened.jpg](05-reopened.jpg) | Same item remains Approved, version 6, after server restart | X.F.4 | SN-03 / SR-03 |
 
-## 演讲推荐顺序
+## Recommended demonstration sequence
 
-输入 → 匹配与证据 → 核验草稿 → 用户批准 → 重启后恢复。说明这证明一个简历端到端路径，不代表全部 stakeholder requirements 已通过验证。
+Inputs → matching and evidence → verified draft → user approval → recovery after restart. This demonstrates one end-to-end resume path; it does not establish acceptance of every stakeholder requirement.
 
-![用户输入](01-inputs.jpg)
+![User-controlled inputs](01-inputs.jpg)
 
-![证据与不确定性](02-match.jpg)
+![Evidence and uncertainty](02-match.jpg)
 
-![等待审阅且核验通过](03-draft-verification.jpg)
+![Verified and awaiting review](03-draft-verification.jpg)
 
-![用户批准](04-approved.jpg)
+![User approval](04-approved.jpg)
 
-![重启后恢复](05-reopened.jpg)
+![Recovery after restart](05-reopened.jpg)
 
-## 运行身份与边界
+## Run identifiers and scope
 
 - Source application baseline: `b263727ddf51d3ab2ecff45c80fc598210c96baa`; documentation baseline: `e2faa8a`; this capture also includes the scoped form-reset/cache fix in `web_app/app.js` and `web_app/index.html`.
 - Model: `gemini-3.7-flash`; configured provider host: `generativelanguage.googleapis.com`. Secrets are not included.
@@ -42,9 +42,9 @@
 - Approval persisted before the UI immediately refreshed; Materials was reopened to display the saved result. Restart then confirmed SQLite recovery.
 - Draft UI exposes structured metadata and clips long content in a scrollable area; this is the actual current UI.
 
-## 补充可审查资料
+## Additional reviewable evidence
 
-[合成输入简历](demo-resume.pdf)、[合成岗位](demo-job.txt)、[应用导出的定制简历](tailored-resume.pdf)、[导出 PDF 的渲染预览](03c-exported-resume.png)。PNG 是 PDF 渲染，不是浏览器截图。`02b-resume-evidence.jpg` 是补充的简历分析视图。
+[Synthetic input resume](demo-resume.pdf), [synthetic job](demo-job.txt), [application-exported tailored resume](tailored-resume.pdf), and [rendered PDF preview](03c-exported-resume.png). The PNG is a PDF rendering, not a browser screenshot. `02b-resume-evidence.jpg` is a supplementary resume-analysis view.
 
 API evidence: [application](application.json), [analysis](analysis-artifacts.json), [pack after approval](pack-after-approval.json), [events](pack-events.json), [claim evidence](claim-evidence.json), [item versions](item-versions.json). These exports refer only to the synthetic demo.
 
