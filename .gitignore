@@ -1,13 +1,33 @@
 .venv/
+*.egg-info/
+/build/
+/dist/
 .env
 evals/human_quality_review/*.local.json
 __pycache__/
-.pytest_cache/
 *.pyc
 *.db
+*.db-*
 *.sqlite
 *.sqlite-*
 *.sqlite3
-.pytest-tmp*/
+*.sqlite3-*
+/.cache/
+.pytest*/
 .release-local/
 uploads/
+.browser-sessions/
+artifacts/browser-eval/
+/tmp/
+
+# Detailed test reports, plans and measurements stay local; docs/evaluation-report.md
+# is the one published summary.
+/docs/diagnostics/
+/docs/benchmarks/
+/docs/specs/
+/E2E_*.md
+/OPTIMIZATION_STATUS_*.md
+
+# Local frontend design references
+/design/
+.codex-runs/

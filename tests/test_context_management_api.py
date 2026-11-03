@@ -5,18 +5,18 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from agent_runtime.context.snapshots import (
+from eregion.runtime.context.snapshots import (
     ContextBlockManifest,
     ContextSnapshot,
     MemorySnapshotRef,
     SkillSnapshotRef,
 )
-from agent_runtime.context.types import ContextBlockKind, ContextTrustLevel
-from agent_runtime.memory import MemoryProvenance, MemoryScope, MemoryType
-from agent_runtime.sessions.events import SessionEvent, SessionEventType
-from agent_runtime.sessions.state import SessionState
-from api.main import create_app
-from api.session_dependencies import SessionRuntime, create_session_runtime
+from eregion.runtime.context.types import ContextBlockKind, ContextTrustLevel
+from eregion.runtime.memory import MemoryProvenance, MemoryScope, MemoryType
+from eregion.runtime.sessions.events import SessionEvent, SessionEventType
+from eregion.runtime.sessions.state import SessionState
+from eregion.api.main import create_app
+from eregion.api.session_dependencies import SessionRuntime, create_session_runtime
 
 
 def write_skill(
@@ -51,7 +51,7 @@ def write_skill(
 @pytest.fixture
 def context_client(tmp_path):
     url = f"sqlite:///{(tmp_path / 'context-api.sqlite').as_posix()}"
-    runtime = create_session_runtime(database_url=url, model=object())
+    runtime = create_session_runtime(migrate_schema=True, database_url=url, model=object())
     app = create_app(run_service=object(), session_runtime=runtime)
     with TestClient(app, raise_server_exceptions=False) as client:
         yield client, runtime, tmp_path
@@ -81,7 +81,8 @@ def test_memory_owner_scope_governance_and_public_contract(context_client):
         payload["memory_id"], owner_id=runtime.owner_resolver.resolve().owner_id
     )
     assert stored.provenance[0].source_type == "explicit_user"
-    assert stored.scope_id == runtime.owner_resolver.resolve().profile_id
+    # Memory upgrade stage 1: USER memory is scoped to the owner ID (profile ID is a legacy alias).
+    assert stored.scope_id == runtime.owner_resolver.resolve().owner_id
 
     session = client.post(
         "/sessions", json={"capability_profile": "job_assistant_readonly"}

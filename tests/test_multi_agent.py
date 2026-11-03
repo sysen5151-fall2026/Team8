@@ -1,27 +1,27 @@
 """Deterministic, model-free task graph and isolation tests."""
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 
 import pytest
 
-from api.db import create_database, upgrade_database
-from agent_runtime.multi_agent.context import AgentContextPolicy
-from agent_runtime.multi_agent.errors import InvalidPlanError, LeaseConflictError, TaskConflictError
-from agent_runtime.multi_agent.policy import AgentPlanValidator
-from agent_runtime.multi_agent.registry import AgentWorkerRegistry
-from agent_runtime.multi_agent.repository import AgentTaskRepository
-from agent_runtime.multi_agent.scheduler import AgentTaskScheduler
-from agent_runtime.multi_agent.types import (
+from eregion.api.db import create_database
+from eregion.runtime.coordination.context import AgentContextPolicy
+from eregion.runtime.coordination.errors import InvalidPlanError, LeaseConflictError, TaskConflictError
+from eregion.runtime.coordination.policy import AgentPlanValidator
+from eregion.runtime.coordination.registry import AgentWorkerRegistry
+from eregion.runtime.coordination.repository import AgentTaskRepository
+from eregion.runtime.coordination.scheduler import AgentTaskScheduler
+from eregion.runtime.coordination.types import (
     AgentPlan, AgentTaskResult, DependencyType, MultiAgentBudget, OutputArtifact,
     TaskDependencySpec, TaskSpec, TaskStatus,
 )
-from agent_runtime.sessions.clock import FakeClock
-from agent_runtime.sessions.events import SessionEvent, SessionEventType
-from agent_runtime.sessions.repository import SessionRepository
-from agent_runtime.sessions.state import SessionMessageDraft, SessionState, SessionMessageVisibility
-from agent_runtime.tools.messages import AgentMessage
+from eregion.runtime.sessions.clock import FakeClock
+from eregion.runtime.sessions.events import SessionEvent, SessionEventType
+from eregion.runtime.sessions.repository import SessionRepository
+from eregion.runtime.sessions.state import SessionMessageDraft, SessionState
+from eregion.runtime.tools.messages import AgentMessage
 
 
 class EchoWorker:
@@ -76,6 +76,91 @@ def validate(plan):
     return AgentPlanValidator(worker_types=frozenset({"echo", "fail"}),
         registered_tools=frozenset(), parent_tools=frozenset(),
         session_tools=frozenset()).validate(plan)
+
+
+@pytest.mark.parametrize("limit,expected_calls", [(0, 0), (1, 1)])
+def test_model_budget_is_reserved_before_calls_and_survives_retry(setup, limit, expected_calls):
+    from eregion.runtime.coordination.model_usage import invoke_model
+    _, _, tasks, _, workers, scheduler = setup
+    calls = []
+    def provider():
+        calls.append(1)
+        raise RuntimeError("Provider failed after accepting the request")
+    workers.get("echo").execute = lambda *args: invoke_model(provider)
+    plan = make_plan()
+    plan.budget = MultiAgentBudget(max_model_calls=limit)
+    root = tasks.create_plan(plan, validate(plan))
+    failed = scheduler.run_one(root.task_id)
+    assert failed.status == TaskStatus.FAILED
+    assert len(calls) == expected_calls
+    tasks.retry(root.task_id, expected_version=failed.version)
+    failed = scheduler.run_one(root.task_id)
+    assert failed.error_code == "budget_exceeded"
+    assert len(calls) == expected_calls
+
+
+def test_parallel_workers_share_one_model_budget(setup):
+    from concurrent.futures import ThreadPoolExecutor
+    from eregion.runtime.coordination.model_usage import invoke_model
+    _, _, tasks, _, workers, scheduler = setup
+    calls = []
+    def provider():
+        calls.append(1)
+        return "Done"
+    workers.get("echo").execute = lambda *args: AgentTaskResult(summary=invoke_model(provider))
+    plan = make_plan(second=True)
+    plan.dependencies = []
+    plan.tasks[1].input_from_tasks = {}
+    plan.budget = MultiAgentBudget(max_model_calls=1)
+    root = tasks.create_plan(plan, validate(plan))
+    ids = [root.task_id, tasks.children(root.task_id)[0].task_id]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(scheduler.run_one, ids))
+    assert len(calls) == 1
+    assert sorted(task.status.value for task in results) == ["failed", "succeeded"]
+    success = next(task for task in results if task.status == TaskStatus.SUCCEEDED)
+    assert success.result_summary["usage"]["model_calls"] == 1
+
+
+@pytest.mark.parametrize("status_code", [200, 500])
+def test_provider_usage_and_retry_cap_are_applied_at_http_boundary(setup, status_code):
+    import json
+    import httpx
+    from eregion.domain.model import ProviderCompatibleChatOpenAI, invoke_structured
+    from eregion.domain.schemas import ResumeAnalysis
+    from eregion.runtime.coordination.model_usage import invoke_model
+    _, _, tasks, _, workers, scheduler = setup
+    requests = []
+    def respond(request):
+        requests.append(json.loads(request.content))
+        if status_code == 500:
+            return httpx.Response(500, json={"error": {"message": "Unavailable", "type": "server_error"}})
+        return httpx.Response(200, json={"id": "test", "object": "chat.completion", "created": 0,
+            "model": "test-model", "choices": [{"index": 0, "finish_reason": "stop", "message": {
+                "role": "assistant", "content": json.dumps({"summary": "Developer", "skills": [],
+                    "education": [], "evidence": []})}}],
+            "usage": {"prompt_tokens": 17, "completion_tokens": 9, "total_tokens": 26}})
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        model = ProviderCompatibleChatOpenAI(model="test-model", api_key="test-key",
+            base_url="https://provider.test/v1", http_client=client, max_retries=3,
+            use_responses_api=False)
+        def execute(*args):
+            result = invoke_model(invoke_structured, model, ResumeAnalysis, "Extract", "Developer")
+            return AgentTaskResult(summary=result.summary)
+        workers.get("echo").execute = execute
+        plan = make_plan()
+        plan.budget = MultiAgentBudget(max_model_calls=1, max_output_tokens=50)
+        root = tasks.create_plan(plan, validate(plan))
+        result = scheduler.run_one(root.task_id)
+    assert len(requests) == 1
+    assert requests[0].get("max_completion_tokens", requests[0].get("max_tokens")) == 50
+    assert tasks.plan_usage(root.task_id)["model_calls"] == 1
+    if status_code == 200:
+        assert result.status == TaskStatus.SUCCEEDED
+        assert result.result_summary["usage"] == {"model_calls": 1, "input_tokens": 17, "output_tokens": 9}
+    else:
+        assert result.status == TaskStatus.FAILED
+        assert tasks.plan_usage(root.task_id)["output_tokens"] == 50
 
 
 def test_plan_validation_and_idempotency(setup):
@@ -291,9 +376,9 @@ def test_root_deadline_bounds_child_deadline(setup):
 def test_template_restricted_api_and_safe_task_response(setup):
     from types import SimpleNamespace
     from fastapi.testclient import TestClient
-    from api.main import create_app
-    from api.session_dependencies import get_session_runtime
-    from agent_runtime.multi_agent.templates import AgentPlanTemplateRegistry
+    from eregion.api.main import create_app
+    from eregion.api.session_dependencies import get_session_runtime
+    from eregion.runtime.coordination.templates import AgentPlanTemplateRegistry
     _, _, tasks, sessions, workers, scheduler = setup
     templates = AgentPlanTemplateRegistry()
     templates.register("safe_echo", lambda session_id, key: AgentPlan(
@@ -323,15 +408,6 @@ def test_template_restricted_api_and_safe_task_response(setup):
         cancelled = client.post(f"/api/agent-tasks/{body['task_id']}/cancel",
             json={"expected_version": body["version"]})
         assert cancelled.status_code == 200 and cancelled.json()["status"] == "cancelled"
-
-
-def test_chrome_task_activity_safe_rendering():
-    root = Path(__file__).resolve().parents[1] / "chrome_extension"
-    source = (root / "task-activity.js").read_text(encoding="utf-8")
-    page = (root.parent / "web_app/index.html").read_text(encoding="utf-8")
-    assert "task-activity-list" not in page
-    assert "textContent" in source and "innerHTML" not in source
-    assert "input_spec" not in source and "output_spec" not in source
 
 
 def test_scheduler_restart_scans_expired_claim(setup):
@@ -387,8 +463,8 @@ def test_budget_exceeded_does_not_publish_artifact(setup):
 def test_child_session_is_not_exposed_by_public_session_api(setup):
     from types import SimpleNamespace
     from fastapi.testclient import TestClient
-    from api.main import create_app
-    from api.session_dependencies import get_session_runtime
+    from eregion.api.main import create_app
+    from eregion.api.session_dependencies import get_session_runtime
     _, _, tasks, sessions, workers, scheduler = setup
     plan = make_plan()
     root = tasks.create_plan(plan, validate(plan))
@@ -491,11 +567,11 @@ def test_duplicate_output_rolls_back_artifacts_and_success_transition(setup):
 
 def test_approval_worker_pauses_and_resumes_with_persisted_tool_binding(tmp_path):
     from pydantic import BaseModel
-    from agent_runtime.executor import ToolExecutor
-    from agent_runtime.policy import ToolPolicy
-    from agent_runtime.registry import ToolRegistry
-    from agent_runtime.repository import ToolCallRepository
-    from agent_runtime.types import ToolCallRequest, ToolExecutionStatus, ToolResult, ToolRiskLevel
+    from eregion.runtime.executor import ToolExecutor
+    from eregion.runtime.policy import ToolPolicy
+    from eregion.runtime.registry import ToolRegistry
+    from eregion.runtime.repository import ToolCallRepository
+    from eregion.runtime.types import ToolCallRequest, ToolExecutionStatus, ToolResult, ToolRiskLevel
     class Input(BaseModel):
         value: str
     class WriteTool:
@@ -564,18 +640,18 @@ def test_approval_worker_pauses_and_resumes_with_persisted_tool_binding(tmp_path
 
 def test_context_rejects_cross_session_memory_and_unlinked_interview_evidence(setup):
     from types import SimpleNamespace
-    from agent_runtime.memory.types import MemoryScope, MemorySensitivity, MemoryStatus
-    from agent_runtime.evidence.types import EvidenceSourceType, EvidenceStatus
+    from eregion.runtime.memory.types import MemoryScope, MemorySensitivity, MemoryStatus
+    from eregion.runtime.evidence.types import EvidenceSourceType, EvidenceStatus
     _, _, tasks, sessions, _, _ = setup
     plan = make_plan()
     plan.tasks[0].input_spec = {"memory_ids": ["other-session-memory"],
         "evidence_ids": ["interview-other-job"]}
     root = tasks.create_plan(plan, validate(plan))
     claimed = tasks.claim(root.task_id, expected_version=root.version, worker_id="test")
-    memory = SimpleNamespace(memory_id="other-session-memory", version=1,
+    memory = SimpleNamespace(memory_id="other-session-memory", version=1, owner_id="local-user",
         status=MemoryStatus.CONFIRMED, sensitivity=MemorySensitivity.NORMAL,
         scope=MemoryScope.SESSION, scope_id="sibling", memory_key="preference.test",
-        display_text="Private sibling data", content={}, expires_at=None)
+        display_text="Private sibling data", content={}, expires_at=None, valid_from=None, valid_to=None)
     evidence = SimpleNamespace(status=EvidenceStatus.CONFIRMED,
         current=SimpleNamespace(source_type=EvidenceSourceType.INTERVIEW,
             evidence_version_id="v1", content_hash="x" * 64, claim_text="Private"))

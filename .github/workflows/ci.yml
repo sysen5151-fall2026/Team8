@@ -9,6 +9,23 @@ permissions:
   contents: read
 
 jobs:
+  course:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Verify report requirements and interface artifacts
+        env:
+          PYTHONPATH: backend
+        run: |
+          python tools/scripts/course_artifacts.py --check
+          python -m pytest tests/test_functional_requirements.py tests/test_course_artifacts.py tests/test_analysis_workflow_state.py tests/test_model_contract.py tests/test_api.py tests/test_persistence.py tests/test_main.py -q
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -31,12 +48,45 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
 
+      - name: Verify course traceability and generated interfaces
+        env:
+          PYTHONPATH: backend
+        run: |
+          python tools/scripts/course_artifacts.py --check
+          python -m pytest tests/test_functional_requirements.py tests/test_course_artifacts.py -q
+
       - name: Run Python tests
         run: python -m pytest -q
 
       - name: Run browser-side tests
-        run: >-
-          node --test
-          tests/test_copilot_ui.mjs
-          tests/test_learning_ui.mjs
-          tests/test_mock_interview_ui.mjs
+        run: node --test "tests/*.mjs"
+
+  browser:
+    # Real Chrome against offline fixture pages. Windows matches the supported
+    # desktop setup, including its encrypted login-state store. The ordinary suite
+    # runs in the job above; these shards run only the real-Chrome test files.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run real-Chrome tests (shard ${{ matrix.shard }} of 3)
+        shell: bash
+        env:
+          JOB_AGENT_BROWSER_TESTS: "1"
+        run: python -m pytest -q $(python tools/scripts/browser_test_files.py ${{ matrix.shard }} 3)

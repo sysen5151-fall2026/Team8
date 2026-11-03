@@ -1,17 +1,14 @@
-from unittest.mock import patch
-
 import pytest
 
-from custom_agent.handlers import JobAgentStepHandler
-from custom_agent.state import AgentState, Step
-from job_agent.domain import (
+from eregion.domain.workflow.handlers import JobAgentStepHandler
+from eregion.domain.workflow.state import AgentState, Step
+from eregion.domain.domain import (
     make_requirement_group_id,
     make_requirement_id,
     normalize_job_analysis,
 )
-from job_agent.nodes import analyze_job
-from job_agent.prompts import JOB_PROMPT
-from job_agent.schemas import (
+from eregion.domain.prompts import JOB_PROMPT
+from eregion.domain.schemas import (
     JobAnalysis,
     JobRequirement,
     RequirementCategory,
@@ -77,6 +74,7 @@ def extracted_analysis() -> JobAnalysis:
                 source_text=ELIGIBILITY_SOURCE,
                 atomic_text="authorized to work in Australia",
                 category="other",
+                verification_mode="user_confirmation",
             ),
             requirement(
                 requirement_id="temp-python-preferred",
@@ -137,7 +135,7 @@ def test_normalization_generates_stable_group_and_requirement_ids():
     )
 
 
-def test_normalization_forces_eligibility_to_user_confirmation():
+def test_normalization_preserves_model_eligibility_verification_mode():
     normalized = normalize_job_analysis(extracted_analysis(), JOB_DESCRIPTION)
     eligibility = next(
         item for item in normalized.requirements
@@ -148,7 +146,7 @@ def test_normalization_forces_eligibility_to_user_confirmation():
     assert eligibility.verification_mode == VerificationMode.USER_CONFIRMATION
 
 
-def test_normalization_extracts_only_explicit_minimum_years():
+def test_normalization_preserves_model_extracted_minimum_years():
     source = "Requires at least five years of engineering leadership experience."
     analysis = JobAnalysis(
         title="Engineering Manager",
@@ -162,6 +160,7 @@ def test_normalization_extracts_only_explicit_minimum_years():
                 atomic_text="at least five years of engineering leadership experience",
                 category="experience",
                 verification_mode="years_experience",
+                minimum_years=5,
             )
         ],
         responsibilities=[],
@@ -184,13 +183,8 @@ def test_normalization_keeps_required_over_preferred_duplicate():
     assert python_requirements[0].source_text == PYTHON_SQL_SOURCE
 
 
-def test_langgraph_and_custom_backend_share_identical_job_normalization():
+def test_custom_handler_applies_job_normalization():
     raw = extracted_analysis()
-    with patch("job_agent.nodes._analyze", return_value=raw):
-        langgraph_result = JobAnalysis.model_validate(
-            analyze_job({"job_description": JOB_DESCRIPTION}, {})["job_analysis"]
-        )
-
     handler = JobAgentStepHandler(
         analyzer=lambda schema, system_message, human_message: raw
     )
@@ -202,4 +196,4 @@ def test_langgraph_and_custom_backend_share_identical_job_normalization():
     )
     custom_result = handler.execute(Step.ANALYZE_JOB, state).updates["job_analysis"]
 
-    assert custom_result == langgraph_result
+    assert custom_result == normalize_job_analysis(raw, JOB_DESCRIPTION)

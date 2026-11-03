@@ -1,0 +1,1094 @@
+openapi: 3.1.0
+info:
+  title: Team 8 C.9 / F.5 Internal Flow Contract
+  version: 1.0.0
+  description: Executable local component ports. Draft/revise use the same F.5 implementation
+    as /runs. These stateless ports do not save or approve workflow records. The independent
+    /integrate port checks supplied result IDs; synchronous generation binds results
+    at invocation.
+paths:
+  /internal/f5/draft:
+    post:
+      tags:
+      - C.9 Resume Drafting
+      summary: Draft
+      description: 'Initial Tailored Resume Draft: F.5.1 -> F.5.2.'
+      operationId: draft_internal_f5_draft_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentState'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentState'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      x-function-id: F.5.1
+      x-decomposes: F.5
+      x-internal: true
+  /internal/f5/revise:
+    post:
+      tags:
+      - C.9 Resume Drafting
+      summary: Revise
+      description: 'Revised Resume Draft: F.5.2 -> F.5.3.'
+      operationId: revise_internal_f5_revise_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevisionInput'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentState'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      x-function-id: F.5.2
+      x-decomposes: F.5
+      x-internal: true
+  /internal/f5/integrate:
+    post:
+      tags:
+      - C.9 Resume Drafting
+      summary: Integrate
+      description: Check independently supplied model-result correlation before F.6
+        handoff.
+      operationId: integrate_internal_f5_integrate_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IntegrationInput'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftPackage'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      x-function-id: F.5.3
+      x-decomposes: F.5
+      x-internal: true
+  /internal/f5/recover:
+    post:
+      tags:
+      - C.9 Resume Drafting
+      summary: Recover
+      description: C.12 -> C.9 recovered context, including pending work.
+      operationId: recover_internal_f5_recover_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecoveredWorkflowContext'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecoveredWorkflowContext'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      x-function-id: F.5.1
+      x-decomposes: F.5
+      x-internal: true
+components:
+  schemas:
+    AgentState:
+      properties:
+        schema_version:
+          type: integer
+          const: 1
+          title: Schema Version
+          default: 1
+        run_id:
+          type: string
+          minLength: 1
+          title: Run Id
+        step:
+          $ref: '#/components/schemas/Step'
+          default: validate_input
+        status:
+          $ref: '#/components/schemas/AgentStatus'
+          default: running
+        version:
+          type: integer
+          minimum: 0.0
+          title: Version
+          default: 0
+        event_sequence:
+          type: integer
+          minimum: 0.0
+          title: Event Sequence
+          default: 0
+        resume_text:
+          type: string
+          title: Resume Text
+        job_description:
+          type: string
+          title: Job Description
+        resume_analysis:
+          anyOf:
+          - $ref: '#/components/schemas/ResumeAnalysis'
+          - type: 'null'
+        job_analysis:
+          anyOf:
+          - $ref: '#/components/schemas/JobAnalysis'
+          - type: 'null'
+        skill_match:
+          anyOf:
+          - $ref: '#/components/schemas/SkillMatch'
+          - type: 'null'
+        required_resume_sections:
+          items:
+            type: string
+            enum:
+            - summary
+            - experience
+            - projects
+            - education
+            - skills
+          type: array
+          title: Required Resume Sections
+        draft_context:
+          additionalProperties: true
+          type: object
+          title: Draft Context
+        tailored_resume:
+          anyOf:
+          - $ref: '#/components/schemas/TailoredResume'
+          - type: 'null'
+        verification:
+          anyOf:
+          - $ref: '#/components/schemas/VerificationResult'
+          - type: 'null'
+        revision_feedback:
+          items:
+            type: string
+          type: array
+          title: Revision Feedback
+        revision_count:
+          type: integer
+          minimum: 0.0
+          title: Revision Count
+          default: 0
+        max_revisions:
+          type: integer
+          maximum: 3.0
+          minimum: 0.0
+          title: Max Revisions
+          default: 1
+        approved:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Approved
+        human_feedback:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Human Feedback
+        error_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Message
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      additionalProperties: false
+      type: object
+      required:
+      - run_id
+      - resume_text
+      - job_description
+      title: AgentState
+    AgentStatus:
+      type: string
+      enum:
+      - running
+      - awaiting_review
+      - revising
+      - approved
+      - failed
+      title: AgentStatus
+    DraftPackage:
+      properties:
+        request:
+          $ref: '#/components/schemas/DraftRequest'
+        draft:
+          $ref: '#/components/schemas/TailoredResume'
+        elapsed_seconds:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Elapsed Seconds
+        within_component_budget:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Within Component Budget
+      additionalProperties: false
+      type: object
+      required:
+      - request
+      - draft
+      - within_component_budget
+      title: DraftPackage
+    DraftRequest:
+      properties:
+        request_id:
+          type: string
+          minLength: 1
+          title: Request Id
+        run_id:
+          type: string
+          minLength: 1
+          title: Run Id
+        draft_version:
+          type: integer
+          minimum: 0.0
+          title: Draft Version
+        evidence_ids:
+          items:
+            type: string
+          type: array
+          title: Evidence Ids
+        required_sections:
+          items:
+            type: string
+          type: array
+          title: Required Sections
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - run_id
+      - draft_version
+      - evidence_ids
+      title: DraftRequest
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    IntegrationInput:
+      properties:
+        request:
+          $ref: '#/components/schemas/DraftRequest'
+        result:
+          $ref: '#/components/schemas/ModelAnalysisResult'
+      type: object
+      required:
+      - request
+      - result
+      title: IntegrationInput
+    JobAnalysis:
+      properties:
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Title
+          description: Job title, or null when unspecified.
+        summary:
+          type: string
+          title: Summary
+        requirements:
+          items:
+            $ref: '#/components/schemas/JobRequirement'
+          type: array
+          title: Requirements
+        responsibilities:
+          items:
+            type: string
+          type: array
+          title: Responsibilities
+      additionalProperties: false
+      type: object
+      required:
+      - title
+      - summary
+      - requirements
+      - responsibilities
+      title: JobAnalysis
+    JobRequirement:
+      properties:
+        requirement_id:
+          type: string
+          minLength: 1
+          title: Requirement Id
+        requirement_group_id:
+          type: string
+          minLength: 1
+          title: Requirement Group Id
+        canonical_name:
+          type: string
+          minLength: 1
+          title: Canonical Name
+        display_name:
+          type: string
+          minLength: 1
+          title: Display Name
+        original_text:
+          type: string
+          title: Original Text
+        source_text:
+          type: string
+          title: Source Text
+        atomic_text:
+          type: string
+          title: Atomic Text
+        category:
+          $ref: '#/components/schemas/RequirementCategory'
+        verification_mode:
+          $ref: '#/components/schemas/VerificationMode'
+        level:
+          type: string
+          enum:
+          - required
+          - preferred
+          title: Level
+        minimum_years:
+          anyOf:
+          - type: integer
+            minimum: 1.0
+          - type: 'null'
+          title: Minimum Years
+      additionalProperties: false
+      type: object
+      required:
+      - requirement_id
+      - requirement_group_id
+      - canonical_name
+      - display_name
+      - original_text
+      - source_text
+      - atomic_text
+      - category
+      - verification_mode
+      - level
+      title: JobRequirement
+    MissingRequirement:
+      properties:
+        canonical_name:
+          type: string
+          minLength: 1
+          title: Canonical Name
+        original_text:
+          type: string
+          title: Original Text
+        minimum_years:
+          anyOf:
+          - type: integer
+            minimum: 1.0
+          - type: 'null'
+          title: Minimum Years
+      additionalProperties: false
+      type: object
+      required:
+      - canonical_name
+      - original_text
+      title: MissingRequirement
+    ModelAnalysisResult:
+      properties:
+        request_id:
+          type: string
+          title: Request Id
+        run_id:
+          type: string
+          title: Run Id
+        draft_version:
+          type: integer
+          title: Draft Version
+        draft:
+          $ref: '#/components/schemas/TailoredResume'
+      additionalProperties: false
+      type: object
+      required:
+      - request_id
+      - run_id
+      - draft_version
+      - draft
+      title: ModelAnalysisResult
+    RecoveredWorkflowContext:
+      properties:
+        state:
+          $ref: '#/components/schemas/AgentState'
+        pending_work:
+          items:
+            type: string
+          type: array
+          title: Pending Work
+      additionalProperties: false
+      type: object
+      required:
+      - state
+      title: RecoveredWorkflowContext
+    RequirementCategory:
+      type: string
+      enum:
+      - skill
+      - experience
+      - education
+      - certification
+      - responsibility
+      - eligibility
+      - other
+      title: RequirementCategory
+    ResumeAnalysis:
+      properties:
+        summary:
+          type: string
+          title: Summary
+        skills:
+          items:
+            type: string
+          type: array
+          title: Skills
+          description: Skills evidenced in the resume.
+        evidence:
+          items:
+            $ref: '#/components/schemas/ResumeEvidence'
+          type: array
+          title: Evidence
+        education:
+          items:
+            type: string
+          type: array
+          title: Education
+        source_entries:
+          items:
+            $ref: '#/components/schemas/ResumeSourceEntry'
+          type: array
+          title: Source Entries
+      additionalProperties: false
+      type: object
+      required:
+      - summary
+      - skills
+      - evidence
+      - education
+      title: ResumeAnalysis
+    ResumeEntry:
+      properties:
+        entry_id:
+          type: string
+          minLength: 1
+          title: Entry Id
+        heading:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Heading
+        subheading:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Subheading
+        location:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location
+        start_date:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Start Date
+        end_date:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: End Date
+        bullets:
+          items:
+            $ref: '#/components/schemas/SupportedClaim'
+          type: array
+          title: Bullets
+      additionalProperties: false
+      type: object
+      required:
+      - entry_id
+      title: ResumeEntry
+    ResumeEvidence:
+      properties:
+        evidence_id:
+          type: string
+          minLength: 1
+          title: Evidence Id
+        source_section:
+          type: string
+          minLength: 1
+          title: Source Section
+        exact_text:
+          type: string
+          title: Exact Text
+        source_entry_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source Entry Id
+      additionalProperties: false
+      type: object
+      required:
+      - evidence_id
+      - source_section
+      - exact_text
+      title: ResumeEvidence
+    ResumeHeader:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        contact_lines:
+          items:
+            type: string
+          type: array
+          title: Contact Lines
+      additionalProperties: false
+      type: object
+      title: ResumeHeader
+    ResumeQualityIssue:
+      properties:
+        code:
+          type: string
+          enum:
+          - duplicate_claim
+          - summary_too_long
+          - summary_repeats_bullet
+          - duplicate_skill
+          - invalid_section_membership
+          - unknown_source_entry
+          - empty_section
+          - unformatted_skill_block
+          - claim_without_evidence
+          - unknown_evidence_id
+          - legacy_source_entry
+          - entry_source_mismatch
+          - source_metadata_mismatch
+          - unsupported_header_metadata
+          - cross_source_similarity
+          - unresolved_source_structure
+          title: Code
+        message:
+          type: string
+          minLength: 1
+          title: Message
+        claim_ids:
+          items:
+            type: string
+          type: array
+          title: Claim Ids
+        section_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Section Type
+        severity:
+          type: string
+          enum:
+          - error
+          - warning
+          title: Severity
+          default: error
+      additionalProperties: false
+      type: object
+      required:
+      - code
+      - message
+      title: ResumeQualityIssue
+    ResumeQualityResult:
+      properties:
+        passed:
+          type: boolean
+          title: Passed
+        issues:
+          items:
+            $ref: '#/components/schemas/ResumeQualityIssue'
+          type: array
+          title: Issues
+        revision_feedback:
+          items:
+            type: string
+          type: array
+          title: Revision Feedback
+      additionalProperties: false
+      type: object
+      required:
+      - passed
+      title: ResumeQualityResult
+    ResumeSection:
+      properties:
+        section_type:
+          type: string
+          enum:
+          - summary
+          - experience
+          - projects
+          - education
+          - skills
+          title: Section Type
+        title:
+          type: string
+          minLength: 1
+          title: Title
+        entries:
+          items:
+            $ref: '#/components/schemas/ResumeEntry'
+          type: array
+          title: Entries
+      additionalProperties: false
+      type: object
+      required:
+      - section_type
+      - title
+      title: ResumeSection
+    ResumeSourceEntry:
+      properties:
+        source_entry_id:
+          type: string
+          minLength: 1
+          title: Source Entry Id
+        entry_type:
+          type: string
+          enum:
+          - summary
+          - experience
+          - project
+          - education
+          - skills
+          - other
+          title: Entry Type
+        heading:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Heading
+        organization:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Organization
+        location:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location
+        start_date:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Start Date
+        end_date:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: End Date
+        evidence_ids:
+          items:
+            type: string
+          type: array
+          title: Evidence Ids
+      additionalProperties: false
+      type: object
+      required:
+      - source_entry_id
+      - entry_type
+      title: ResumeSourceEntry
+    RevisionInput:
+      properties:
+        state:
+          $ref: '#/components/schemas/AgentState'
+        instructions:
+          $ref: '#/components/schemas/RevisionInstructions'
+      type: object
+      required:
+      - state
+      - instructions
+      title: RevisionInput
+    RevisionInstructions:
+      properties:
+        run_id:
+          type: string
+          title: Run Id
+        target_version:
+          type: integer
+          minimum: 0.0
+          title: Target Version
+        content:
+          type: string
+          minLength: 1
+          title: Content
+      additionalProperties: false
+      type: object
+      required:
+      - run_id
+      - target_version
+      - content
+      title: RevisionInstructions
+    ScoreBreakdown:
+      properties:
+        required_score:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Required Score
+        preferred_score:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Preferred Score
+        overall_score:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Overall Score
+      additionalProperties: false
+      type: object
+      required:
+      - overall_score
+      title: ScoreBreakdown
+    SkillEvidence:
+      properties:
+        requirement_id:
+          type: string
+          minLength: 1
+          title: Requirement Id
+        job_skill:
+          type: string
+          minLength: 1
+          title: Job Skill
+          description: Skill named in the job analysis.
+        requirement_level:
+          type: string
+          enum:
+          - required
+          - preferred
+          title: Requirement Level
+        match_status:
+          type: string
+          enum:
+          - matched
+          - partial
+          - missing
+          - needs_confirmation
+          - unknown
+          - confirmed_condition
+          title: Match Status
+        condition_satisfied:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Condition Satisfied
+        match_reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Match Reason
+        supported_years:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Supported Years
+        resume_evidence:
+          items:
+            type: string
+          type: array
+          title: Resume Evidence
+          description: Exact resume evidence supporting the match; empty when missing.
+        confidence:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Confidence
+      additionalProperties: false
+      type: object
+      required:
+      - requirement_id
+      - job_skill
+      - requirement_level
+      - match_status
+      - resume_evidence
+      - confidence
+      title: SkillEvidence
+    SkillMatch:
+      properties:
+        matches:
+          items:
+            $ref: '#/components/schemas/SkillEvidence'
+          type: array
+          title: Matches
+          description: One evidence record for every required and preferred job skill.
+        explanation:
+          type: string
+          title: Explanation
+        recommendations:
+          items:
+            type: string
+          type: array
+          title: Recommendations
+        missing_required_requirements:
+          items:
+            $ref: '#/components/schemas/MissingRequirement'
+          type: array
+          title: Missing Required Requirements
+          description: Required requirements that are missing or only partially supported.
+        missing_preferred_requirements:
+          items:
+            $ref: '#/components/schemas/MissingRequirement'
+          type: array
+          title: Missing Preferred Requirements
+          description: Preferred requirements that are missing or only partially supported.
+        overall_score:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Overall Score
+          description: Deterministic weighted skill alignment, not a hiring probability.
+        score_breakdown:
+          $ref: '#/components/schemas/ScoreBreakdown'
+        confirmation_requirements:
+          items:
+            $ref: '#/components/schemas/JobRequirement'
+          type: array
+          title: Confirmation Requirements
+        score_range:
+          anyOf:
+          - items:
+              anyOf:
+              - type: number
+              - type: 'null'
+            type: array
+          - type: 'null'
+          title: Score Range
+        analysis_status:
+          type: string
+          enum:
+          - completed
+          - needs_review
+          title: Analysis Status
+          default: completed
+        algorithm:
+          type: string
+          title: Algorithm
+          default: legacy
+        valid_until:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Valid Until
+        decision_details:
+          additionalProperties: true
+          type: object
+          title: Decision Details
+      additionalProperties: false
+      type: object
+      required:
+      - matches
+      - explanation
+      - recommendations
+      - missing_required_requirements
+      - missing_preferred_requirements
+      - overall_score
+      - score_breakdown
+      title: SkillMatch
+    Step:
+      type: string
+      enum:
+      - validate_input
+      - analyze_resume
+      - validate_extracted_evidence
+      - analyze_job
+      - match_skills
+      - write_resume
+      - verify_resume
+      - revise_resume
+      - human_review
+      - completed
+      - failed
+      title: Step
+    SupportedClaim:
+      properties:
+        claim_id:
+          type: string
+          title: Claim Id
+          default: ''
+        text:
+          type: string
+          minLength: 1
+          title: Text
+        evidence_ids:
+          items:
+            type: string
+          type: array
+          minItems: 1
+          title: Evidence Ids
+        source_entry_id:
+          type: string
+          minLength: 1
+          title: Source Entry Id
+        target_requirement_ids:
+          items:
+            type: string
+          type: array
+          title: Target Requirement Ids
+      additionalProperties: false
+      type: object
+      required:
+      - text
+      - evidence_ids
+      - source_entry_id
+      title: SupportedClaim
+    TailoredResume:
+      properties:
+        schema_version:
+          type: integer
+          const: 2
+          title: Schema Version
+          default: 2
+        header:
+          $ref: '#/components/schemas/ResumeHeader'
+        sections:
+          items:
+            $ref: '#/components/schemas/ResumeSection'
+          type: array
+          title: Sections
+        quality_adjustments:
+          items:
+            type: string
+          type: array
+          title: Quality Adjustments
+      additionalProperties: false
+      type: object
+      required:
+      - sections
+      title: TailoredResume
+    UnsupportedClaim:
+      properties:
+        claim:
+          type: string
+          minLength: 1
+          title: Claim
+        reason:
+          type: string
+          minLength: 1
+          title: Reason
+      additionalProperties: false
+      type: object
+      required:
+      - claim
+      - reason
+      title: UnsupportedClaim
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    VerificationMode:
+      type: string
+      enum:
+      - resume_evidence
+      - years_experience
+      - user_confirmation
+      title: VerificationMode
+    VerificationResult:
+      properties:
+        passed:
+          type: boolean
+          title: Passed
+        unsupported_claims:
+          items:
+            $ref: '#/components/schemas/UnsupportedClaim'
+          type: array
+          title: Unsupported Claims
+        revision_feedback:
+          items:
+            type: string
+          type: array
+          title: Revision Feedback
+        quality:
+          anyOf:
+          - $ref: '#/components/schemas/ResumeQualityResult'
+          - type: 'null'
+      additionalProperties: false
+      type: object
+      required:
+      - passed
+      - unsupported_claims
+      - revision_feedback
+      title: VerificationResult

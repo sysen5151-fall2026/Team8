@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eregion</title>
+<meta name="description" content="Eregion is a job-search agent that runs on your own computer. Find roles, weigh your fit, forge tailored materials, work through applications and practise interviews in one conversation.">
+<meta property="og:title" content="Eregion">
+<meta property="og:description" content="Eregion is a job-search agent that runs on your own computer. Find roles, weigh your fit, forge tailored materials, work through applications and practise interviews in one conversation.">
+<meta property="og:image" content="assets/screens/road-night.webp">
+<link rel="icon" href="assets/holly.svg" type="image/svg+xml">
+<script>
+  // Apply a saved Day/Night choice before first paint.
+  try { const t = localStorage.getItem('eregion.site-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-holly" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17C13.6 14.8 10.6 15 9.6 12.8 7.6 13.4 6 11.6 4.4 12.4 5.6 9.8 3.8 8.2 5 6.6 7 7.4 8.4 5.4 10.6 6.6 11 4.4 13.4 4 14.6 5.4 14 8 16.2 9.6 15.6 12.2S16.8 14.2 15 17Z"/><path d="M15 17 7 8.6"/><path d="M17 17c2.2-1.2 2.4-4.2 4.6-5-.4-2 1.4-3.4.8-5 2.4 1.4 4.2-.2 5.6 1.2-.8 1.9 1.2 3.4 0 5.4 2 .6 2.2 3 .8 4-2.4-.8-4.2 1.2-6.6.4-1.8 1.2-3.6-.2-5.2-1z"/><path d="M17 17l8.6-7"/></g><g class="berries"><circle cx="13.2" cy="22" r="2.3"/><circle cx="18.2" cy="22.6" r="2.3"/><circle cx="15.8" cy="26.6" r="2.3"/></g></symbol>
+  <symbol id="i-chronicle" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-council" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.5"/><circle cx="19" cy="9" r="1.5"/><circle cx="17" cy="18" r="1.5"/><circle cx="7" cy="18" r="1.5"/><circle cx="5" cy="9" r="1.5"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M4 20c4-1 3-6 8-7s5-6 8-8" stroke-dasharray="2 2.6"/><circle cx="4" cy="20" r="1.5"/><circle cx="12" cy="13" r="1.5"/><path d="M20 2.5v5M17.5 5h5"/></symbol>
+  <symbol id="i-forge" viewBox="0 0 24 24"><path d="M3 9h12a4 4 0 0 0 4-3v5h-3l-2 3v2h3v3H7v-3h3v-2l-3-3H3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-lookout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></symbol>
+  <symbol id="i-beacon" viewBox="0 0 24 24"><path d="M12 3c1.5 3.2 5 4.8 5 9.2A5 5 0 0 1 7 12.2C7 10 8.4 8.6 9.4 7.4c.3 1.6 1 2.4 2 2.8C11 7.6 11.2 5.2 12 3Z"/><path d="M8 21h8M10 17.5l-1 3.5M14 17.5l1 3.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M12 6.5v7M8.5 10h7" stroke-width="1.2"/><path d="m8.5 15-1.5 6 5-2 5 2-1.5-6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.5 0-4-1.2-5.5-3.5L3.7 14.6a1.5 1.5 0 0 1 2.5-1.6L8 15"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-ithil" viewBox="0 0 24 24"><path d="M15.5 4.2A8 8 0 1 0 19.8 15 6.6 6.6 0 0 1 15.5 4.2Z"/><path d="M18.5 3.5v3M17 5h3" stroke-width="1.3"/></symbol>
+  <symbol id="i-anor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-memory" viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 5 5L12 18l-3 3-3-3 3-3 7.5-7.5"/><path d="M14.5 5.5 17 3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-row">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="index.html" aria-label="Eregion home"><svg class="mark" aria-hidden="true"><use href="#i-holly"/></svg><span>Eregion</span></a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="docs.html">Docs</a>
+    </nav>
+    <div class="nav-end">
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button class="night" type="button" aria-pressed="true" aria-label="Night theme" title="Night"><svg aria-hidden="true"><use href="#i-ithil"/></svg></button>
+        <button class="day" type="button" aria-pressed="false" aria-label="Day theme" title="Day"><svg aria-hidden="true"><use href="#i-anor"/></svg></button>
+      </div>
+      <a class="btn btn-primary btn-sm hide-sm" href="index.html#download"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>Download</a>
+    </div>
+  </div>
+</header>
+<div class="drawer-scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Site menu">
+  <div class="drawer-head">
+    <a class="brand" href="index.html"><svg class="mark" aria-hidden="true"><use href="#i-holly"/></svg><span>Eregion</span></a>
+    <button class="drawer-close" type="button" aria-label="Close menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <a class="drawer-page" href="index.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-holly"/></svg>Home</a>
+  <ol class="drawer-sub">
+    <li><a href="index.html#road">How it works</a></li>
+    <li><a href="index.html#workspace">Workspace</a></li>
+    <li><a href="index.html#jev">Speed</a></li>
+    <li><a href="index.html#local">Privacy</a></li>
+    <li><a href="index.html#download">Download</a></li>
+  </ol>
+  <a class="drawer-page" href="guide.html"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>User guide</a>
+  <ol class="drawer-sub">
+          <li><a href="guide.html#install" data-page="guide.html" data-id="install">Install</a></li>
+          <li><a href="guide.html#profile" data-page="guide.html" data-id="profile">Set up your profile</a></li>
+          <li><a href="guide.html#find" data-page="guide.html" data-id="find">Find and compare roles</a></li>
+          <li><a href="guide.html#alerts" data-page="guide.html" data-id="alerts">Automatic job search</a></li>
+          <li><a href="guide.html#materials" data-page="guide.html" data-id="materials">Materials</a></li>
+          <li><a href="guide.html#apply" data-page="guide.html" data-id="apply">Applications</a></li>
+          <li><a href="guide.html#lookout" data-page="guide.html" data-id="lookout">Take over the browser</a></li>
+          <li><a href="guide.html#memory" data-page="guide.html" data-id="memory">Saved answers</a></li>
+          <li><a href="guide.html#interview" data-page="guide.html" data-id="interview">Interview practice</a></li>
+          <li><a href="guide.html#road" data-page="guide.html" data-id="road">Track applications</a></li>
+          <li><a href="guide.html#lens" data-page="guide.html" data-id="lens">Eregion Lens</a></li>
+          <li><a href="guide.html#troubleshoot" data-page="guide.html" data-id="troubleshoot">Troubleshooting</a></li>
+  </ol>
+  <a class="drawer-page" href="docs.html"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg>Documentation</a>
+  <ol class="drawer-sub">
+          <li><a href="docs.html#model" data-page="docs.html" data-id="model">Model connection</a></li>
+          <li><a href="docs.html#sources" data-page="docs.html" data-id="sources">Job sources</a></li>
+          <li><a href="docs.html#jev" data-page="docs.html" data-id="jev">Jev fast scoring</a></li>
+          <li><a href="docs.html#browser" data-page="docs.html" data-id="browser">Browser and workers</a></li>
+          <li><a href="docs.html#data" data-page="docs.html" data-id="data">Data and privacy</a></li>
+          <li><a href="docs.html#limits" data-page="docs.html" data-id="limits">Good to know</a></li>
+          <li><a href="docs.html#evaluation" data-page="docs.html" data-id="evaluation">Evaluation</a></li>
+          <li><a href="docs.html#update" data-page="docs.html" data-id="update">Updating</a></li>
+          <li><a href="docs.html#architecture" data-page="docs.html" data-id="architecture">How it works</a></li>
+          <li><a href="docs.html#develop" data-page="docs.html" data-id="develop">Development</a></li>
+  </ol>
+  <a class="drawer-page" href="https://github.com/ethany14/Eregion-Job-Finding-Agent"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+</nav>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">A job-search agent that runs on your computer</p>
+        <h1>Your job search,<br><em>in one conversation.</em></h1>
+        <p class="lede">Eregion searches company job boards and LinkedIn, reads every posting in full, and brings back the jobs worth your time, each with its gaps and open questions written out. Then it tailors your resume and cover letter, works through application forms, and rehearses your interviews. You approve every document before it leaves your hands.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="hero-download" href="#download"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span>Download Eregion</span></a>
+          <a class="btn btn-ghost" href="guide.html">Read the guide<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="fine" id="hero-os">Free and open source (MIT) · Windows, macOS and Linux · Python 3.12</p>
+      </div>
+      <figure class="hero-shot">
+        <div class="window">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8000/apply</span></div>
+          <img class="for-night" src="assets/screens/chat-night.webp" width="1600" height="1000" alt="Eregion's Council view: the agent's search summary and a priority match card, 91 out of 100 for a Product Analyst role, with its reason, gap and next step.">
+          <img class="for-day" src="assets/screens/chat-light.webp" width="1600" height="1000" alt="Eregion's Council view in the Day theme, showing the search summary and a priority match card." loading="lazy">
+        </div>
+        <div class="phone" aria-hidden="true">
+          <img class="for-night" src="assets/screens/phone-night.webp" width="640" height="1385" alt="">
+          <img class="for-day" src="assets/screens/phone-light.webp" width="640" height="1385" alt="" loading="lazy">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Prompts strip -->
+  <section class="asks" aria-label="Things you can ask">
+    <div class="wrap asks-row">
+      <p class="asks-label">Ask it plainly</p>
+      <ul>
+        <li>“Find senior backend roles, remote in the US, that fit my resume. Explain any gaps.”</li>
+        <li>“Tailor my resume and write a cover letter. Keep every claim supported.”</li>
+        <li>“Every weekday at 9 AM, recommend new roles that match these preferences.”</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="local results" id="results">
+    <div class="wrap local-grid">
+      <header class="sec-head">
+        <p class="eyebrow">What you get back</p>
+        <h2>Every job, sorted and explained.</h2>
+        <p>The agent reads each posting in full and checks it against what you asked for. Only clear mismatches are dropped, such as a different occupation, a Staff role when you asked for senior, or a city you ruled out. Everything else comes back in one of three tiers, with evidence quoted from the posting.</p>
+        <a class="text-link" href="guide.html#find">How a search works<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </header>
+      <ul class="pledges">
+        <li><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><div><h4>Priority match</h4><p>Role, location and level match, and your resume shows the core requirements.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><div><h4>Worth trying</h4><p>Relevant, but a core skill or experience isn't on your resume. Each gap is listed with how much it matters.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><div><h4>Needs your confirmation</h4><p>Something only you can answer: GPA, work authorization, start date, or a level or location the posting leaves unclear.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><div><h4>No padding, no quota</h4><p>Results are spread across employers. When the agent stops, it tells you what was searched, what failed and what is left. Reply “search more” to continue.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The Road -->
+  <section class="road" id="road">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>One road, from first sight to offer.</h2>
+        <p>Every application in Eregion travels the same five stations. The agent does the walking; you decide at the crossings.</p>
+      </header>
+      <div class="road-map">
+        <svg class="road-line" viewBox="0 0 1180 250" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ahead" d="M20 190 C150 190 170 110 280 110 S450 200 560 180 S720 60 830 80 S1000 160 1160 110"/>
+          <path class="travelled" d="M20 190 C150 190 170 110 280 110 S450 200 560 180 S720 60 830 80"/>
+          <circle cx="66" cy="186" r="6"/><circle cx="280" cy="110" r="6"/><circle cx="560" cy="180" r="6"/><circle cx="830" cy="80" r="6"/>
+          <path class="star" d="M1100 108v28M1086 122h28M1090 112l20 20M1110 112l-20 20"/>
+        </svg>
+        <ol class="stations">
+          <li class="below" style="--x:5.6%;--py:316px">
+            <a class="st-name" href="guide.html#find">Sighted</a>
+            <p>Searches 118 verified company boards and LinkedIn, and returns tiered results, on request or on a schedule.</p>
+          </li>
+          <li class="above" style="--x:23.7%;--py:240px">
+            <a class="st-name" href="guide.html#materials">Prepared</a>
+            <p>Scores each role against your resume, then drafts a tailored resume, cover letter and answers.</p>
+          </li>
+          <li class="below" style="--x:47.5%;--py:310px">
+            <a class="st-name" href="guide.html#apply">Sent</a>
+            <p>Opens the form in Chrome, fills what it knows, uploads approved files, and asks you for the rest.</p>
+          </li>
+          <li class="above" style="--x:70.3%;--py:210px">
+            <a class="st-name" href="guide.html#interview">In interview</a>
+            <p>Rehearses questions written for that job and that company, with feedback and a final report.</p>
+          </li>
+          <li class="below offer" style="--x:93.2%;--py:252px">
+            <a class="st-name" href="guide.html#road">Offer</a>
+            <p>Your Road keeps the whole history, so you can see what worked.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screens -->
+  <section class="screens" id="workspace">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">The workspace</p>
+        <h2>Everything in one place.</h2>
+      </header>
+      <ul class="tiles">
+        <li>
+          <a href="guide.html#find">
+            <div class="window"><img class="for-night" src="assets/screens/chat-night.webp" width="1600" height="1000" alt="A conversation with a priority match card, 91 out of 100." loading="lazy"><img class="for-day" src="assets/screens/chat-light.webp" width="1600" height="1000" alt="" loading="lazy"></div>
+            <h3><svg class="i" aria-hidden="true"><use href="#i-council"/></svg>Council</h3>
+            <p>Ask in plain words; results come back sorted into tiers, with gaps written out.</p>
+          </a>
+        </li>
+        <li>
+          <a href="guide.html#materials">
+            <div class="window"><img class="for-night" src="assets/screens/forge-night.webp" width="1600" height="1000" alt="The Forge with verified tailored resumes." loading="lazy"><img class="for-day" src="assets/screens/forge-light.webp" width="1600" height="1000" alt="" loading="lazy"></div>
+            <h3><svg class="i" aria-hidden="true"><use href="#i-forge"/></svg>The Forge</h3>
+            <p>Every claim checked against your resume before you approve.</p>
+          </a>
+        </li>
+        <li>
+          <a href="guide.html#alerts">
+            <div class="window"><img class="for-night" src="assets/screens/alerts-night.webp" width="1600" height="1000" alt="Job alerts with a daily search and today's recommendations." loading="lazy"><img class="for-day" src="assets/screens/alerts-light.webp" width="1600" height="1000" alt="" loading="lazy"></div>
+            <h3><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Job alerts</h3>
+            <p>A daily search that brings new matches to you at 9 AM.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Jev -->
+  <section class="speed" id="jev">
+    <div class="wrap speed-grid">
+      <div class="speed-copy">
+        <p class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Optional fast path</p>
+        <h2>Fit scores in under a second with Jev.</h2>
+        <p>Jev is a fast yes/no decision model from Typesafe. Turn it on and Eregion scores job fit with Jev alone, up to sixteen jobs per batch, and keeps the decisions in a local cache. In live searches it scored 150 real postings in about 0.4 seconds each. Your main model still handles conversation and writing.</p>
+        <a class="text-link" href="docs.html#jev">How to turn it on<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+      <figure class="speed-chart">
+        <figcaption><b>Time to score fit</b><span>Seconds per job · same scale</span></figcaption>
+        <div class="bars" role="img" aria-label="Main model only, one job: 32 to 49 seconds. Jev, average real posting in live searches: 0.39 seconds. Jev, slowest of 13 live searches: 0.59 seconds per posting.">
+          <div class="bar-row" title="Main model only, one job, cold: 32–49 s">
+            <span class="bar-label">Main model only</span>
+            <span class="bar-track"><i class="bar main" style="width:64%"></i><i class="bar main-range" style="width:34%"></i></span>
+            <span class="bar-value">32–49 s</span>
+          </div>
+          <div class="bar-row" title="Jev, average per real posting across 13 live searches: 0.39 s">
+            <span class="bar-label">Jev, average posting</span>
+            <span class="bar-track"><i class="bar jev" style="width:0.78%"></i></span>
+            <span class="bar-value strong">0.39 s</span>
+          </div>
+          <div class="bar-row" title="Jev, slowest of the 13 live searches: 0.59 s per posting">
+            <span class="bar-label">Jev, slowest search</span>
+            <span class="bar-track"><i class="bar jev" style="width:1.18%"></i></span>
+            <span class="bar-value strong">0.59 s</span>
+          </div>
+          <div class="bar-axis" aria-hidden="true"><span></span><span class="ticks-row"><b>0</b><b>10</b><b>20</b><b>30</b><b>40</b><b>50</b></span><span></span></div>
+        </div>
+        <p class="fine">Jev: 150 real postings scored inside 13 live searches (October 14), 2.1 Jev requests each and none failed; time is the sum of every Jev request. Main model: one synthetic job, cold (October 9). <a href="docs.html#jev">Measurements and caveats</a></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Local -->
+  <section class="local" id="local">
+    <div class="wrap local-grid">
+      <header class="sec-head">
+        <p class="eyebrow">Privacy and control</p>
+        <h2>Your search stays on your machine.</h2>
+        <p>Eregion is a local, single-user application. There is no Eregion account and no hosted service.</p>
+      </header>
+      <ul class="pledges">
+        <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><div><h4>Local database</h4><p>Your resume, conversations, documents and application history are stored on your computer. The server listens on 127.0.0.1 only.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><div><h4>Your model, your key</h4><p>Bring any OpenAI-compatible provider that supports tool calling. Only the content a task needs is sent to the provider you configure.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-seal"/></svg><div><h4>You approve, it acts</h4><p>Approving materials and submitting an application are always explicit steps that you take.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg><div><h4>Take the wheel</h4><p>Watch the agent's Chrome window, pause it, or take control when a site needs a login, MFA or a CAPTCHA.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Tested -->
+  <section class="local tested" id="tested">
+    <div class="wrap local-grid">
+      <header class="sec-head">
+        <p class="eyebrow">Evaluation</p>
+        <h2>Tested in the open.</h2>
+        <p>Four synthetic applicants (a junior analyst, a senior backend engineer, an ML intern and a junior designer), live runs with fixed budgets, and a person reviewing the results by hand. The report covers what failed along the way, too.</p>
+        <a class="text-link" href="https://github.com/ethany14/Eregion-Job-Finding-Agent/blob/main/docs/evaluation-report.md">Read the evaluation report<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </header>
+      <ul class="pledges">
+        <li><svg class="i" aria-hidden="true"><use href="#i-seal"/></svg><div><h4>0 of 23 wrong</h4><p>In the human review, no shown job was a wrong match for the request.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><div><h4>123 jobs, 0 structural errors</h4><p>Across the latest scenario runs, every shown job had quoted evidence, a score and a tier.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-restore"/></svg><div><h4>Honest replies</h4><p>Every audited reply stated what failed and what was left unsearched.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg><div><h4>Known limits</h4><p>The agent often stops searching early and offers to continue, and scoring accuracy against human labels is not measured yet.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="install" id="download">
+    <div class="wrap">
+      <header class="sec-head center">
+        <p class="eyebrow">Download</p>
+        <h2>Set out today.</h2>
+        <p>Free, open source, and running on your own computer in about ten minutes.</p>
+      </header>
+      <div class="dl-card">
+        <div class="dl-main">
+          <svg class="mark big" aria-hidden="true"><use href="#i-holly"/></svg>
+          <div>
+            <h3>Eregion for <span id="os-name">your computer</span></h3>
+            <p>Includes the web app and the Eregion Lens Chrome extension</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/ethany14/Eregion-Job-Finding-Agent/archive/refs/heads/main.zip"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>Download .zip</a>
+        </div>
+        <div class="dl-alt">
+          <span>Or clone with Git</span>
+          <div class="cmd"><code id="clone-cmd">git clone https://github.com/ethany14/Eregion-Job-Finding-Agent.git</code><button class="copy" type="button" data-copy="clone-cmd" aria-label="Copy clone command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+        </div>
+      </div>
+      <ul class="needs-row">
+        <li><b>Python 3.12</b></li>
+        <li><b>Google Chrome</b></li>
+        <li><b>A model API key</b> (OpenAI-compatible)</li>
+      </ul>
+      <p class="center"><a class="btn btn-ghost" href="guide.html#install">Install in four steps<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><svg class="mark" aria-hidden="true"><use href="#i-holly"/></svg><span>Eregion</span></a>
+      <p>A little less paperwork. A step closer.</p>
+      <p class="legal">Free and open source under the <a href="https://github.com/ethany14/Eregion-Job-Finding-Agent/blob/main/LICENSE">MIT License</a>.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="guide.html">User guide</a>
+      <a href="docs.html">Documentation</a>
+      <a href="index.html#download">Download</a>
+      <a href="https://github.com/ethany14/Eregion-Job-Finding-Agent">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

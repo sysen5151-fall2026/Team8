@@ -10,24 +10,21 @@ from unittest.mock import patch
 import pytest
 from fastapi.testclient import TestClient
 
-from agent_runtime.application_pack.errors import PackConflictError, PackValidationError
-from agent_runtime.application_pack.policy import EvidenceSelectionPolicy, classify_question
-from agent_runtime.application_pack.repository import PackRepository
-from agent_runtime.application_pack.types import (
-    ApplicationAnswer, CoverLetter, CoverLetterParagraph, GroundedBlock, ItemStatus,
-    ArtifactVerification,
-)
-from agent_runtime.application_pack.verifier import ArtifactVerifier
-from agent_runtime.application_pack.workflow import ApplicationPackWorkflow
-from agent_runtime.evidence.repository import CareerEvidenceRepository
-from agent_runtime.memory.repository import MemoryRepository
-from agent_runtime.security import canonical_json
-from agent_runtime.workspace.models import ApplicationArtifactRow, ApplicationRunRow
-from agent_runtime.workspace.repository import JobWorkspaceRepository
-from api.db import create_database, upgrade_database
-from api.main import create_app
-from api.models import Run
-from job_agent.schemas import JobAnalysis, SupportedClaim, TailoredResume, VerificationResult
+from eregion.runtime.application_pack.errors import PackConflictError, PackValidationError
+from eregion.runtime.application_pack.policy import EvidenceSelectionPolicy, classify_question
+from eregion.runtime.application_pack.repository import PackRepository
+from eregion.runtime.application_pack.types import ApplicationAnswer, CoverLetter, CoverLetterParagraph, GroundedBlock, ItemStatus
+from eregion.runtime.application_pack.verifier import ArtifactVerifier
+from eregion.runtime.application_pack.workflow import ApplicationPackWorkflow
+from eregion.runtime.evidence.repository import CareerEvidenceRepository
+from eregion.runtime.memory.repository import MemoryRepository
+from eregion.runtime.security import canonical_json
+from eregion.runtime.workspace.models import ApplicationArtifactRow, ApplicationRunRow
+from eregion.runtime.workspace.repository import JobWorkspaceRepository
+from eregion.api.db import create_database, upgrade_database
+from eregion.api.main import create_app
+from eregion.api.models import Run
+from eregion.domain.schemas import JobAnalysis, SupportedClaim, TailoredResume, VerificationResult
 
 
 class FakePackModel:
@@ -79,6 +76,101 @@ class FakePackModel:
 
     def revise_blocks(self, artifact_type, context):
         raise AssertionError("The grounded fake output should not need revision.")
+
+
+@pytest.mark.parametrize("extra", [
+    " I also led 500 engineers and increased revenue by $10 million.",
+    " I graduated from Harvard.",
+])
+def test_verifier_rejects_facts_appended_to_a_valid_quote(extra):
+    from eregion.runtime.application_pack.types import EvidenceSnapshotItem
+    evidence = EvidenceSnapshotItem(evidence_id="e", evidence_version_id="v", content_hash="h",
+        source_type="resume", selection_reason="application_link", associated_requirement_ids=[],
+        claim_text="Built Python APIs.")
+    text = "My relevant experience includes the following: Built Python APIs." + extra
+    answer = ApplicationAnswer(question="Your experience?", answer_blocks=[GroundedBlock(
+        block_id="b", text=text, block_type="factual", evidence_ids=["e"], evidence_version_ids=["v"])],
+        character_count=len(text), word_count=len(text.split()))
+    assert not ArtifactVerifier().verify(answer.model_dump(), "application_answer", [evidence]).passed
+
+
+def test_nullable_job_title_does_not_crash_evidence_selection():
+    assert EvidenceSelectionPolicy().select(evidence=[], links=[], job=JobAnalysis(
+        title=None, summary="Python", requirements=[], responsibilities=[])) == []
+
+
+def test_pack_preserves_analyzed_resume_after_default_changes_and_original_is_deleted(setup):
+    from eregion.runtime.resumes.repository import ResumeDocumentRepository
+    from eregion.domain.schemas import ResumeAnalysis, ResumeEvidence
+    workflow, packs, workspace, _, saved, db = setup
+    resumes = ResumeDocumentRepository(db.session_factory)
+    original = "Original Candidate\noriginal@example.com\nEXPERIENCE\nBuilt Python APIs."
+    document = resumes.create(owner_id="local-user", filename="original.pdf", display_name="Original",
+        content_sha256="a" * 64, extracted_text=original, page_count=1)
+    job, match = workflow._source(saved.application.application_id)
+    analysis = ResumeAnalysis(summary="", skills=["Python"], education=[], evidence=[
+        ResumeEvidence(evidence_id="original", source_section="Experience", exact_text="Built Python APIs.")])
+    application, artifacts = workspace.project_fit_analysis(saved.application.application_id,
+        snapshot_id=saved.snapshot.snapshot_id, analysis_id="original-analysis", resume=analysis,
+        job=job, match=match, expected_version=saved.application.version,
+        resume_text=original, resume_id=document.resume_id)
+    resumes.create(owner_id="local-user", filename="other.pdf", display_name="Other",
+        content_sha256="b" * 64, extracted_text="Other Candidate\nEXPERIENCE\nBuilt Go services.", page_count=1)
+    resumes.delete("local-user", document.resume_id)
+    workflow._workspace = JobWorkspaceRepository(db.session_factory)
+    workflow._resumes = resumes
+    pack = workflow.create(application.application_id, expected_version=application.version,
+                           idempotency_key="original-source")
+    snapshot = packs.snapshot(pack.pack_id)
+    assert snapshot.resume_header_lines == ["Original Candidate", "original@example.com"]
+    assert workspace.resume_source(artifacts[0].artifact_id) == original
+    assert any(item.claim_text == "Built Python APIs." for item in snapshot.items)
+
+
+def test_pack_approval_returns_success_after_commit(setup):
+    from eregion.api.session_dependencies import get_session_runtime
+    workflow, packs, _, _, saved, _ = setup
+    pack = workflow.create(saved.application.application_id, expected_version=saved.application.version,
+                           idempotency_key="create")
+    item = workflow.generate(pack.pack_id, artifact_type="tailored_resume",
+                             expected_version=pack.version, idempotency_key="resume")
+    app = create_app(run_service=object())
+    app.dependency_overrides[get_session_runtime] = lambda: SimpleNamespace(pack_workflow=workflow, packs=packs)
+    with TestClient(app) as client:
+        response = client.post(f"/api/packs/{pack.pack_id}/items/{item.pack_item_id}/approve",
+                              json={"expected_version": item.version, "idempotency_key": "approve"})
+        assert response.status_code == 200
+        assert response.json()["items"][0]["status"] == "approved"
+        assert packs.item(pack.pack_id, item.pack_item_id).status == ItemStatus.APPROVED
+
+
+@pytest.mark.parametrize("kind", ["tailored_resume", "cover_letter"])
+def test_regeneration_feedback_survives_reopen_and_reaches_revision(setup, kind):
+    workflow, packs, _, _, saved, db = setup
+    pack = workflow.create(saved.application.application_id, expected_version=saved.application.version,
+                           idempotency_key="create")
+    item = workflow.generate(pack.pack_id, artifact_type=kind,
+                             expected_version=pack.version, idempotency_key="item")
+    feedback = "Make it shorter while preserving the supported facts."
+    pending = packs.request_regeneration(pack.pack_id, item.pack_item_id, expected_version=item.version,
+                                        idempotency_key="regenerate", feedback=feedback)
+    with pytest.raises(PackConflictError):
+        packs.request_regeneration(pack.pack_id, item.pack_item_id, expected_version=item.version,
+                                   idempotency_key="regenerate", feedback="different")
+    captured = []
+    class RevisionModel(FakePackModel):
+        def revise_resume(self, state, preferences):
+            assert state.verification is not None and state.tailored_resume is not None
+            captured.append(state.human_feedback)
+            return self.resume(state, preferences)
+        def revise_blocks(self, artifact_type, context):
+            assert "Current artifact:" in context
+            captured.append(__import__('json').loads(context.split('\nCurrent artifact:')[0])["user_revision_feedback"])
+            return self.cover_letter(context.split('\nCurrent artifact:')[0])
+    workflow._packs = PackRepository(db.session_factory)
+    workflow._model = RevisionModel()
+    assert workflow.continue_item(pack.pack_id, pending.pack_item_id).status == ItemStatus.AWAITING_REVIEW
+    assert captured == [feedback]
 
 
 @pytest.fixture
@@ -343,7 +435,7 @@ def test_approval_is_idempotent_and_records_block_decisions(setup):
     assert packs.events(pack.pack_id)[-1].payload["block_reviews"][0]["decision"] == "accepted"
 
 
-def test_pack_api_and_safe_chrome_rendering(setup):
+def test_pack_api_generation_download_and_validation(setup):
     workflow, packs, _, _, saved, _ = setup
     app = create_app(run_service=object(), session_runtime=SimpleNamespace(
         pack_workflow=workflow, packs=packs))
@@ -381,14 +473,6 @@ def test_pack_api_and_safe_chrome_rendering(setup):
         assert client.post(f"/api/packs/{pack['pack_id']}/questions", json={
             "expected_version": generated.json()["pack"]["version"],
             "idempotency_key": "no-question"}).status_code == 422
-    root = Path(__file__).resolve().parents[1] / "web_app"
-    page = (root / "index.html").read_text(encoding="utf-8")
-    controller = (root / "app.js").read_text(encoding="utf-8")
-    assert 'data-view-panel="materials"' in page
-    assert 'id="generate-pack"' in page
-    assert "textContent" in controller and "innerHTML" not in controller
-    client = (root / "api.js").read_text(encoding="utf-8")
-    assert "getPack" in client and "generatePackResume" in client
 
 
 def test_resume_revision_loop_and_idempotent_generation(setup):
@@ -396,7 +480,7 @@ def test_resume_revision_loop_and_idempotent_generation(setup):
     preference = {"memory_id": "pref-1", "version": 1,
                   "memory_key": "resume.summary.max_sentences",
                   "display_text": "Use no more than two sentences."}
-    workflow._preferences = lambda: [preference]
+    workflow._preferences = lambda application_id=None: [preference]
     class OneBadDraft(FakePackModel):
         seen_preferences = []
         def resume(self, state, preferences):
@@ -605,7 +689,7 @@ def test_confirmed_writing_preference_reaches_pack_writer(setup):
         "memory_key": "resume.summary.max_sentences",
         "display_text": "No more than two sentences.",
         "content": {"max_sentences": 2}}
-    workflow._preferences = lambda: [preference]
+    workflow._preferences = lambda application_id=None: [preference]
     class CapturingFake(FakePackModel):
         seen = None
         def resume(self, state, preferences):
@@ -688,3 +772,126 @@ def test_integrated_pack_review_survives_database_restart(setup):
         assert reopened.item(pack.pack_id, manual.pack_item_id).requires_manual_answer
     finally:
         restarted_db.close()
+
+
+def _without_analysis_title(db):
+    """Jev's job analysis carries no title; the posting title stays on the application."""
+    import json
+    from sqlalchemy import select
+    with db.session_factory.begin() as session:
+        row = session.scalars(select(ApplicationArtifactRow).where(
+            ApplicationArtifactRow.artifact_type == "job_analysis")).one()
+        content = json.loads(row.content_json)
+        content["title"] = None
+        row.content_json = canonical_json(content)
+
+
+def test_cover_letter_structure_is_checked_when_the_analysis_has_no_title(setup):
+    workflow, packs, _, _, saved, db = setup
+    _without_analysis_title(db)
+    pack = workflow.create(saved.application.application_id,
+        expected_version=saved.application.version, idempotency_key="untitled")
+    item = workflow.generate(pack.pack_id, artifact_type="cover_letter",
+        expected_version=packs.get(pack.pack_id).version, idempotency_key="letter")
+    assert item.status == ItemStatus.AWAITING_REVIEW
+    one_paragraph = {"paragraphs": [{"paragraph_type": "closing", "text": "Thank you for your time."}]}
+    edited = workflow.edit(pack.pack_id, item.pack_item_id, expected_version=item.version,
+                           content=one_paragraph, idempotency_key="short")
+    assert edited.status == ItemStatus.NEEDS_REVISION
+    reasons = {issue.reason for issue in edited.verification.issues}
+    assert "Cover letter needs at least three coherent paragraphs." in reasons
+    assert "Cover letter does not begin with a role-specific opening." in reasons
+
+
+def test_writing_context_keeps_requirements_and_citable_evidence_but_not_scoring_internals(setup):
+    import json
+    workflow, packs, _, _, saved, _ = setup
+    pack = workflow.create(saved.application.application_id,
+        expected_version=saved.application.version, idempotency_key="context")
+    item = packs.add_item(pack.pack_id, expected_version=pack.version,
+        artifact_type="cover_letter", idempotency_key="letter")
+    context = json.loads(workflow._context(pack.pack_id, item))
+    assert context["job_analysis"]["requirements"] == [{"requirement_id": "REQ-1", "level": "required",
+        "category": "skill", "minimum_years": None, "text": "Python API experience"}]
+    assert context["skill_match"]["matches"] == [{"requirement_id": "REQ-1", "requirement_level": "required",
+        "match_status": "missing", "condition_satisfied": None}]
+    assert "decision_details" not in context["skill_match"]
+    evidence = context["evidence"][0]
+    assert evidence["claim_text"] == "Built Python APIs." and evidence["evidence_version_id"]
+    assert "content_hash" not in evidence and "exact_quote" not in evidence  # the quote equals the claim
+
+
+def _avery_pack(setup):
+    """The synthetic QA resume analysed for the setup job, then a Pack over its imported evidence."""
+    import hashlib
+    from eregion.domain.schemas import ResumeAnalysis
+    from eregion.runtime.resumes.repository import ResumeDocumentRepository
+    workflow, packs, workspace, _, saved, db = setup
+    fixtures = Path(__file__).parent / "fixtures" / "resume_source_regressions"
+    text = (fixtures / "avery.txt").read_text(encoding="utf-8")
+    document = ResumeDocumentRepository(db.session_factory).create(owner_id="local-user", filename="avery.txt",
+        display_name="Avery", content_sha256=hashlib.sha256(text.encode()).hexdigest(), extracted_text=text, page_count=1)
+    job, match = workflow._source(saved.application.application_id)
+    application, _ = workspace.project_fit_analysis(saved.application.application_id,
+        snapshot_id=saved.snapshot.snapshot_id, analysis_id="avery",
+        resume=ResumeAnalysis.model_validate_json((fixtures / "avery-analysis.json").read_text(encoding="utf-8")),
+        job=job, match=match, expected_version=saved.application.version, resume_text=text, resume_id=document.resume_id)
+    workflow._workspace = JobWorkspaceRepository(db.session_factory)
+    pack = workflow.create(application.application_id, expected_version=application.version, idempotency_key="avery")
+    return workflow, packs, pack
+
+
+def test_pack_snapshot_keeps_resume_entries_for_the_resume_writer(setup):
+    from eregion.runtime.application_pack.workflow import resume_analysis_from_snapshot
+    workflow, packs, pack = _avery_pack(setup)
+    snapshot = packs.snapshot(pack.pack_id)
+    resume_items = [item for item in snapshot.items if item.source_type == "resume"]
+    assert resume_items and all(item.evidence_version_id in snapshot.resume_entries for item in resume_items)
+    sources = resume_analysis_from_snapshot(snapshot).source_entries
+    by_heading = {source.heading: source for source in sources}
+    if "Student mentor" in by_heading or any("Mentored" in item.claim_text for item in resume_items):
+        assert by_heading["Student mentor"].organization == "Computing Peer Network (fictional)"
+    located = [source for source in sources if source.entry_type == "experience"]
+    assert located and all(source.location for source in located)
+    orders = [snapshot.resume_entries[source.evidence_ids[0]]["order"] for source in sources
+              if source.evidence_ids[0] in snapshot.resume_entries]
+    assert len(orders) > 1 and orders == sorted(orders)  # entries follow the resume, not selection order
+    item = packs.add_item(pack.pack_id, expected_version=pack.version, artifact_type="tailored_resume",
+                          idempotency_key="resume")
+    text = workflow._resume_state(pack.pack_id, item).resume_text
+    for source in located:
+        assert f"{source.heading} | {source.organization} | {source.location}" in text
+
+
+def test_selected_entries_keep_the_source_resume_order():
+    from eregion.domain.resume_selection import ResumeSelection
+    from eregion.domain.schemas import ResumeAnalysis, ResumeEvidence, ResumeSourceEntry
+    analysis = ResumeAnalysis(summary="", skills=[], education=[], evidence=[
+        ResumeEvidence(evidence_id=f"e{n}", source_section="Experience", exact_text=f"Did thing {n}.",
+                       source_entry_id=f"s{n}") for n in (1, 2, 3)],
+        source_entries=[ResumeSourceEntry(source_entry_id=f"s{n}", entry_type="experience", heading=f"Role {n}",
+                                          evidence_ids=[f"e{n}"]) for n in (1, 2, 3)])
+    selection = ResumeSelection(summary=[], entries=[
+        {"entry_id": f"s{n}", "selected_evidence_ids": [f"e{n}"], "bullets": [{"text": f"Did thing {n}.", "evidence_ids": [f"e{n}"]}]}
+        for n in (3, 1, 2)])
+    resume = selection.expand(SimpleNamespace(resume_analysis=analysis))
+    assert [entry.heading for entry in resume.sections[0].entries] == ["Role 1", "Role 2", "Role 3"]
+
+
+@pytest.mark.parametrize("organization, start, accepted", [
+    ("Computing Peer Network", "Sep 2023", True), (None, "Sep 2023", True), (None, None, False)])
+def test_activity_entries_are_accepted_under_experience_only_as_roles(organization, start, accepted):
+    from eregion.domain.quality import validate_resume_structure
+    from eregion.domain.resume_selection import ResumeSelection
+    from eregion.domain.schemas import ResumeAnalysis, ResumeEvidence, ResumeSourceEntry
+    source = ResumeSourceEntry(source_entry_id="s1", entry_type="other", heading="Student mentor",
+        organization=organization, start_date=start, evidence_ids=["e1"])
+    analysis = ResumeAnalysis(summary="", skills=[], education=[], source_entries=[source], evidence=[
+        ResumeEvidence(evidence_id="e1", source_section="Activities", exact_text="Mentored six students.",
+                       source_entry_id="s1")])
+    resume = ResumeSelection(summary=[], entries=[{"entry_id": "s1", "selected_evidence_ids": ["e1"],
+        "bullets": [{"text": "Mentored six students.", "evidence_ids": ["e1"]}]}]).expand(
+        SimpleNamespace(resume_analysis=analysis))
+    assert resume.sections[0].section_type == "experience"
+    issues = validate_resume_structure(resume, [source], known_evidence_ids={"e1"})
+    assert any(issue.code == "invalid_section_membership" for issue in issues) is not accepted

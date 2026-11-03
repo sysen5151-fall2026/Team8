@@ -3,10 +3,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from job_agent import nodes
-from job_agent.model import ProviderCompatibleChatOpenAI, create_model, invoke_structured
+from eregion.domain.model import ProviderCompatibleChatOpenAI, create_model, invoke_structured
 from langchain_core.messages import AIMessage, HumanMessage
-from job_agent.prompts import (
+from eregion.domain.prompts import (
     JOB_PROMPT,
     MATCH_PROMPT,
     PROMPT_VERSION,
@@ -14,7 +13,7 @@ from job_agent.prompts import (
     VERIFY_RESUME_PROMPT,
     WRITE_RESUME_PROMPT,
 )
-from job_agent.schemas import (
+from eregion.domain.schemas import (
     SCHEMA_VERSION,
     JobRequirement,
     MissingRequirement,
@@ -74,7 +73,19 @@ def test_optional_model_settings_are_stripped_and_blank_values_are_omitted(tmp_p
         "temperature": 0,
         "max_retries": 0,
         "base_url": "https://provider.test/v1",
+        "timeout": 45.0,
     }
+
+
+def test_model_cache_fingerprint_tracks_configuration_without_exposing_secrets(tmp_path):
+    from eregion.domain.model import model_settings_fingerprint
+    path=tmp_path/'.env'
+    path.write_text('LLM_MODEL_ID=one\nLLM_API_KEY=private-test-key\n',encoding='utf-8')
+    key=model_settings_fingerprint(env_path=path,environ={})
+    assert len(key)==64 and 'private-test-key' not in key
+    assert key==model_settings_fingerprint(env_path=path,environ={'UNRELATED':'value'})
+    assert key!=model_settings_fingerprint(env_path=path,environ={'LLM_MODEL_ID':'two'})
+    assert key!=model_settings_fingerprint(env_path=path,environ={'LLM_API_KEY':'changed'})
 
 
 def test_gemini_tool_history_gets_documented_signature_fallback():
@@ -154,24 +165,6 @@ def test_shared_structured_invocation_preserves_schema_and_messages():
     structured.invoke.assert_called_once_with(
         [("system", "system instructions"), ("human", "human content")],
         config={"tags": ["contract"]},
-    )
-    assert result == analysis()
-
-
-def test_langgraph_node_wrapper_uses_identical_shared_message_contract(tmp_path):
-    fake_model = MagicMock()
-    fake_model.with_structured_output.return_value.invoke.return_value = analysis()
-    with patch.object(nodes, "_create_model", return_value=fake_model):
-        result = nodes._analyze(
-            ResumeAnalysis,
-            "system instructions",
-            "human content",
-            {"tags": ["baseline"]},
-        )
-    fake_model.with_structured_output.assert_called_once_with(ResumeAnalysis)
-    fake_model.with_structured_output.return_value.invoke.assert_called_once_with(
-        [("system", "system instructions"), ("human", "human content")],
-        config={"tags": ["baseline"]},
     )
     assert result == analysis()
 

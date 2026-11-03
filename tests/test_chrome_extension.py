@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXTENSION = ROOT / "chrome_extension"
+EXTENSION = ROOT / "frontend/chrome_extension"
 
 
 def test_manifest_is_minimal_and_valid() -> None:
@@ -34,7 +34,8 @@ def test_extension_is_a_focused_job_lens() -> None:
     assert 'request("/api/workspaces"' in client
     assert '/analyze-with-resume' in client
     assert 'request("/health"' in client
-    assert 'http://localhost:8000/app' in script
+    assert 'http://localhost:8000/apply' in script
+    assert 'http://localhost:8000/app?' not in script
     assert "source_url: currentExtraction?.source_url" in script
     assert "?application=" in script
     for removed in {"resume-text", "assistant-panel", "memory-list", "skill-list",
@@ -93,6 +94,14 @@ def test_interactions_have_hover_and_press_feedback() -> None:
     assert ":active" in styles
     assert "transition:" in styles
     assert "transform:" in styles
-    assert "Monochrome Side Panel theme" in styles
-    assert "--green:#111" in styles
-    assert "conic-gradient(#111 var(--score)" in styles
+    assert "Eregion Lens theme" in styles
+    assert "conic-gradient(var(--holly) var(--score)" in styles
+
+
+def test_lens_offers_day_and_night_themes() -> None:
+    page = (EXTENSION / "sidepanel.html").read_text(encoding="utf-8")
+    theme = (EXTENSION / "shared" / "theme.js").read_text(encoding="utf-8")
+    assert 'aria-label="Night theme"' in page and 'aria-label="Day theme"' in page
+    assert page.index('src="shared/theme.js"') < page.index("sidepanel.css")
+    assert '"eregion.theme"' in theme
+    assert "@import" not in (EXTENSION / "shared" / "tokens.css").read_text(encoding="utf-8")

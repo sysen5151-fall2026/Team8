@@ -1,514 +1,390 @@
-# JobHunterAgent
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="frontend/site/assets/readme/banner-light.webp">
+    <img src="frontend/site/assets/readme/banner-dark.webp" alt="Eregion: your job search, in one conversation." width="100%">
+  </picture>
+</p>
 
-JobHunterAgent is a local-first career copilot for saving job postings, comparing
-them with a resume, producing evidence-grounded application materials, and managing
-the conversations and review steps around an application.
+<p align="center">
+  <a href="#get-started"><img src="https://img.shields.io/badge/python-3.12-3d6a4a?style=flat-square&logo=python&logoColor=white" alt="Python 3.12"></a>
+  <a href="docs/configuration.md"><img src="https://img.shields.io/badge/models-OpenAI--compatible-3d6a4a?style=flat-square" alt="Any OpenAI-compatible model"></a>
+  <a href="#where-jobs-come-from"><img src="https://img.shields.io/badge/sources-company%20boards%20%C2%B7%20LinkedIn-9a7428?style=flat-square" alt="Company boards and LinkedIn"></a>
+  <a href="docs/evaluation-report.md"><img src="https://img.shields.io/badge/evaluation-report-c0532a?style=flat-square" alt="Evaluation report"></a>
+  <a href="#-faster-fit-scores-with-jev"><img src="https://img.shields.io/badge/fit%20scoring-Jev%20optional-d9b86a?style=flat-square" alt="Optional Jev fit scoring"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6c776f?style=flat-square" alt="MIT License"></a>
+</p>
 
-The project has two user-facing surfaces:
+<p align="center">
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-| Surface | Purpose |
-|---|---|
-| **Web workspace** | Full job workspace, resume management, Copilot conversations, application materials, evidence, interviews, and governed learning |
-| **Chrome Side Panel** | Lightweight extraction and fit analysis for the job currently open in the browser |
+<p align="center">
+  <b><a href="#get-started">Get started</a></b> ·
+  <a href="https://ethany14.github.io/Eregion-Job-Finding-Agent/guide.html">User guide</a> ·
+  <a href="docs/configuration.md">Configuration</a> ·
+  <a href="docs/evaluation-report.md">Evaluation</a> ·
+  <b><a href="https://ethany14.github.io/Eregion-Job-Finding-Agent/">Website</a></b>
+</p>
 
-The web workspace runs at `http://localhost:8000/app`. The extension always talks to
-the same local service at `http://localhost:8000`.
+---
 
-## What it does
+Eregion is a job-search agent that runs on your computer. Tell it what you are
+looking for and it searches company job boards and LinkedIn, reads each posting
+in full, and comes back with jobs sorted by how well they fit your resume. Each
+job lists its gaps and what you still need to confirm. It also tailors your
+resume and cover letter, fills in application forms in Chrome up to the review
+page, and helps you practise for interviews.
 
-- Saves jobs with title, company, location, original URL, and a cleaned job description.
-- Accepts selectable-text PDF resumes and keeps one resume as the default.
-- Splits compound job requirements into deterministic requirement groups.
-- Distinguishes matched, partial, missing, and user-confirmation requirements.
-- Grounds generated resume claims in quoted resume or user-confirmed evidence.
-- Verifies drafts and uses a bounded revision loop before human review.
-- Generates tailored resumes, cover letters, and application answers as versioned artifacts.
-- Exports tailored resumes as searchable, ATS-friendly Letter-size PDFs.
-- Persists Copilot conversations and lists them in a ChatGPT-style sidebar.
-- Supports resumable tool calls, approvals, cancellation, deadlines, and recovery.
-- Keeps Memory and Skills governed, versioned, reviewable, and separate from resume evidence.
+Everything stays in a local database. Model work uses the API key you provide,
+and **nothing is ever submitted without you**.
 
-### Resume agent loop
+## A workspace for the whole search
 
-The active custom backend persists state and an audit event after every completed
-step. Human review is a durable pause rather than a long-running in-memory request.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="frontend/site/assets/screens/chat-light.webp">
+        <img src="frontend/site/assets/screens/chat-night.webp" alt="Council: the agent's search summary and a priority match card for a Product Analyst role, with its reason, gap and next step.">
+      </picture>
+      <h3>💬 Council</h3>
+      Your conversations with the agent. Results arrive as cards with their tier, reason, gaps and next step.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="frontend/site/assets/screens/home-light.webp">
+        <img src="frontend/site/assets/screens/home-night.webp" alt="The Chronicle home view: today's events, beacons that need you, and applications on the road.">
+      </picture>
+      <h3>📖 Chronicle</h3>
+      Home: what happened today, and which conversations are waiting on you.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="frontend/site/assets/screens/road-light.webp">
+        <img src="frontend/site/assets/screens/road-night.webp" alt="The Road: application totals, a winding map of stations, and a progress table.">
+      </picture>
+      <h3>🛤️ The Road</h3>
+      Every application on one map, board or table, with response rates.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset="frontend/site/assets/screens/forge-light.webp">
+        <img src="frontend/site/assets/screens/forge-night.webp" alt="The Forge: tailored resumes and cover letters with a drafted, tempered and sealed trail and a verified preview.">
+      </picture>
+      <h3>⚒️ The Forge</h3>
+      Materials are <i>drafted</i>, <i>tempered</i> (each claim checked against your resume) and <i>sealed</i> when you approve them.
+    </td>
+  </tr>
+</table>
+
+Job alerts run recurring searches and send you digests, and **The Lookout**
+shows the agent's browser so you can take control. Switch between parchment
+**Day** and holly-green **Night**, and between **English and Simplified Chinese**
+(中文), from the sidebar. The language choice is remembered in your browser; a
+Chinese browser starts in Chinese.
+
+## How a job search works
+
+Ask in plain words, for example *“Find senior backend roles, remote in the US,
+for my resume.”* The agent:
+
+1. **Searches** the verified company-board directory and LinkedIn, mixing
+   results across employers.
+2. **Reads each posting in full** and checks it against what you asked for:
+   role, location, level, and whether the opening is current. Only clear
+   mismatches are dropped, such as a different occupation, a Staff role when you
+   asked for senior, or a city you ruled out. A near miss is kept, with the
+   difference stated.
+3. **Scores fit** against your resume, using your main model or optional
+   [Jev](#-faster-fit-scores-with-jev). Scoring that runs under a budget is
+   saved in small batches, so a budget stop keeps every finished score.
+4. **Sorts the results into three tiers**, each with evidence quoted from the
+   posting:
+
+| Tier | Means |
+| :-- | :-- |
+| **Priority match** | Role, location and level match, and your resume shows the core requirements. |
+| **Worth trying** | Relevant, but a core skill or experience isn't on your resume. Each gap is listed with how much it matters. |
+| **Needs your confirmation** | Something only you can answer: GPA, work authorization, start date, or a level or location the posting doesn't make clear. |
+
+There is no quota and no padding with weak matches. Only jobs the agent saved as
+recommendations can appear under a tier; jobs that were not scored, or were
+scored and set aside, are listed separately as such. The reply says what was
+searched, what failed and what is left, and you can reply *“search more”* to
+continue.
+
+## One road, from first sight to offer
+
+Every application moves through the same five stations. The agent does the work;
+you make the decisions.
 
 ```mermaid
-flowchart TD
-    A[Create run] --> B[Validate input]
-    B --> C[Analyze resume]
-    C --> D[Validate quoted evidence]
-    D --> E[Analyze job]
-    E --> F[Match requirement groups]
-    F --> G[Write tailored resume]
-    G --> H[Verify every generated claim]
-
-    H -->|Passed| I[Review verified draft]
-    H -->|Failed and revisions remain| J[Revise from verifier feedback]
-    J -->|Persist new resume and clear old verification| H
-    H -->|Revision limit reached| M[Review unverified draft]
-
-    I -->|Approve| K[Approved]
-    I -->|Reject with feedback| J
-    M -->|Reject with feedback| J
-
-    B -. Safe failure .-> L[Failed]
-    C -. Safe failure .-> L
-    D -. Safe failure .-> L
-    E -. Safe failure .-> L
-    F -. Safe failure .-> L
-    G -. Safe failure .-> L
-    H -. Safe failure .-> L
-    J -. Safe failure .-> L
+flowchart LR
+    A(["<b>Sighted</b><br/>search boards<br/>and LinkedIn"]) --> B(["<b>Prepared</b><br/>tiered fit · tailor resume,<br/>cover letter, answers"])
+    B --> C(["<b>Sent</b><br/>fill forms in Chrome,<br/>ask you for the rest"])
+    C --> D(["<b>In interview</b><br/>job-specific practice<br/>and feedback"])
+    D --> E(["<b>Offer</b>"])
+    classDef st fill:#16211d,stroke:#7fb08e,color:#e4ece7,stroke-width:1.5px;
+    classDef gold fill:#16211d,stroke:#d9b86a,color:#d9b86a,stroke-width:1.5px;
+    class A,B,C,D st;
+    class E gold;
 ```
 
-Only `awaiting_review` and `approved` states publish a stable public result. During
-revision, the latest complete result may remain stored for audit purposes, while the
-run status shows that it is no longer the current completed version.
+| Station | What Eregion does |
+| :-- | :-- |
+| **Sighted** | Searches boards and LinkedIn on request or on a schedule, and returns tiered recommendations with gaps and items to confirm. |
+| **Prepared** | Shows the fit score with evidence. Drafts a tailored resume, cover letter and answers, and checks every claim against your resume. |
+| **Sent** | Works through the application in Chrome page by page up to the review page: fills in known details, uploads approved documents once, and asks you in chat for anything missing. |
+| **In interview** | Practises questions for the specific job, with feedback and a final report. |
 
-## Quick start
+You can correct, pause or take over at any time. **Approving materials and the
+final submit are always yours.**
 
-### 1. Create an environment
+### Applying on real sites
 
-Windows PowerShell:
+Applications have been tested on real employer sites, with the owner's own
+details and sign-in, always stopping at the review page:
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+- **Workday** (Adobe and Intel tenants) reached the review page with every
+  answer matching the applicant's facts. Sign-in goes through a secure account
+  form; your password never enters the chat or the model.
+- Postings at **Figma, Palantir, Notion, Ampersand and Veeva** reached the review
+  page in earlier pilots.
+- A resume is uploaded once and checked on the page; a file already shown, or one
+  the agent did not upload, is left for you to decide.
+- When a site asks for a **CAPTCHA, one-time code or access check**, the agent
+  stops, tells you, and waits while you handle it in the same browser. It
+  continues only when the application form is back, and never reads or stores
+  your codes. Automatic CAPTCHA solving is not part of Eregion.
+
+<a id="where-jobs-come-from"></a>
+## Where jobs come from
+
+| Source | Setup | Notes |
+| :-- | :-- | :-- |
+| **Company boards** (Greenhouse, Lever, Ashby, Workday) | None | A directory of 118 boards, each verified through its public API. |
+| **LinkedIn**, through a local MCP server | One-time sign-in in a separate browser profile | On by default once configured. Calls are budgeted, and the source stops on sign-in or rate-limit problems. See [default sources](../docs/configuration.md#default-job-sources). |
+| **JobSpy** (optional) | A separate Python with `python-jobspy` installed, set as `JOB_AGENT_JOBSPY_PYTHON` | Indeed and LinkedIn cards with full descriptions; Indeed answers a search in one request. Off by default, requests per task are capped. In a one-sample side-by-side test it was fast and complete on text but produced fewer recommendations under the same budget, so boards and LinkedIn stay the default ([details](../docs/evaluation-report.md#2--job-sources)). |
+| **A posting you paste or open** | None | Share a link or job text in chat, or use the **Eregion Lens** Chrome extension on any job page. |
+
+Indeed's MCP server only accepts allow-listed clients, so Eregion does not use it.
+
+## ⚡ Faster fit scores with Jev
+
+[Jev](../docs/jev-benchmark.md) is a fast yes/no decision model from Typesafe. With
+it on, fit scoring uses Jev, while your main model still handles conversation,
+planning and writing. Eregion works fully without it.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="frontend/site/assets/readme/jev-speed-light.webp">
+    <img src="frontend/site/assets/readme/jev-speed-dark.webp" alt="Time to score fit, seconds per job on one scale: main model only 32–49 s; Jev, average real posting 0.39 s; Jev, slowest live search 0.59 s per posting." width="70%">
+  </picture>
+</p>
+
+In the October 14 scenario runs, Jev scored **150 real postings inside 13 live
+searches**:
+
+| Measure | Result |
+| :-- | --: |
+| Jev time per posting, average | **0.39 s** |
+| Jev time per posting, per search | 0.28–0.59 s |
+| Jev requests per posting | 2.1 |
+| Failed Jev requests | 0 of 317 |
+| Main model only, one job (earlier synthetic test) | 32–49 s |
+
+Jev time is the total of its request times, and postings were scored in shared
+batches. The main-model figure comes from a separate cold test, so the two rows
+compare scale, not identical conditions. To turn Jev on, add these lines to
+`.env` and restart:
+
+```dotenv
+TYPESAFE_API_KEY=your-typesafe-key
+TYPESAFE_BASE_URL=https://api.typesafe.ai
+TYPESAFE_DEFAULT_MODEL=jev-latest
+TYPESAFE_ENABLED=true
 ```
 
-macOS or Linux:
+- Up to 16 jobs are scored per batch, and decisions are cached locally, so a
+  scoring batch cut short never pays twice for the same decision.
+- A requirement Jev can't decide stays *unresolved*, and the score is shown as a
+  range.
+- There is no fallback to the main model: if Typesafe is unreachable, scoring
+  stops until you fix the key or turn Jev off.
 
-```bash
-python3 -m venv .venv
+Fit requests send the extracted resume text and the job description; resume
+files, screenshots and passwords never leave your machine. Every setting is in
+[configuration](../docs/configuration.md#optional-jev-acceleration).
+
+## How well it works
+
+Search is tested with four synthetic applicants (a junior data analyst in New
+York, a senior backend engineer for remote US, an ML intern in California and a
+junior UX designer in Austin); applications are tested on real employer sites.
+Every live run has fixed call and token budgets, and nothing is submitted.
+
+- **Search results:** in the latest four-scenario runs, 123 jobs were shown with
+  0 structural errors. In a human review, 0 of 23 shown jobs were wrong, and 28
+  of 29 labelled postings were shown or hidden the way the reviewer wanted.
+- **Tiers:** about two in three match the reviewer; most misses are one tier
+  apart.
+- **Applications:** Workday applications at Adobe and Intel reached the review
+  page with correct answers, in 53–59 model calls per application.
+- **Honest replies:** replies state what failed and what is left; under a tight
+  budget, unscored jobs are listed as unscored, never as recommendations.
+
+Known limits:
+
+- The agent often stops searching early, and says so with an offer to continue.
+- Verdicts can vary slightly between runs.
+- Scoring accuracy has not been measured against human labels yet.
+- Long Workday pages can use their whole per-page budget; the run then pauses
+  with everything filled so far kept.
+
+The full summary, including what failed along the way, is in the
+**[evaluation report](../docs/evaluation-report.md)**.
+
+## Get started
+
+> [!NOTE]
+> You need **Python 3.12**, **Google Chrome**, and an API key for an
+> **OpenAI-compatible** model that supports tool calling and structured output.
+> The visual browser fallback also needs image input.
+
+### 1 · Install
+
+```sh
+git clone https://github.com/ethany14/Eregion-Job-Finding-Agent.git
+cd Eregion-Job-Finding-Agent
+```
+
+<details open>
+<summary><b>macOS or Linux</b></summary>
+
+```sh
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 2. Configure the model
+</details>
 
-Create a `.env` file in the repository root:
+<details>
+<summary><b>Windows PowerShell</b></summary>
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+</details>
+
+### 2 · Connect your model
+
+Create `.env` in the repository root:
 
 ```dotenv
 LLM_MODEL_ID=your-model-id
 LLM_API_KEY=your-api-key
-
-# Optional for an OpenAI-compatible provider
-LLM_BASE_URL=https://provider.example/v1
-
-# Optional; defaults are provider timeout behavior and zero retries
-LLM_TIMEOUT=60
-LLM_MAX_RETRIES=0
+# Only if your provider uses a custom compatible endpoint.
+LLM_BASE_URL=https://your-provider.example/v1
 ```
 
-`LLM_MAX_RETRIES=0` keeps one logical model invocation aligned with one provider
-request during evaluations. Do not commit `.env`.
+> [!IMPORTANT]
+> Keep `.env` private; Git ignores it.
 
-### 3. Initialize the database
+To add LinkedIn as a source, follow [default sources](../docs/configuration.md#default-job-sources).
+It takes a one-time sign-in in a separate browser profile; company boards work
+without it.
 
-```powershell
+### 3 · Start Eregion
+
+```sh
 python -m alembic upgrade head
+python -m uvicorn eregion.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Production startup relies on Alembic. SQLAlchemy `create_all()` is used only by
-isolated tests.
+Open **[localhost:8000/apply](http://localhost:8000/apply)**, upload a PDF resume
+with selectable text, check **Your details**, and ask for what you want:
 
-### 4. Start the local service
+> 🔎 *Find junior data analyst roles in New York for my resume. Explain any gaps.*
 
-```powershell
-python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
-```
+> ✍️ *Tailor my resume and write a cover letter for this role. Keep every claim
+> supported by my experience.*
 
-Open:
+> ⏰ *Every weekday at 9 AM New York time, recommend new roles like these.*
 
-- Web workspace: <http://localhost:8000/app>
-- OpenAPI documentation: <http://localhost:8000/docs>
-- Health check: <http://localhost:8000/health>
+Keep the server running while the agent works or scheduled searches are due.
 
-### 5. Complete the first-use setup
+### Optional switches
 
-1. Open **Settings** in the web workspace.
-2. Upload a PDF resume containing selectable text.
-3. Save a job or install the Chrome extension.
-4. Run **Analyze fit**.
-5. Use Copilot or Materials to continue the application workflow.
+All are off by default; add them to `.env` and restart.
 
-The resume upload stores extracted text, document metadata, and a content hash in
-SQLite. It does not retain the original PDF bytes. Scanned-image PDFs require OCR
-and are rejected in the current version.
+| Setting | Effect |
+| :-- | :-- |
+| `JOB_AGENT_JOBSPY_PYTHON=path\to\python` | Enables JobSpy as an extra source the agent may choose. `JOB_AGENT_JOBSPY_SITES=indeed,linkedin` picks the sites (default `indeed`). It can also be switched on and off in the app under **Model and API key → Features**. |
+| `JOB_AGENT_BROWSER_DRIVER=patchright` | Runs applications with Patchright (included in `requirements.txt`) instead of the default Playwright. |
+| `JOB_AGENT_TASK_MAX_PROVIDER_ATTEMPTS`, `JOB_AGENT_TASK_MAX_INPUT_TOKENS` | Hard limits per conversation, counted before each request is sent. |
+| `JOB_AGENT_TASK_MEMORY_MODE=on` | Experimental recovery summaries for long application conversations. |
 
-## Chrome extension
+## Good to know
 
-The extension is intentionally smaller than the web application. It can:
+| | |
+| :-- | :-- |
+| 🔒 **Local, single-user** | The server listens on your machine only. It is not a hosted service. |
+| 🧩 **Some steps are yours** | Sign-in, MFA, CAPTCHA and one-time codes pause the agent until you handle them in the same browser; it then checks that the form is back before continuing. |
+| 📊 **Scores describe evidence** | A score reflects what your resume shows, not an employer's decision. |
+| ✅ **Review before you send** | Materials are checked against your resume, but read them before use. |
+| 📄 **Text PDFs** | Resumes need selectable text; scanned files need text extraction first. |
 
-- detect the title, company, location, URL, and job description on the active page;
-- automatically extract the visible LinkedIn job when the Side Panel opens;
-- keep the extracted fields editable before anything is submitted;
-- save the job into the web workspace;
-- compare it with the default resume and show a match score and suggestions;
-- open the saved application in the full web workspace.
+## Documentation
 
-**Analyze fit** uses the analysis-only pipeline: input validation, resume evidence
-analysis, job analysis, and requirement matching. It makes three logical model calls
-and does not write or verify a tailored resume, create a reviewable run, or enter
-human review. Full `/runs` and Application Pack workflows retain the complete
-write/verify/revise/review lifecycle.
+| Guide | Covers |
+| :-- | :-- |
+| 📘 [Using Eregion](../docs/usage.md) | Daily workflow, approvals, saved answers, alerts and recovery |
+| ⚙️ [Configuration](../docs/configuration.md) | Model, job sources, LinkedIn MCP, Jev, browser and local data |
+| 🧭 [Architecture](../docs/agent-loop.md) | The single agent loop, evidence, context and browser workers |
+| 📈 [Evaluation report](../docs/evaluation-report.md) | How Eregion was tested and what the results showed |
+| ⚡ [Jev and performance](../docs/jev-benchmark.md) | Fast scoring, recorded measurements and how to reproduce them |
+| 🛠️ [Development](../docs/development.md) | Repository layout, checks, live evaluation and contributing |
+| 🌍 [Website](https://ethany14.github.io/Eregion-Job-Finding-Agent/) | Overview, user guide and docs · [site source](../frontend/site/README.md) |
 
-Install it locally:
+<details>
+<summary><b>For developers</b></summary>
 
-1. Start the FastAPI service.
-2. Open `chrome://extensions`.
-3. Enable **Developer mode**.
-4. Select **Load unpacked**.
-5. Choose the repository's `chrome_extension` directory.
-6. Open a normal HTTP(S) job page and click the extension icon.
+Code lives in `backend/` (one Python namespace: `eregion.runtime`,
+`eregion.domain`, `eregion.api`), `frontend/` and `tools/`. Start with the
+[runtime map](../backend/eregion/runtime/README.md) and the
+[documentation index](../docs/README.md). Run the checks from the repository root:
 
-LinkedIn changes its page structure regularly. **Extract page** remains available
-as a manual fallback. The extension never sends extracted text until the user
-selects **Analyze fit** or **Save job**.
-
-The extension requests only:
-
-- `activeTab`
-- `scripting`
-- `storage`
-- `sidePanel`
-- host access to `http://localhost:8000/*`
-
-It does not request broad browsing history, cookies, downloads, `webRequest`, or
-`<all_urls>` access.
-
-## Web workspace
-
-### Jobs
-
-Saved jobs keep their source URL and immutable description snapshots. Reopening a
-job shows its latest analysis and application materials without requiring the
-original page to remain open.
-
-### Copilot
-
-Copilot conversations are durable and listed in a left sidebar. Messages appear
-optimistically while a model turn is running, and failed sends remain visible for
-editing and retry. A conversation can be reopened or archived without deleting its
-audit history.
-
-Copilot uses a server-owned read-only capability profile. The browser cannot submit
-arbitrary tools, model IDs, system prompts, API keys, or permission metadata.
-
-### Materials
-
-Application Packs contain versioned tailored resumes, cover letters, application
-answers, verification results, and review state. Generated claims remain subject to
-the same evidence rules during revision. Tailored resumes can be downloaded as PDF
-or copied as text.
-
-New resume drafts must bind every claim to a real extracted source entry and may not
-use `legacy:*` source IDs. Entry headings, organizations, locations, and dates are
-checked against that source entry before a draft is persisted. The explicit v1
-artifact upgrader retains `legacy:*` IDs only so historical artifacts remain
-readable; it is not a generation fallback.
-
-### Evidence and learning
-
-Career Evidence records user-confirmed facts independently from generated artifacts.
-Conversation learning may propose Memory candidates, but only confirmed Memory can
-enter future context. Memory confirmation never turns a statement into resume
-evidence automatically.
-
-Skills use standards-compatible `SKILL.md` packages with validation, hashing,
-approval, activation, and retirement. Skill tool declarations may narrow runtime
-permissions but cannot expand them.
-
-### Interviews
-
-Evidence interviews clarify missing application evidence. Mock interviews provide
-job-specific practice and coaching. Both are persisted and can resume after a
-process restart; neither may silently confirm new career evidence.
-
-## Architecture
-
-```mermaid
-flowchart TB
-    WEB[Web workspace] --> API[FastAPI]
-    EXT[Chrome Side Panel] --> API
-
-    API --> RUNS[Custom resume Agent Loop]
-    API --> SESSIONS[Session Coordinator]
-    API --> WORKSPACE[Job Workspace]
-    API --> MULTI[Multi-Agent task runtime]
-
-    SESSIONS --> CONTEXT[Context snapshots]
-    SESSIONS --> TOOLS[Tool Runtime]
-    MULTI --> SESSIONS
-    MULTI --> WORKSPACE
-    CONTEXT --> MEMORY[Confirmed Memory]
-    CONTEXT --> SKILLS[Approved Skills]
-    TOOLS --> BUILTIN[Built-in tools]
-    TOOLS --> MCP[Governed MCP stdio tools]
-    WORKSPACE --> EVIDENCE[Career Evidence]
-    WORKSPACE --> PACKS[Application Packs]
-
-    RUNS --> DB[(SQLite via Alembic)]
-    SESSIONS --> DB
-    MULTI --> DB
-    WORKSPACE --> DB
-    CONTEXT --> DB
-    TOOLS --> DB
-```
-
-### Copilot and tool loop
-
-Each model decision and each individual tool call has its own persistence boundary.
-The coordinator never keeps a database transaction open while waiting for a provider
-or tool.
-
-```mermaid
-flowchart TD
-    A[Persist user message] --> B[Claim session execution]
-    B --> C[Prepare and persist context snapshot]
-    C --> D[Invoke model once]
-    D --> E[Persist assistant response]
-    E --> G[Mark snapshot used]
-    G --> F{Tool calls requested?}
-
-    F -->|No| H[Return response and release claim]
-
-    F -->|Yes| I[Persist ordered pending calls]
-    I --> J[Process first pending call]
-    J --> K{Approval required?}
-    K -->|Yes| L[Persist awaiting approval and release claim]
-    L -->|Approved| M[Persist approval]
-    L -->|Rejected| N[Persist safe rejection tool message]
-    M --> O[Execute through persistent ToolExecutor]
-    K -->|No| O
-    O --> P[Persist tool result message]
-    N --> Q{More pending calls?}
-    P --> Q
-    Q -->|Yes| J
-    Q -->|No| C
-
-    D -. Cancellation or deadline .-> R[Discard unpersisted response safely]
-    O -. Uncertain external outcome .-> S[Await manual recovery]
-```
-
-The context snapshot fixes the exact policy, Skill versions, Memory versions,
-conversation groups, evidence sources, and effective tools used for a model call.
-Recovery reuses that snapshot instead of silently selecting newer context.
-
-### Multi-Agent application workflow
-
-The Multi-Agent runtime coordinates a server-defined application plan. It is an
-opt-in orchestration path behind application preparation, not a separate chat persona
-or a user-selectable execution-mode switch. The model cannot invent child agents,
-dependencies, permissions, or budgets.
-
-```mermaid
-flowchart TD
-    A[Source preparation] --> B[Candidate analysis]
-    A --> C[Job analysis]
-    B --> D[Requirement matching]
-    C --> D
-    C --> E[Analysis projection]
-    D --> E
-    D --> F[Evidence-gap classification]
-    E --> F
-
-    F --> G{Clarification requested?}
-    G -->|Yes| H[Evidence interview]
-    G -->|No| I[Freeze generation evidence]
-    H --> I
-
-    I --> J[Artifact writers run independently]
-    C --> J
-    D --> J
-    J --> K[Verify each artifact]
-    K -->|Unsupported claims and revisions remain| L[Revise that artifact]
-    L --> K
-    K -->|Verified or bounded final result| M[Assemble Application Pack]
-    M --> N[Human review]
-```
-
-The runtime provides:
-
-- **Deterministic planning.** Python builds and validates the DAG before any worker
-  runs. Unknown task types, cycles, invalid dependencies, excessive depth, or budgets
-  outside server limits are rejected.
-- **Isolated child sessions.** Each task receives declared input artifacts and a
-  scoped context. It does not inherit sibling conversations, arbitrary tools, or new
-  permissions.
-- **Dependency-aware scheduling.** `requires_success` blocks downstream work after a
-  failed prerequisite; `requires_completion` lets pack assembly account for optional
-  artifacts that ended without succeeding.
-- **Bounded parallelism.** Ready tasks are claimed with leases and heartbeats, while
-  the plan limits total tasks, depth, concurrent work, model calls, tool calls,
-  tokens, cost, and deadlines.
-- **Durable artifacts.** Analyses, evidence snapshots, drafts, verification reports,
-  revisions, and the final pack are versioned outputs rather than hidden agent-to-agent
-  messages.
-- **Safe recovery.** Expired task claims can be recovered within attempt limits;
-  cancellation, timeout, approval, and required user input remain explicit states.
-
-The main application DAG currently prepares a tailored resume, cover letter, and up
-to three application answers. Restricted questions remain manual. A failed required
-artifact blocks final assembly, while optional artifacts are recorded according to
-their terminal outcome. The resulting pack still requires human review.
-
-Important boundaries:
-
-- **Custom Agent is the active backend** for newly created runs.
-- **LangGraph is frozen** and remains only for historical runs, baseline tests, and
-  explicit evaluation runners.
-- Schemas, prompts, model configuration, domain rules, rendering, and evaluation
-  datasets are shared where behavior must remain comparable.
-- The backend stored on an existing run is authoritative; environment defaults never
-  reinterpret an old run.
-- Model and tool calls execute outside database transactions.
-
-## Persistence and recovery
-
-The default database is `job_agent.db`. Historical LangGraph checkpoints use
-`job_agent_checkpoints.sqlite`. Override the active database with:
-
-```dotenv
-JOB_AGENT_DATABASE_URL=sqlite:///./job_agent.db
-```
-
-SQLite foreign keys are enabled on every connection. Business state, events, and
-public projections are committed transactionally with optimistic version checks.
-Session execution uses time-bounded claims so one active attempt owns a running
-session.
-
-Recovery guarantees are deliberately conservative:
-
-- completed tool results can be replayed into a missing session message without
-  executing the tool again;
-- expired read-only, side-effect-free, idempotent calls may retry within limits;
-- uncertain write calls become `outcome_unknown` and require manual recovery;
-- provider model calls are at-least-once if a process stops before the response is
-  durably persisted;
-- no exactly-once claim is made for external side effects.
-
-## Optional MCP tools
-
-MCP support is limited to governed local `stdio` servers. Configuration is loaded
-from `MCP_CONFIG_PATH`; see `examples/mcp/local_test_config.json` for the local test
-server format.
-
-MCP tools enter the same registry, policy, approval, timeout, idempotency, provenance,
-and persistence path as built-in tools. Current support does not include Streamable
-HTTP, OAuth, resources, prompts, sampling, or elicitation.
-
-## API overview
-
-The complete contract is available from `/docs`. Main endpoint groups are:
-
-| Prefix | Purpose |
-|---|---|
-| `/runs` | Resume workflow runs and human review |
-| `/sessions` | Persistent Copilot conversations, messages, approvals, cancellation, and recovery |
-| `/api/workspaces`, `/api/applications` | Saved jobs and application workspaces |
-| `/api/resumes` | PDF resume upload and default resume selection |
-| `/api/packs` | Application Pack generation and review |
-| `/api/evidence` | Governed Career Evidence |
-| `/memories`, `/skills` | Memory and Skill lifecycle management |
-| `/api/interviews`, `/api/mock-interviews` | Evidence discovery and interview practice |
-| `/api/applications/{id}/multi-agent-runs`, `/api/multi-agent-runs` | Governed application task plans, progress, cancellation, and resumption |
-| `/api/assistant-sessions` | Safe conversation timeline and registered actions |
-
-Client-facing errors are normalized. API responses do not expose API keys, complete
-tracebacks, SQL, local paths, raw system prompts, or private tool results.
-
-## Testing
-
-Run the complete Python suite:
-
-```powershell
+```sh
 python -m pytest -q
+node --test "tests/*.mjs"
 ```
 
-Run the browser-side unit tests:
+Real-Chrome tests are opt-in: set `JOB_AGENT_BROWSER_TESTS=1` (and
+`JOB_AGENT_BROWSER_DRIVER=patchright` to repeat them with Patchright). Tests
+that load the CAPTCHA providers' official test widgets also need
+`JOB_AGENT_OFFICIAL_WIDGETS=1`.
 
-```powershell
-node --test tests/test_copilot_ui.mjs tests/test_learning_ui.mjs tests/test_mock_interview_ui.mjs
-```
+Interface text is written in English in `frontend/web_app`; the Chinese
+translations live in [`frontend/web_app/i18n-zh.js`](../frontend/web_app/i18n-zh.js).
+Wrap new interface text in `t()` and add its translation there.
 
-The current local release baseline is:
+The running server also serves [API docs](http://localhost:8000/docs) and a
+[health check](http://localhost:8000/health).
 
-```text
-638 passed, 1 skipped
-18 JavaScript tests passed
-```
+</details>
 
-Tests use fake models or scripted adapters by default and do not make paid model
-calls. Live evaluations are opt-in. Reproducible datasets, runners, raw outputs, and
-version metadata live under `evals/`.
+## License
 
-GitHub Actions runs both commands on every push and pull request through
-`.github/workflows/ci.yml`. It never runs a real-model evaluation. Live evaluations
-remain explicit, paid, manual commands.
+Eregion is released under the [MIT License](../LICENSE).
 
-Human material-quality review uses 10–20 anonymized real resume/JD pairs and scores
-factual accuracy, non-duplication, and application readiness. The governed local
-packet format and privacy rules are in `evals/human_quality_review/README.md`.
-Synthetic stability cases do not count as real-material review, and every failed
-human review must identify a regression test before the packet validates.
-
-Common evaluation commands:
-
-```powershell
-python -m evals.run_evals
-python -m evals.run_stability_evals
-python -m evals.run_requirement_intelligence_v3
-```
-
-These runners use the configured model and may make billable provider requests.
-Unit tests remain offline by default.
-
-Review the saved artifacts in `evals/results/` instead of combining results from
-different prompt or dataset versions.
-
-## Project layout
-
-```text
-JobHunterAgent/
-|-- agent_runtime/       # Tool, session, context, memory, skill, MCP, and agent runtimes
-|-- api/                 # FastAPI routes, schemas, dependencies, and services
-|-- chrome_extension/    # Manifest V3 Side Panel extension
-|-- custom_agent/        # Active persisted resume workflow loop
-|-- job_agent/           # Shared schemas, prompts, model config, domain rules, rendering
-|-- web_app/             # Full local web workspace
-|-- migrations/          # Alembic schema history
-|-- evals/               # Synthetic datasets, runners, and versioned results
-|-- skills/              # Built-in, project, and generated Skill packages
-|-- tests/               # Python and JavaScript tests
-|-- examples/mcp/        # Local MCP example configuration and server
-`-- scripts/             # Development smoke-test utilities
-```
-
-## Security and current limitations
-
-This is a trusted, local, single-user application. It is not an authentication or
-multi-tenant authorization boundary.
-
-- Do not expose the service directly to an untrusted network.
-- Resume text, job descriptions, feedback, generated artifacts, messages, and audit
-  state are stored locally in SQLite.
-- The browser extension treats webpage content as untrusted data and renders returned
-  content with safe DOM APIs.
-- Prompt instructions and structured output reduce risk, but deterministic evidence
-  validation is the primary claim-safety boundary.
-- SQLite is suitable for this local deployment, not high-throughput multi-worker use.
-- Dynamic provider timeouts depend on provider support; Python cannot forcibly stop an
-  in-flight remote request.
-- LinkedIn extraction may require selector updates when its DOM changes.
-- OCR, hosted authentication, cloud synchronization, automatic job submission, and
-  login bypass are outside the current scope.
-
-## Development policy
-
-New product work belongs to the custom runtime. Preserve the frozen LangGraph
-baseline so historical runs and parity evaluations remain reproducible. Database
-changes require Alembic migrations, and tests should use isolated temporary SQLite
-files rather than production `create_all()`.
+<p align="center">
+  <br>
+  <img src="frontend/site/assets/holly.svg" width="36" alt=""><br>
+  <sub><i>A little less paperwork. A step closer.</i></sub>
+</p>

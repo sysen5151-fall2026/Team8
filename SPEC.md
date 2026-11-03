@@ -1,3 +1,5 @@
+> Historical Milestone 1 stakeholder baseline. Current F.1–F.8 / C.9 implementation and renamed paths: [traceability](docs/traceability.md), [component specification](docs/course/COMPONENT_SPECIFICATION.md). SR wording differs between report editions; see the reconciliation notes there.
+
 # SPEC — report-grounded stakeholder requirements and implementation traceability
 
 ## Baseline and authority

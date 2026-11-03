@@ -1,62 +1,54 @@
-# SYSEN 5151 Team 8 — JobHunterAgent
+# SYSEN 5151 Team 8 — JobHunter AI
 
-Shared course repository for SYSEN 5151 Team 8.
+Evidence-grounded resume tailoring with explicit human review. This course workspace incorporates the current Eregion implementation and the team's system/functional/physical architecture reports.
 
-A local career agent that turns a user-controlled resume and a public job posting into an evidence-grounded tailored resume for human approval.
+## Course review entry points
 
-## Team Members
-
-- Giovanni Wu
-- Xiaolan Zhu
-- Jiayi Wang
-- Zhiyuan Yu
-- Jiayu Jiang (listed in the October 1 stakeholder report)
-
-## Intended Product
-
-JobHunter AI: evidence-grounded resume tailoring with verification and explicit user approval, as defined in the team mission and stakeholder reports.
-
-## Milestone 1 review entry points
-
-| Review evidence | File |
+| Required evidence | Location |
 |---|---|
-| Mission, system boundary, OpsCon, external systems | [System context](docs/course/CONTEXT.md) |
-| Needs → requirements → UC actions → code → acceptance | [SPEC.md](SPEC.md) |
-| One primary end-to-end path and real UI execution | [Walking skeleton](docs/course/WALKING_SKELETON.md) |
-| Real UI screenshots, run IDs and capture metadata | [Screenshot gallery](docs/course/evidence/ui/README.md) |
-| GenAI history boundaries and constrained prompt examples | [Prompt/provenance log](docs/course/PROMPT_PROVENANCE.md) |
-| Completion criteria and remaining evidence | [Milestone checklist](docs/course/MILESTONE_CHECKLIST.md) |
-| Setup, architecture, APIs and development policy | [Implementation guide](docs/IMPLEMENTATION.md) |
+| Function → requirement → code → test | [docs/traceability.md](docs/traceability.md) |
+| Every HTTP route, product markup button and primary command | [docs/route-table.md](docs/route-table.md) |
+| C.9 / F.5.1–F.5.3 specification, ICOM, interface flows, nonfunctional allocation | [Component specification](docs/course/COMPONENT_SPECIFICATION.md) |
+| Executable OpenAPI interface contract | [contracts/api-v1.yaml](contracts/api-v1.yaml) |
+| Tests named by report requirement ID | [tests/test_functional_requirements.py](tests/test_functional_requirements.py) |
+| Verification results and remaining live/pilot acceptance | [Current validation](docs/course/CURRENT_VALIDATION.md) |
+| Original reports and Innoslate diagrams | [Evidence directory](docs/course/evidence/) |
+| Earlier stakeholder baseline and demonstration | [SPEC.md](SPEC.md), [Milestone 1 README](docs/course/MILESTONE1_README.md) |
+| Full Eregion setup/features | [Implementation guide](docs/IMPLEMENTATION.md) |
 
-**Baseline sources:** the two team reports are retained under `docs/course/evidence/`. SPEC.md uses their ST01–ST06, SN-01–SN-14 and SR-01–SR-14 identifiers. Operational context follows Mission report section 3.2. Report approval/sign-off and complete stakeholder validation are separate from having a documented baseline. See SPEC for known model/implementation differences.
+## Run the course path
 
-## Repository structure follows the system
-
-- `web_app/`, `chrome_extension/`: Job Seeker Workstation interfaces (X.F.1/X.F.5/UC.1.8).
-- `api/`: user-input, workflow and review contracts (UC.1.1/UC.1.7).
-- `custom_agent/`: active resume workflow and approval transitions (UC.1.1–UC.1.8).
-- `job_agent/`: shared schemas, evidence normalization, constrained model prompts and claim checks (UC.1.2–UC.1.6).
-- `agent_runtime/`: application packs, evidence, workspaces and extended agent capabilities.
-- `migrations/`: SQLite state schema (X.F.4); `tests/` and `evals/`: acceptance evidence.
-- `docs/course/`: model-to-product traceability and course review evidence.
-
-No generated starter replaces the existing implementation. Extended interviews, learning, skills and MCP are outside the primary Milestone 1 demo path.
-
-## Run
+Python 3.12+ and Node 22 are used by CI.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-# Configure LLM_MODEL_ID and LLM_API_KEY in an uncommitted .env.
+cp .env.example .env
+# Set LLM_MODEL_ID and LLM_API_KEY in the uncommitted .env.
+# Set both URLs below to your operator-approved provider base URL.
+export JOB_AGENT_COURSE_PROFILE=1
+export JOB_AGENT_APPROVED_MODEL_ENDPOINT=https://api.openai.com/v1
+export LLM_BASE_URL=https://api.openai.com/v1
 python -m alembic upgrade head
-python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn eregion.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open `http://localhost:8000/app`; upload a selectable-text PDF in Settings, save a job, analyze fit, then generate and review a tailored resume in Materials. See the implementation guide for provider configuration and limitations.
+Use `/docs` to inspect the local API. `POST /runs` accepts resume text and job description, pauses with a verified draft, and exposes `POST /runs/{run_id}/review` for explicit version-bound decisions. Read `version` from `GET /runs/{run_id}` and send it as `expected_version` with the review decision; this is required in course mode. The CLI `python main.py resume.txt job.txt --thread-id course-demo-001` uses the same workflow. The full upstream UI is at `/apply`; it contains additional career-agent/Materials paths, which are classified separately in the route table. Internal `/internal/f5/*` ports expose the C.9 component contract for inspection; they are stateless and do not replace workflow persistence or human approval.
 
-For offline workflow verification, use the exact commands in [Walking skeleton](docs/course/WALKING_SKELETON.md). These use scripted models and do not establish real-model quality or prove the live UI was demonstrated.
+## Verify without provider calls
 
-## Origin and transfer
+```bash
+python -m pytest tests/test_functional_requirements.py tests/test_course_artifacts.py -q
+python -m pytest -q
+node --test tests/*.mjs
+PYTHONPATH=backend python tools/scripts/course_artifacts.py --check
+```
 
-Implementation imported locally from `ethany14/JobHunterAgent`, source commit `b263727` (full SHA recorded in provenance). Existing Git history is retained. Team repository: https://github.com/sysen5151-fall2026/Team8. The implementation history and previous personal Team8 repository history are retained. The course repository history must be merged before manual publication to this corrected target.
+Offline tests inject fake models and block outside network calls. They establish deterministic behavior and contract checks, not report-level real-model latency, claim-detection accuracy or pilot usability. See the validation record for exactly what was run.
+
+## Provenance and scope
+
+The base is local `ethany14/Eregion-Job-Finding-Agent` commit `c4b8ffc`, including the five tracked local LinkedIn changes present when this isolated workspace was created. The original local working tree was not edited. Team8's earlier course documents and evidence are retained; obsolete upstream layout files are replaced by the current package layout. Provider credentials, browser profiles and local job databases are excluded. Existing course Git history remains the parent of this submission.
+
+Team: Giovanni Wu, Jiayi Wang, Xiaolan Zhu, Zhiyuan Yu, Jiayu Jiang. [AI-assisted change record](docs/course/CURRENT_PROVENANCE.md) distinguishes the current work from historical evidence.
