@@ -14,6 +14,35 @@ Evidence-grounded resume tailoring with explicit human review. This course works
 | Verification and validation | [Recorded results and open acceptance trials](docs/course/CURRENT_VALIDATION.md) distinguish fixture-based checks from real-model, restart and first-time-user trials. |
 | Individual and peer evidence (§15.3 and capstone criteria) | Each member selects a specific artifact for each claimed SECF level and submits their own peer and teammate assessments. |
 
+## Chapter 13 implementation and integration
+
+The [integrated PDF](docs/course/Team8-Final-Project-Report.pdf) includes the implementation record, action sequence, interface results, defect classification, divergence decisions and supply register. The [chapter source and evidence tables](docs/course/IMPLEMENTATION_INTEGRATION.md) identify the limits of the recorded results.
+
+For the Windows x64 course build use CPython 3.13.7 in a new virtual environment. Run `python -m pip install -c docs/course/windows-course-constraints.txt -r requirements.txt`, then `python -m pip check`. Initialize the database and start the approved model configuration as described below. Run `python tools/scripts/course_review_demo.py` in a second terminal. The script seeds synthetic inputs and waits for human confirmation before approving the revised draft.
+
+## Consolidated prompt log (Chapters 1–12)
+
+This index groups retained implementation sessions by the model artifacts they used. Chapter order is curricular. A session can span several chapters. The October record contains three translated user messages as well as separately labeled teaching examples. The November record summarizes one implementation session. Zhiyuan Yu confirmed retrospectively that he was the human reviewer for all documented significant generations.
+
+| Chapter | Generation or evidence available | Human reviewer and disposition |
+|---|---|---|
+| 1 · System context | October milestone import generated context documentation from the supplied diagram and source inventory. | Zhiyuan Yu. The original entry listed team review as pending. |
+| 2 · Behavior | The same session documented the primary use case and walking skeleton. A later session captured a live workflow and repaired asynchronous form handling. | Zhiyuan Yu. |
+| 3 · Stakeholder needs and requirements | After the team supplied its reports, the assistant replaced provisional IDs with the report’s ST/SN/SR identifiers and flagged a weak SR-08 trace. | Zhiyuan Yu. Reconciliation is recorded. The baseline decision is undocumented. |
+| 4 · Top-level functions | The November session mapped F.1–F.8 to implementation and tests. | Zhiyuan Yu. |
+| 5 · Function requirements | The same session connected FR-01–FR-08 with named tests. | Zhiyuan Yu. |
+| 6 · Use-case tracing | October documentation traced the supplied UC.1.1–UC.1.8 workflow. | Zhiyuan Yu. |
+| 7 · Architecture definition | November documentation mapped model interfaces to typed exchanges and checks. | Zhiyuan Yu. |
+| 8 · First-level physical architecture | The component specification identifies C.9 and its exchanges with neighboring subsystems. It belongs to the November session. | Zhiyuan Yu. |
+| 9 · Second-level architecture | The same session documented and implemented F.5.1–F.5.3 and added CR-01–CR-10 checks. | Zhiyuan Yu. |
+| 10 · Executable modeling and simulation | No simulation-generation entry identified in the two cited logs. | No documented generation to attribute. |
+| 11 · System analysis | No trade-study-generation entry identified in the two cited logs. | No documented generation to attribute. |
+| 12 · Risk assessment | No risk-assessment-generation entry identified in the two cited logs. | No documented generation to attribute. |
+
+**Disposition totals.** In the two records indexed here, **0 documented assumption-to-requirement promotions** and **0 documented human rejections of significant generated outputs** have an explicit disposition. Project-wide totals and clusters are unknown. Replacing provisional IDs with existing report IDs is baseline reconciliation. Automated rejection of an invalid draft is a product test. Neither event meets the respective counting rule. Retained generation evidence clusters around early context and requirements documentation and the November drafting-component implementation.
+
+**Source records.** [October prompts, bounded fix and follow-ups](docs/course/PROMPT_PROVENANCE.md) · [November implementation record](docs/course/CURRENT_PROVENANCE.md). To complete the historical log, reviewers should identify the generation, name the person who reviewed it, record what they accepted or rejected, and cite the corresponding prompt, review comment or decision. For a promotion, include the resulting requirement ID. Count each decision once across chapters.
+
 ## Course review entry points
 
 | Required evidence | Location |
