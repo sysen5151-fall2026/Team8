@@ -16,22 +16,22 @@ Evidence-grounded resume tailoring with explicit human review. This course works
 
 ## Consolidated prompt log (Chapters 1–12)
 
-This index groups retained implementation sessions by the model artifacts they used. Chapter order is curricular. A session can span several chapters. The October record contains three translated user messages as well as separately labeled teaching examples. The November record summarizes one implementation session. Neither record identifies a human reviewer for each significant output.
+This index groups retained implementation sessions by the model artifacts they used. Chapter order is curricular. A session can span several chapters. The October record contains three translated user messages as well as separately labeled teaching examples. The November record summarizes one implementation session. Zhiyuan Yu confirmed retrospectively that he was the human reviewer for all documented significant generations.
 
-| Chapter | Generation or evidence available | Human disposition |
+| Chapter | Generation or evidence available | Human reviewer and disposition |
 |---|---|---|
-| 1 · System context | October milestone import generated context documentation from the supplied diagram and source inventory. | Team review recorded as pending. |
-| 2 · Behavior | The same session documented the primary use case and walking skeleton. A later session captured a live workflow and repaired asynchronous form handling. | Reviewer of the generated artifacts unrecorded. |
-| 3 · Stakeholder needs and requirements | After the team supplied its reports, the assistant replaced provisional IDs with the report’s ST/SN/SR identifiers and flagged a weak SR-08 trace. | Reconciliation is recorded. A named reviewer and a baseline decision are missing. |
-| 4 · Top-level functions | The November session mapped F.1–F.8 to implementation and tests. | Reviewer unrecorded. |
-| 5 · Function requirements | The same session connected FR-01–FR-08 with named tests. | Reviewer unrecorded. |
-| 6 · Use-case tracing | October documentation traced the supplied UC.1.1–UC.1.8 workflow. | Reviewer unrecorded. |
-| 7 · Architecture definition | November documentation mapped model interfaces to typed exchanges and checks. | Reviewer unrecorded. |
-| 8 · First-level physical architecture | The component specification identifies C.9 and its exchanges with neighboring subsystems. It belongs to the November session. | Reviewer unrecorded. |
-| 9 · Second-level architecture | The same session documented and implemented F.5.1–F.5.3 and added CR-01–CR-10 checks. | Reviewer unrecorded. |
-| 10 · Executable modeling and simulation | No simulation-generation entry identified in the two cited logs. | Unknown. |
-| 11 · System analysis | No trade-study-generation entry identified in the two cited logs. | Unknown. |
-| 12 · Risk assessment | No risk-assessment-generation entry identified in the two cited logs. | Unknown. |
+| 1 · System context | October milestone import generated context documentation from the supplied diagram and source inventory. | Zhiyuan Yu. The original entry listed team review as pending. |
+| 2 · Behavior | The same session documented the primary use case and walking skeleton. A later session captured a live workflow and repaired asynchronous form handling. | Zhiyuan Yu. |
+| 3 · Stakeholder needs and requirements | After the team supplied its reports, the assistant replaced provisional IDs with the report’s ST/SN/SR identifiers and flagged a weak SR-08 trace. | Zhiyuan Yu. Reconciliation is recorded. The baseline decision is undocumented. |
+| 4 · Top-level functions | The November session mapped F.1–F.8 to implementation and tests. | Zhiyuan Yu. |
+| 5 · Function requirements | The same session connected FR-01–FR-08 with named tests. | Zhiyuan Yu. |
+| 6 · Use-case tracing | October documentation traced the supplied UC.1.1–UC.1.8 workflow. | Zhiyuan Yu. |
+| 7 · Architecture definition | November documentation mapped model interfaces to typed exchanges and checks. | Zhiyuan Yu. |
+| 8 · First-level physical architecture | The component specification identifies C.9 and its exchanges with neighboring subsystems. It belongs to the November session. | Zhiyuan Yu. |
+| 9 · Second-level architecture | The same session documented and implemented F.5.1–F.5.3 and added CR-01–CR-10 checks. | Zhiyuan Yu. |
+| 10 · Executable modeling and simulation | No simulation-generation entry identified in the two cited logs. | No documented generation to attribute. |
+| 11 · System analysis | No trade-study-generation entry identified in the two cited logs. | No documented generation to attribute. |
+| 12 · Risk assessment | No risk-assessment-generation entry identified in the two cited logs. | No documented generation to attribute. |
 
 **Disposition totals.** In the two records indexed here, **0 documented assumption-to-requirement promotions** and **0 documented human rejections of significant generated outputs** have an explicit disposition. Project-wide totals and clusters are unknown. Replacing provisional IDs with existing report IDs is baseline reconciliation. Automated rejection of an invalid draft is a product test. Neither event meets the respective counting rule. Retained generation evidence clusters around early context and requirements documentation and the November drafting-component implementation.
 
