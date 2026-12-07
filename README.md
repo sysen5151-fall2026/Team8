@@ -2,6 +2,18 @@
 
 Evidence-grounded resume tailoring with explicit human review. This course workspace incorporates the current Eregion implementation and the team's system/functional/physical architecture reports.
 
+## Chapter 15 final review
+
+[Read the integrated final project report (PDF)](docs/course/Team8-Final-Project-Report.pdf). It includes the team's Innoslate context and drafting views, an end-to-end demonstration sequence and the verification and validation results available in this repository.
+
+| Capstone criterion | What to inspect or demonstrate |
+|---|---|
+| Final model quality and cross-view consistency (§15.1) | Compare F.5, C.9 and FR-05 across the [architecture export, Fig. 7](docs/course/evidence/architecture-form.pdf#page=12), [component specification](docs/course/COMPONENT_SPECIFICATION.md) and [traceability rows](docs/traceability.md). Final project-wide Quality and Intelligence findings need a dated record from Innoslate. |
+| Poster (§15.2) | Use the applicant's need for an evidence-backed resume, the two model views in the report, the cost of explicit review, the risk of unsupported claims and the recorded V&V results. Confirm the team's selected principal trade and top risk against the final trade study and risk register. |
+| Live use case and boundary (§15.2) | Run the course path below. Submit a synthetic resume and posting, inspect the draft and evidence, request a revision, then try to approve the old version. Show the rejection and approve the current version. See page 2 of the report. |
+| Verification and validation | [Recorded results and open acceptance trials](docs/course/CURRENT_VALIDATION.md) distinguish fixture-based checks from real-model, restart and first-time-user trials. |
+| Individual and peer evidence (§15.3 and capstone criteria) | Each member selects a specific artifact for each claimed SECF level and submits their own peer and teammate assessments. |
+
 ## Course review entry points
 
 | Required evidence | Location |
