@@ -14,6 +14,12 @@ Evidence-grounded resume tailoring with explicit human review. This course works
 | Verification and validation | [Recorded results and open acceptance trials](docs/course/CURRENT_VALIDATION.md) distinguish fixture-based checks from real-model, restart and first-time-user trials. |
 | Individual and peer evidence (§15.3 and capstone criteria) | Each member selects a specific artifact for each claimed SECF level and submits their own peer and teammate assessments. |
 
+## Chapter 13 implementation and integration
+
+The [integrated PDF](docs/course/Team8-Final-Project-Report.pdf) includes the implementation record, action sequence, interface results, defect classification, divergence decisions and supply register. The [chapter source and evidence tables](docs/course/IMPLEMENTATION_INTEGRATION.md) identify the limits of the recorded results.
+
+For the Windows x64 course build use CPython 3.13.7 in a new virtual environment. Run `python -m pip install -c docs/course/windows-course-constraints.txt -r requirements.txt`, then `python -m pip check`. Initialize the database and start the approved model configuration as described below. Run `python tools/scripts/course_review_demo.py` in a second terminal. The script seeds synthetic inputs and waits for human confirmation before approving the revised draft.
+
 ## Consolidated prompt log (Chapters 1–12)
 
 This index groups retained implementation sessions by the model artifacts they used. Chapter order is curricular. A session can span several chapters. The October record contains three translated user messages as well as separately labeled teaching examples. The November record summarizes one implementation session. Zhiyuan Yu confirmed retrospectively that he was the human reviewer for all documented significant generations.
