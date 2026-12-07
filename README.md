@@ -14,6 +14,29 @@ Evidence-grounded resume tailoring with explicit human review. This course works
 | Verification and validation | [Recorded results and open acceptance trials](docs/course/CURRENT_VALIDATION.md) distinguish fixture-based checks from real-model, restart and first-time-user trials. |
 | Individual and peer evidence (§15.3 and capstone criteria) | Each member selects a specific artifact for each claimed SECF level and submits their own peer and teammate assessments. |
 
+## Consolidated prompt log (Chapters 1–12)
+
+This index groups retained implementation sessions by the model artifacts they used. Chapter order is curricular. A session can span several chapters. The October record contains three translated user messages as well as separately labeled teaching examples. The November record summarizes one implementation session. Neither record identifies a human reviewer for each significant output.
+
+| Chapter | Generation or evidence available | Human disposition |
+|---|---|---|
+| 1 · System context | October milestone import generated context documentation from the supplied diagram and source inventory. | Team review recorded as pending. |
+| 2 · Behavior | The same session documented the primary use case and walking skeleton. A later session captured a live workflow and repaired asynchronous form handling. | Reviewer of the generated artifacts unrecorded. |
+| 3 · Stakeholder needs and requirements | After the team supplied its reports, the assistant replaced provisional IDs with the report’s ST/SN/SR identifiers and flagged a weak SR-08 trace. | Reconciliation is recorded. A named reviewer and a baseline decision are missing. |
+| 4 · Top-level functions | The November session mapped F.1–F.8 to implementation and tests. | Reviewer unrecorded. |
+| 5 · Function requirements | The same session connected FR-01–FR-08 with named tests. | Reviewer unrecorded. |
+| 6 · Use-case tracing | October documentation traced the supplied UC.1.1–UC.1.8 workflow. | Reviewer unrecorded. |
+| 7 · Architecture definition | November documentation mapped model interfaces to typed exchanges and checks. | Reviewer unrecorded. |
+| 8 · First-level physical architecture | The component specification identifies C.9 and its exchanges with neighboring subsystems. It belongs to the November session. | Reviewer unrecorded. |
+| 9 · Second-level architecture | The same session documented and implemented F.5.1–F.5.3 and added CR-01–CR-10 checks. | Reviewer unrecorded. |
+| 10 · Executable modeling and simulation | No simulation-generation entry identified in the two cited logs. | Unknown. |
+| 11 · System analysis | No trade-study-generation entry identified in the two cited logs. | Unknown. |
+| 12 · Risk assessment | No risk-assessment-generation entry identified in the two cited logs. | Unknown. |
+
+**Disposition totals.** In the two records indexed here, **0 documented assumption-to-requirement promotions** and **0 documented human rejections of significant generated outputs** have an explicit disposition. Project-wide totals and clusters are unknown. Replacing provisional IDs with existing report IDs is baseline reconciliation. Automated rejection of an invalid draft is a product test. Neither event meets the respective counting rule. Retained generation evidence clusters around early context and requirements documentation and the November drafting-component implementation.
+
+**Source records.** [October prompts, bounded fix and follow-ups](docs/course/PROMPT_PROVENANCE.md) · [November implementation record](docs/course/CURRENT_PROVENANCE.md). To complete the historical log, reviewers should identify the generation, name the person who reviewed it, record what they accepted or rejected, and cite the corresponding prompt, review comment or decision. For a promotion, include the resulting requirement ID. Count each decision once across chapters.
+
 ## Course review entry points
 
 | Required evidence | Location |
